@@ -1,0 +1,396 @@
+/* Services Hero */
+.services-hero {
+    background: linear-gradient(135deg, #f8fbff 0%, #e3f2fd 100%);
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+}
+
+.services-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="0.5" fill="%23000" opacity="0.02"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>') repeat;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.services-hero h1 {
+    font-weight: 700;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: fadeInLeft 0.8s ease-out;
+}
+
+.services-hero .lead {
+    animation: fadeInLeft 0.8s ease-out 0.2s both;
+}
+
+/* Search and Filter */
+.filters-section {
+    background: white;
+    box-shadow: var(--shadow-light);
+    border-radius: 12px;
+    padding: 1.5rem;
+}
+
+.filters-section .form-control, .filters-section .form-select {
+    border: 1px solid rgba(0, 102, 204, 0.1);
+    border-radius: 8px;
+    padding: 10px 14px;
+    transition: all 0.3s ease;
+    background: rgba(248, 251, 255, 0.5);
+    font-size: 0.9rem;
+}
+
+.filters-section .form-control:focus, .filters-section .form-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
+    background: white;
+    transform: translateY(-1px);
+}
+
+.filters-section .btn {
+    border-radius: 25px;
+    padding: 8px 16px;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.filters-section .btn-primary {
+    background: var(--gradient-primary);
+    border: none;
+}
+
+.filters-section .btn-primary:hover {
+    background: var(--gradient-accent);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-medium);
+}
+
+.filters-section .btn-outline-primary {
+    border: 1px solid var(--primary-color);
+    color: var(--primary-color);
+}
+
+.filters-section .btn-outline-primary:hover, .filters-section .btn-outline-primary.active {
+    background: var(--gradient-primary);
+    color: white;
+    border-color: transparent;
+    transform: translateY(-1px);
+}
+
+/* Services Grid */
+.service-card {
+    border-radius: 12px;
+    box-shadow: var(--shadow-light);
+    background: white;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-medium);
+}
+
+.service-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--gradient-accent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: -1;
+}
+
+.service-card:hover::before {
+    opacity: 0.02;
+}
+
+.service-card .card-img-top {
+    height: 180px;
+    width: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.service-card:hover .card-img-top {
+    transform: scale(1.03);
+}
+
+.service-card .badge {
+    font-weight: 500;
+    padding: 6px 10px;
+    border-radius: 25px;
+    font-size: 0.85rem;
+    transition: all 0.3s ease;
+}
+
+.service-card .badge:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-light);
+}
+
+.service-card .btn-primary {
+    background: var(--gradient-primary);
+    border: none;
+    border-radius: 25px;
+    padding: 8px 16px;
+    font-size: 0.9rem;
+}
+
+.service-card .btn-primary:hover {
+    background: var(--gradient-accent);
+    transform: translateY(-1px);
+}
+
+.service-card .btn-outline-primary {
+    border-radius: 25px;
+    padding: 8px 16px;
+    font-size: 0.9rem;
+}
+
+.service-card .btn-outline-primary:hover {
+    background: var(--gradient-primary);
+    color: white;
+    border-color: transparent;
+}
+
+/* Featured Services */
+.featured-services .service-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 1.5rem;
+}
+
+.featured-services .service-card .card-img-top {
+    height: 140px;
+    width: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+}
+
+.featured-services h2 {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Pagination */
+.pagination .page-link {
+    border-radius: 25px;
+    margin: 0 4px;
+    color: var(--primary-color);
+    border: 1px solid rgba(0, 102, 204, 0.1);
+    font-size: 0.9rem;
+    padding: 8px 12px;
+    transition: all 0.3s ease;
+}
+
+.pagination .page-link:hover {
+    background: var(--gradient-primary);
+    color: white;
+    border-color: transparent;
+    transform: translateY(-1px);
+}
+
+.pagination .page-item.active .page-link {
+    background: var(--gradient-primary);
+    border-color: transparent;
+    color: white;
+}
+
+/* Modal */
+.modal-content {
+    border-radius: 12px;
+    box-shadow: var(--shadow-heavy);
+}
+
+.modal-header {
+    background: var(--gradient-primary);
+    color: white;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+    padding: 0.75rem;
+}
+
+.modal-body .form-control, .modal-body .form-select {
+    border: 1px solid rgba(0, 102, 204, 0.1);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.modal-body .form-control:focus, .modal-body .form-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
+    transform: translateY(-1px);
+}
+
+.modal-body .btn-primary {
+    background: var(--gradient-primary);
+    border: none;
+    border-radius: 25px;
+    padding: 8px 16px;
+    font-size: 0.9rem;
+}
+
+.modal-body .btn-primary:hover {
+    background: var(--gradient-accent);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-medium);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .services-hero {
+        padding: 2rem 0;
+    }
+
+    .services-hero h1 {
+        font-size: 1.8rem;
+    }
+
+    .services-hero .lead {
+        font-size: 1rem;
+    }
+
+    .filters-section {
+        padding: 1rem;
+    }
+
+    .filters-section .form-control, .filters-section .form-select {
+        font-size: 0.85rem;
+        padding: 8px 12px;
+    }
+
+    .filters-section .btn {
+        font-size: 0.85rem;
+        padding: 6px 12px;
+    }
+
+    .service-card .card-img-top {
+        height: 140px;
+    }
+
+    .service-card .card-title {
+        font-size: 1.1rem;
+    }
+
+    .service-card .card-text {
+        font-size: 0.9rem;
+    }
+
+    .featured-services .service-card .card-img-top {
+        height: 120px;
+    }
+
+    .modal-dialog {
+        margin: 0.5rem;
+        max-width: 95%;
+    }
+
+    .modal-body .form-control, .modal-body .form-select {
+        font-size: 0.85rem;
+    }
+
+    .modal-body .btn-primary {
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .services-hero {
+        padding: 1.5rem 0;
+    }
+
+    .services-hero h1 {
+        font-size: 1.5rem;
+    }
+
+    .services-hero .lead {
+        font-size: 0.9rem;
+    }
+
+    .filters-section .form-control, .filters-section .btn {
+        width: 100%;
+        margin-bottom: 0.5rem;
+        font-size: 0.8rem;
+        padding: 6px 10px;
+    }
+
+    .filters-section .category-filters {
+        justify-content: center;
+    }
+
+    .service-card {
+        padding: 0.75rem;
+    }
+
+    .service-card .card-img-top {
+        height: 120px;
+    }
+
+    .service-card .card-title {
+        font-size: 1rem;
+    }
+
+    .service-card .card-text {
+        font-size: 0.85rem;
+    }
+
+    .service-card .btn {
+        width: 100%;
+        font-size: 0.85rem;
+        padding: 6px 12px;
+    }
+
+    .service-card .service-meta small {
+        font-size: 0.8rem;
+    }
+
+    .featured-services .service-card .card-img-top {
+        height: 100px;
+    }
+
+    .pagination .page-link {
+        font-size: 0.8rem;
+        padding: 6px 10px;
+    }
+
+    .modal-header {
+        padding: 0.5rem;
+    }
+
+    .modal-body {
+        padding: 0.75rem;
+    }
+
+    .modal-body .form-control, .modal-body .form-select {
+        font-size: 0.8rem;
+        padding: 6px 10px;
+    }
+
+    .modal-body .btn-primary {
+        font-size: 0.8rem;
+        padding: 6px 12px;
+    }
+
+    .modal-body .form-label {
+        font-size: 0.85rem;
+    }
+}

@@ -1,0 +1,66 @@
+{% load static %}
+{% load i18n %}
+
+<!-- Certificates Section - Modern Tailwind CSS -->
+{% if certificates %}
+<section class="py-16 bg-gradient-to-br from-slate-800 via-blue-950 to-teal-900 text-white overflow-hidden">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+    <!-- Subtle background elements -->
+    <div class="absolute inset-0 opacity-10 pointer-events-none">
+      <div class="absolute top-1/4 left-1/5 w-64 h-64 bg-gradient-to-r from-blue-300/40 to-teal-300/40 rounded-full blur-3xl"></div>
+      <div class="absolute bottom-1/4 right-1/5 w-48 h-48 bg-gradient-to-r from-teal-300/40 to-green-300/40 rounded-full blur-3xl"></div>
+    </div>
+    <!-- Header -->
+    <div class="text-center mb-12">
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-white to-blue-100 mb-2 tracking-tight">
+        {% trans 'Certificates & Qualifications' %}
+      </h2>
+      <p class="mt-3 text-base sm:text-lg text-gray-300/90 max-w-3xl mx-auto">
+        {% trans 'Professional certifications and medical qualifications' %}
+      </p>
+      <div class="h-1 w-20 bg-gradient-to-r from-blue-400 to-teal-400 rounded-full mx-auto mt-2"></div>
+    </div>
+
+    <!-- Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {% for certificate in featured_certificates %}
+      <article class="group relative bg-white/5 backdrop-blur-lg border border-white/10 rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 hover:bg-white/8 hover:scale-[1.01] hover:shadow-blue-500/10 overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-r from-blue-400/8 to-teal-400/8 rounded-2xl opacity-0 group-hover:opacity-25 transition-opacity duration-300"></div>
+        <figure class="relative">
+          <img
+            src="{{ certificate.certificate_image.url|default:'/static/images/placeholder-rect.jpg' }}"
+            alt="{{ certificate.title|default:'Certificate' }}"
+            class="w-full h-48 md:h-52 object-cover transition-transform duration-500 group-hover:scale-105"
+            loading="lazy"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+        </figure>
+
+        <div class="p-5">
+          <h3 class="text-lg font-semibold text-transparent bg-clip-text bg-gradient-to-r from-blue-200 to-teal-200 mb-1">
+            {{ certificate.title|default:'Untitled Certificate' }}
+          </h3>
+
+          <div class="flex items-center justify-between text-sm text-gray-400 mb-3">
+            <span class="truncate">{{ certificate.institution|default:'Unknown Institution' }}</span>
+            {% if certificate.date_obtained %}
+              <time datetime="{{ certificate.date_obtained }}">{{ certificate.date_obtained|date:"Y" }}</time>
+            {% endif %}
+          </div>
+
+          {% if certificate.description %}
+            <p class="text-sm text-gray-300 leading-relaxed line-clamp-3">
+              {{ certificate.description|truncatewords:18 }}
+            </p>
+          {% endif %}
+        </div>
+      </article>
+      {% empty %}
+      <div class="col-span-full text-center py-12">
+        <p class="text-lg text-gray-300">{% trans 'No certificates available yet.' %}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}

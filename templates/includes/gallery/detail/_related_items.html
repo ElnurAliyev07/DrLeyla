@@ -1,0 +1,28 @@
+{% load static %}
+{% load i18n %}
+<!-- Related Albums -->
+{% if related_albums %}
+    <section class="py-6 bg-blue-50 animate-on-scroll">
+        <div class="container mx-auto px-4">
+            <h3 class="text-2xl font-semibold text-blue-900 mb-6">{% trans "Related Albums" %}</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                {% for related_album in related_albums %}
+                    <div>
+                        <a href="{{ related_album.get_absolute_url|default:'#' }}" class="block no-underline">
+                            <div class="bg-white rounded-lg shadow-md overflow-hidden transition-transform duration-200 hover:scale-105">
+                                <img src="{{ related_album.cover_image.url|default:'/static/images/default-album.jpg' }}"
+                                     class="w-full h-40 object-cover"
+                                     alt="{{ related_album.safe_translation_getter.title|default:'Album' }}"
+                                     loading="lazy">
+                                <div class="p-4 text-center">
+                                    <h6 class="text-blue-900 font-semibold mb-1">{{ related_album.safe_translation_getter.title|default:'Album' }}</h6>
+                                    <small class="text-gray-500">{{ related_album.get_media_count|default:0 }} {% trans "items" %}</small>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+{% endif %}

@@ -1,0 +1,353 @@
+/* About Hero */
+.about-hero {
+    background: linear-gradient(135deg, #f8fbff 0%, #e3f2fd 100%);
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+    padding: 2rem 0;
+}
+
+.about-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="0.5" fill="%23000" opacity="0.02"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>') repeat;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.about-hero h1 {
+    font-weight: 700;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: fadeInLeft 0.8s ease-out;
+}
+
+.about-hero h2 {
+    animation: fadeInLeft 0.8s ease-out 0.2s both;
+    font-size: 1.25rem;
+    color: var(--text-secondary);
+}
+
+.about-hero .lead {
+    animation: fadeInLeft 0.8s ease-out 0.4s both;
+    font-size: 1rem;
+}
+
+.about-hero img {
+    transition: all 0.3s ease;
+    max-width: 100%;
+    height: 200px;
+    object-fit: contain;
+}
+
+.about-hero img:hover {
+    transform: translateY(-5px);
+}
+
+/* Full Biography */
+.content-text {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+}
+
+.content-text p {
+    margin-bottom: 1rem;
+}
+
+/* Cards */
+.card {
+    border-radius: 12px;
+    box-shadow: var(--shadow-light);
+    background: white;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-medium);
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--gradient-accent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: -1;
+}
+
+.card:hover::before {
+    opacity: 0.02;
+}
+
+.card-body a:hover {
+    color: var(--accent-color);
+    transform: translateX(3px);
+}
+
+.social-links .btn {
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.social-links .btn:hover {
+    background: var(--gradient-primary);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-light);
+}
+
+/* Certificates */
+.certificate-card img {
+    height: 180px;
+    width: 100%;
+    object-fit: contain;
+    background: #f8fbff;
+    transition: transform 0.3s ease;
+}
+
+.certificate-card:hover img {
+    transform: scale(1.05);
+}
+
+/* Review Cards */
+.review-card {
+    padding: 2rem;
+    border-radius: 12px;
+    text-align: center;
+    height: 100%;
+    background: linear-gradient(145deg, #ffffff 0%, #f8fbff 100%);
+    border: 1px solid rgba(0, 102, 204, 0.1);
+    transition: all 0.3s ease;
+}
+
+.review-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-medium);
+    background: linear-gradient(145deg, #f8fbff 0%, #e3f2fd 100%);
+}
+
+.review-avatar {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    margin: 0 auto 1rem;
+    object-fit: cover;
+    border: 3px solid white;
+    box-shadow: var(--shadow-light);
+    transition: all 0.3s ease;
+}
+
+.review-card:hover .review-avatar {
+    transform: scale(1.1);
+    box-shadow: var(--shadow-medium);
+}
+
+.review-stars {
+    margin-bottom: 1rem;
+}
+
+.review-stars i {
+    color: #ffc107;
+    font-size: 1.1rem;
+    margin: 0 3px;
+    transition: transform 0.2s ease;
+}
+
+.review-card:hover .review-stars i {
+    transform: scale(1.1);
+}
+
+.review-card p {
+    font-style: italic;
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+}
+
+/* FAQ */
+.faq-section {
+    background: linear-gradient(135deg, #fdfdfd 0%, #f1f5f9 100%);
+    border-radius: 12px;
+    padding: 1.5rem;
+}
+
+.faq-item {
+    margin-bottom: 0.75rem;
+    border: none;
+    border-radius: 8px;
+    background: #ffffff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+}
+
+.faq-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.faq-question {
+    background: linear-gradient(135deg, #3b82f6, #60a5fa);
+    color: #fff;
+    padding: 1rem;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.faq-question:hover {
+    background: linear-gradient(135deg, #60a5fa, #93c5fd);
+}
+
+.faq-question i.bi {
+    transition: transform 0.3s ease;
+}
+
+.faq-question[aria-expanded="true"] i.bi-plus {
+    transform: rotate(45deg);
+}
+
+.faq-answer {
+    background: #fafafa;
+    border-radius: 0 0 8px 8px;
+    color: #374151;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .about-hero {
+        padding: 1.5rem 0;
+    }
+
+    .about-hero .row {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .about-hero .col-lg-6 {
+        flex: 1;
+        max-width: 50%;
+    }
+
+    .about-hero h1 {
+        font-size: 1.6rem;
+    }
+
+    .about-hero h2 {
+        font-size: 1rem;
+    }
+
+    .about-hero .lead {
+        font-size: 0.85rem;
+    }
+
+    .about-hero img {
+        height: 150px;
+    }
+
+    .card,
+    .review-card {
+        padding: 1rem;
+    }
+
+    .certificate-card img {
+        height: 140px;
+    }
+
+    .faq-question {
+        font-size: 0.9rem;
+        padding: 0.75rem;
+    }
+
+    .content-text {
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .about-hero .row {
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .about-hero .col-lg-6 {
+        max-width: 50%;
+        padding: 0 0.5rem;
+    }
+
+    .about-hero h1 {
+        font-size: 1.4rem;
+    }
+
+    .about-hero h2 {
+        font-size: 0.9rem;
+    }
+
+    .about-hero .lead {
+        font-size: 0.8rem;
+    }
+
+    .about-hero img {
+        height: 120px;
+    }
+
+    .card,
+    .review-card {
+        padding: 0.75rem;
+    }
+
+    .review-avatar {
+        width: 50px;
+        height: 50px;
+    }
+
+    .review-stars i {
+        font-size: 0.9rem;
+    }
+
+    .review-card p {
+        font-size: 0.85rem;
+    }
+
+    .social-links .btn {
+        width: 36px;
+        height: 36px;
+        font-size: 0.9rem;
+    }
+
+    .certificate-card img {
+        height: 120px;
+    }
+
+    .faq-question {
+        font-size: 1rem;
+        padding: 1rem;
+    }
+
+    .faq-answer {
+        font-size: 0.85rem;
+        padding: 0rem;
+    }
+
+    .content-text {
+        font-size: 0.85rem;
+    }
+}

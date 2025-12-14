@@ -1,0 +1,370 @@
+/* Post Header */
+html, body {
+    overflow-x: hidden;
+}
+.post-header {
+    /* background: linear-gradient(135deg, #f8fbff 0%, #e3f2fd 100%); */
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+    box-shadow: var(--shadow-light);
+    padding: 3rem;
+    margin-bottom: 2rem;
+    transition: all 0.3s ease;
+}
+
+.post-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="0.5" fill="%23000" opacity="0.02"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>') repeat;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.post-header h1 {
+    font-weight: 700;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: fadeInLeft 1s ease-out;
+    font-size: 2.5rem;
+    line-height: 1.2;
+}
+
+.post-header img {
+    max-height: 350px;
+    width: 100%;
+    object-fit: cover;
+    border-radius: 12px;
+    transition: transform 0.5s ease;
+    cursor: pointer;
+}
+
+.post-header img:hover {
+    transform: scale(1.05);
+}
+
+.post-header .category-badge {
+    padding: 8px 16px;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: white;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+.post-header .category-badge:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-light);
+}
+
+/* Post Content */
+.post-content {
+    background: white;
+    border-radius: 20px;
+    box-shadow: var(--shadow-light);
+    padding: 2.5rem;
+    margin-bottom: 2rem;
+    transition: all 0.4s ease;
+    line-height: 1.8;
+}
+
+.post-content:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-heavy);
+}
+
+.post-content img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 12px;
+    margin: 1.5rem 0;
+    cursor: pointer;
+}
+
+/* Tags */
+.tag-section .badge {
+    font-weight: 500;
+    padding: 10px 16px;
+    border-radius: 50px;
+    background: var(--gradient-primary);
+    color: white;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    margin-right: 0.5rem;
+}
+
+.tag-section .badge:hover {
+    background: var(--gradient-accent);
+    transform: translateY(-2px);
+}
+
+/* Comment Section */
+.comment-section {
+    background: white;
+    border-radius: 20px;
+    box-shadow: var(--shadow-light);
+    padding: 2.5rem;
+    margin-bottom: 2rem;
+}
+
+.comment-card {
+    border: 2px solid rgba(0, 102, 204, 0.1);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    transition: all 0.3s ease;
+}
+
+.comment-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-medium);
+}
+
+.comment-form {
+    max-width: 600px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: var(--shadow-light);
+    padding: 2.5rem;
+}
+
+.comment-form .form-control {
+    border: 2px solid rgba(0, 102, 204, 0.1);
+    border-radius: 12px;
+    padding: 12px 16px;
+    transition: all 0.3s ease;
+    margin-bottom: 1rem;
+}
+
+.comment-form .form-control:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 4px rgba(0, 102, 204, 0.1);
+    transform: translateY(-2px);
+}
+
+.comment-form .btn {
+    background: var(--gradient-primary);
+    border: none;
+    border-radius: 50px;
+    padding: 12px 24px;
+    transition: all 0.3s ease;
+}
+
+.comment-form .btn:hover {
+    background: var(--gradient-accent);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-medium);
+}
+
+/* Related Posts */
+.related-posts .post-card {
+    background: white;
+    border-radius: 20px;
+    box-shadow: var(--shadow-light);
+    transition: all 0.4s ease;
+    overflow: hidden;
+    height: 100%;
+}
+
+.related-posts .post-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-heavy);
+}
+
+.related-posts .post-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.related-posts .post-card:hover img {
+    transform: scale(1.05);
+}
+
+.related-posts .post-card .category-badge {
+    padding: 8px 16px;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: white;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+.related-posts .post-card .category-badge:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-light);
+}
+
+.related-posts .post-card .excerpt {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-height: 3em;
+}
+
+.related-posts .read-more-btn {
+    background: var(--gradient-primary);
+    color: white;
+    border-radius: 50px;
+    padding: 8px 16px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+.related-posts .read-more-btn:hover {
+    background: var(--gradient-accent);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-medium);
+}
+
+/* Sidebar Widgets */
+.sidebar-widget {
+    background: white;
+    border-radius: 20px;
+    box-shadow: var(--shadow-light);
+    padding: 2rem;
+    margin-bottom: 2rem;
+    transition: all 0.4s ease;
+}
+
+.sidebar-widget:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-heavy);
+}
+
+.sidebar-widget .category-link {
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+}
+
+.sidebar-widget .category-link:hover {
+    color: var(--primary-color);
+    transform: translateX(5px);
+}
+
+.tag-cloud .badge {
+    font-weight: 500;
+    padding: 8px 12px;
+    border-radius: 50px;
+    background: var(--gradient-primary);
+    color: white;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    margin-right: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.tag-cloud .badge:hover {
+    background: var(--gradient-accent);
+    transform: translateY(-2px);
+}
+
+/* Newsletter Form */
+.newsletter-form {
+    background: var(--gradient-primary);
+    border-radius: 20px;
+    padding: 2rem;
+    color: white;
+}
+
+.newsletter-form .form-control {
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    color: white;
+    transition: all 0.3s ease;
+    margin-bottom: 1rem;
+}
+
+.newsletter-form .form-control:focus {
+    border-color: white;
+    background: white;
+    color: var(--text-primary);
+    transform: translateY(-2px);
+}
+
+.newsletter-form .btn {
+    background: white;
+    color: var(--primary-color);
+    border-radius: 50px;
+    padding: 12px 24px;
+    transition: all 0.3s ease;
+}
+
+.newsletter-form .btn:hover {
+    background: var(--gradient-accent);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-medium);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .post-header {
+        padding: 2rem;
+    }
+
+    .post-header h1 {
+        font-size: 2rem;
+    }
+
+    .post-header img {
+        max-height: 250px;
+    }
+
+    .related-posts .post-card img {
+        height: 200px;
+    }
+
+    .sidebar-widget, .comment-section, .post-content, .comment-form {
+        padding: 1.5rem;
+    }
+
+    .comment-form, .newsletter-form {
+        max-width: 100%;
+    }
+
+    .related-posts .read-more-btn {
+        font-size: 0.9rem;
+        padding: 6px 12px;
+    }
+}
+
+@media (max-width: 576px) {
+    .post-header h1 {
+        font-size: 1.8rem;
+    }
+
+    .post-header img {
+        max-height: 200px;
+    }
+
+    .related-posts .post-card img {
+        height: 150px;
+    }
+
+    .comment-form .btn, .newsletter-form .btn {
+        width: 100%;
+        margin-bottom: 0.5rem;
+    }
+
+    .post-content, .comment-section, .sidebar-widget {
+        padding: 1rem;
+    }
+}

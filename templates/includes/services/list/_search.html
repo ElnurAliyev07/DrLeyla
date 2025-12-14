@@ -1,0 +1,81 @@
+{% load static %}
+{% load i18n %}
+
+<!-- Modern Search and Filter -->
+<section class="relative bg-gradient-to-b from-[#1a4a6a] to-gray-50 py-8">
+    <!-- Background Pattern -->
+    <div class="absolute inset-0 opacity-10">
+        <div class="absolute top-0 right-0 w-32 h-32 bg-blue-300 rounded-full blur-2xl"></div>
+        <div class="absolute bottom-0 left-0 w-40 h-40 bg-indigo-300 rounded-full blur-2xl"></div>
+    </div>
+    
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row items-center gap-6">
+            <!-- Search Form -->
+            <div class="w-full lg:w-1/2">
+                <form method="get" class="relative">
+                    <div class="relative flex items-center">
+                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                            <i class="fas fa-search text-gray-400"></i>
+                        </div>
+                        <input type="text" 
+                               name="search" 
+                               class="w-full pl-12 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 placeholder-gray-500 text-gray-900" 
+                               placeholder="{% trans 'Search medical services...' %}" 
+                               value="{{ search_query|default:'' }}">
+                        <button type="submit" 
+                                class="absolute inset-y-0 right-0 px-6 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-r-xl hover:from-blue-700 hover:to-indigo-700 transition-all duration-300 flex items-center justify-center">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- Category Filters -->
+            <div class="w-full lg:w-1/2">
+                <div class="flex flex-wrap items-center justify-center lg:justify-end gap-2">
+                    <span class="text-sm font-medium text-gray-600 mr-2 hidden sm:block">{% trans 'Categories:' %}</span>
+                    <a href="{% url 'services:list' %}" 
+                       class="inline-flex items-center px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300 {% if not selected_category %}bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-lg{% else %}bg-gray-100 text-gray-700 hover:bg-gray-200{% endif %}">
+                        <i class="fas fa-th-large mr-2 text-xs"></i>
+                        {% trans 'All Services' %}
+                    </a>
+                    
+                    <!-- Dynamic Category Buttons (if categories exist) -->
+                    {% for category in categories %}
+                    <a href="{% url 'services:list' %}?category={{ category.slug }}" 
+                       class="inline-flex items-center px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300 {% if selected_category.slug == category.slug %}bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-lg{% else %}bg-gray-100 text-gray-700 hover:bg-gray-200{% endif %}">
+                        <i class="fas fa-{{ category.icon|default:'medical-bag' }} mr-2 text-xs"></i>
+                        {{ category.name }}
+                    </a>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        
+        <!-- Search Results Info -->
+        {% if search_query or selected_category %}
+        <div class="mt-6 p-4 bg-blue-50 rounded-xl border border-blue-100">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center text-blue-800">
+                    <i class="fas fa-info-circle mr-2"></i>
+                    <span class="text-sm font-medium">
+                        {% if search_query and selected_category %}
+                            {% blocktrans with query=search_query category=selected_category.name %}Showing results for "{{ query }}" in {{ category }}{% endblocktrans %}
+                        {% elif search_query %}
+                            {% blocktrans with query=search_query %}Showing results for "{{ query }}"{% endblocktrans %}
+                        {% elif selected_category %}
+                            {% blocktrans with category=selected_category.name %}Showing {{ category }} services{% endblocktrans %}
+                        {% endif %}
+                    </span>
+                </div>
+                <a href="{% url 'services:list' %}" 
+                   class="text-sm text-blue-600 hover:text-blue-800 font-medium transition-colors duration-300">
+                    <i class="fas fa-times mr-1"></i>
+                    {% trans 'Clear filters' %}
+                </a>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</section>

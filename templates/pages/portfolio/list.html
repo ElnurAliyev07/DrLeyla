@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load i18n %}
+
+{% block content %}
+
+    {% include 'includes/portfolio/list/_hero.html' %}
+    {% include 'includes/portfolio/list/_search.html' %}
+    {% include 'includes/portfolio/list/_items.html' %}
+    {% include 'includes/portfolio/list/_featured_items.html' %}
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function toggleBeforeAfter(button) {
+    const portfolioItem = button.closest('.portfolio-item');
+    const afterImage = portfolioItem.querySelector('.portfolio-after');
+    const beforeImage = portfolioItem.querySelector('.portfolio-before');
+    const isShowingAfter = afterImage.style.opacity === '1';
+    
+    if (isShowingAfter) {
+        afterImage.style.opacity = '0';
+        beforeImage.style.opacity = '1';
+        button.textContent = '{% trans "After" %}';
+    } else {
+        afterImage.style.opacity = '1';
+        beforeImage.style.opacity = '0';
+        button.textContent = '{% trans "Before" %}';
+    }
+}
+
+function updateSort(sortValue) {
+    const url = new URL(window.location);
+    url.searchParams.set('sort', sortValue);
+    window.location.href = url.toString();
+}
+
+document.querySelectorAll('.portfolio-item').forEach(item => {
+    const afterImage = item.querySelector('.portfolio-after');
+    const beforeImage = item.querySelector('.portfolio-before');
+    const toggleButton = item.querySelector('.before-after-toggle button');
+    
+    if (afterImage && beforeImage) {
+        item.addEventListener('mouseenter', function() {
+            afterImage.style.opacity = '0';
+            beforeImage.style.opacity = '1';
+            if (toggleButton) toggleButton.textContent = '{% trans "After" %}';
+        });
+        
+        item.addEventListener('mouseleave', function() {
+            afterImage.style.opacity = '1';
+            beforeImage.style.opacity = '0';
+            if (toggleButton) toggleButton.textContent = '{% trans "Before" %}';
+        });
+    }
+});
+</script>
+{% endblock %}

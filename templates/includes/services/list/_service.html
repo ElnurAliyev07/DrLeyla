@@ -1,0 +1,168 @@
+{% load static %}
+{% load i18n %}
+
+<!-- Services Grid -->
+<section class="py-8 animate-on-scroll">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {% if selected_category %}
+            <div class="mb-6">
+                <h2 class="text-2xl font-semibold text-gray-800">{% trans 'Category' %}: {{ selected_category.name }}</h2>
+                {% if selected_category.description %}
+                    <p class="text-gray-600 mt-2">{{ selected_category.description }}</p>
+                {% endif %}
+            </div>
+        {% endif %}
+        
+        {% if services %}
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {% for service in services %}
+                    <div class="bg-white shadow-lg rounded-lg overflow-hidden transition-transform hover:scale-105 duration-300">
+                        {% if service.featured_image %}
+                            <img src="{{ service.featured_image.url }}" alt="{{ service.title }}" class="w-full h-48 object-cover">
+                        {% else %}
+                            <img src="{% static 'images/default-service.jpg' %}" alt="{{ service.title|default:'Service' }}" class="w-full h-48 object-cover">
+                        {% endif %}
+                        
+                        <div class="p-6 flex flex-col">
+                            <div class="mb-3">
+                                <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium text-white" style="background-color: {{ service.category_name.color|default:'#0066cc' }};">
+                                    <i class="{{ service.category_name.icon_class|default:'bi bi-heart-pulse' }} mr-1"></i>{{ service.category_name }}
+                                </span>
+                            </div>
+                            
+                            <h5 class="text-xl font-semibold text-gray-800">{{ service.title|default:'Medical Service' }}</h5>
+                            <p class="text-gray-600 mt-2 flex-grow">
+                                {{ service.short_description|default:service.description|truncatewords:20|default:'Lorem ipsum dolor sit amet.' }}
+                            </p>
+                            
+                            <div class="mt-4 flex flex-col gap-2">
+                                {% if service.duration %}
+                                    <small class="text-gray-500">
+                                        <i class="bi bi-clock mr-1"></i>{{ service.duration }}
+                                    </small>
+                                {% endif %}
+                                {% if service.price_range %}
+                                    <small class="text-gray-500">
+                                        <i class="bi bi-currency-dollar mr-1"></i>{{ service.price_range }}
+                                    </small>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="mt-4 flex gap-3">
+                                <a href="{{ service.get_absolute_url|default:'#' }}" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors flex-grow text-center">
+                                    {% trans 'Learn More' %}
+                                </a>
+                                <button class="border border-blue-600 text-blue-600 px-4 py-2 rounded-lg hover:bg-blue-600 hover:text-white transition-colors" 
+                                        onclick="openServiceInquiry({{ service.id }}, '{{ service.title|escapejs }}')"
+                                        data-modal-target="inquiryModal" data-modal-toggle="inquiryModal">
+                                    <i class="bi bi-calendar-check"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+            
+            <!-- Pagination -->
+            {% if services.has_other_pages %}
+                <nav aria-label="{% trans 'Services pagination' %}" class="mt-8">
+                    <ul class="flex justify-center gap-2">
+                        {% if services.has_previous %}
+                            <li>
+                                <a class="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200" href="?page={{ services.previous_page_number }}{% if selected_category %}&category={{ selected_category.slug }}{% endif %}{% if search_query %}&search={{ search_query }}{% endif %}">
+                                    <i class="bi bi-chevron-left"></i>
+                                </a>
+                            </li>
+                        {% endif %}
+                        
+                        {% for num in services.paginator.page_range %}
+                            {% if services.number == num %}
+                                <li>
+                                    <span class="px-4 py-2 bg-blue-600 text-white rounded-lg">{{ num }}</span>
+                                </li>
+                            {% elif num > services.number|add:'-3' and num < services.number|add:'3' %}
+                                <li>
+                                    <a class="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200" href="?page={{ num }}{% if selected_category %}&category={{ selected_category.slug }}{% endif %}{% if search_query %}&search={{ search_query }}{% endif %}">{{ num }}</a>
+                                </li>
+                            {% endif %}
+                        {% endfor %}
+                        
+                        {% if services.has_next %}
+                            <li>
+                                <a class="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200" href="?page={{ services.next_page_number }}{% if selected_category %}&category={{ selected_category.slug }}{% endif %}{% if search_query %}&search={{ search_query }}{% endif %}">
+                                    <i class="bi bi-chevron-right"></i>
+                                </a>
+                            </li>
+                        {% endif %}
+                    </ul>
+                </nav>
+            {% endif %}
+        {% else %}
+            <div class="text-center py-12">
+                <i class="bi bi-search text-4xl text-gray-400 mb-4"></i>
+                <h4 class="text-gray-600 text-xl">{% trans 'No services found' %}</h4>
+                <p class="text-gray-500 mt-2">{% trans 'Try adjusting your search or filter criteria' %}</p>
+                <a href="{% url 'services:list' %}" class="inline-block mt-4 bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors">{% trans 'View All Services' %}</a>
+            </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Service Inquiry Modal -->
+<div id="inquiryModal" tabindex="-1" aria-hidden="true" class="fixed top-0 left-0 right-0 z-50 hidden w-full p-4 overflow-x-hidden overflow-y-auto md:inset-0 h-[calc(100%-1rem)] max-h-full">
+    <div class="relative w-full max-w-2xl max-h-full">
+        <div class="relative bg-white rounded-lg shadow">
+            <div class="flex items-center justify-between p-4 border-b rounded-t">
+                <h5 class="text-xl font-semibold text-gray-800" id="inquiryModalLabel">{% trans 'Service Inquiry' %}</h5>
+                <button type="button" class="text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm p-1.5 ml-auto inline-flex items-center" data-modal-toggle="inquiryModal">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
+                </button>
+            </div>
+            <div class="p-6">
+                {% include 'pages/services/inquiry_form.html' %}
+            </div>
+        </div>
+    </div>
+</div>
+
+{% block extra_js %}
+<script>
+let currentServiceId = {{ service.id|default:0 }};
+let currentServiceTitle = '{{ service.title|escapejs|default:"Medical Service" }}';
+
+function openServiceInquiry(serviceId, serviceTitle) {
+    currentServiceId = serviceId;
+    currentServiceTitle = serviceTitle;
+    document.getElementById('serviceId').value = serviceId;
+    document.querySelector('#inquiryModalLabel').textContent = `{% trans "Inquiry for" %}: ${serviceTitle}`;
+    // Flowbite modalını aç
+    const modal = new Flowbite.Modal(document.getElementById('inquiryModal'));
+    modal.show();
+}
+
+function openImageModal(imageSrc, caption) {
+    document.getElementById('imageModalImg').src = imageSrc;
+    document.getElementById('imageModalTitle').textContent = caption;
+    const imageModal = new Flowbite.Modal(document.getElementById('imageModal'));
+    imageModal.show();
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    if (document.getElementById('serviceId')) {
+        document.getElementById('serviceId').value = currentServiceId;
+    }
+
+    // Process YouTube video URL
+    const iframe = document.querySelector('iframe');
+    if (iframe) {
+        let src = iframe.getAttribute('src');
+        if (src && src.includes('youtube.com/watch')) {
+            const videoId = src.split('v=')[1]?.split('&')[0];
+            if (videoId) {
+                iframe.setAttribute('src', `https://www.youtube.com/embed/${videoId}`);
+            }
+        }
+    }
+});
+</script>
+{% endblock %}

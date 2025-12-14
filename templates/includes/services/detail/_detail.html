@@ -1,0 +1,222 @@
+{% load static %}
+{% load i18n %}
+
+<!-- Second Section: Key Highlights (Tailwind) -->
+<section id="details" class="relative">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
+    <div class="rounded-2xl overflow-hidden ring-1 ring-white/10 shadow-xl">
+      <!-- Harmonized background with hero -->
+      <div class="bg-gradient-to-b from-[#08243f] via-[#0b2b4d]/95 to-[#0f365f]">
+        <div class="grid gap-8 p-6 sm:p-8 md:grid-cols-3">
+          <!-- Left: Heading + Description -->
+          <div class="md:col-span-2">
+            <div class="inline-flex items-center gap-2 rounded-full bg-white/5 px-3 py-1 text-xs font-medium text-cyan-200 ring-1 ring-white/10">
+              <i class="bi bi-info-circle text-cyan-300"></i>
+              <span>{% trans 'Highlights' %}</span>
+            </div>
+            <h2 class="mt-3 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+              {{ service.about_heading|default:_('About This Service') }}
+            </h2>
+            <p class="mt-3 max-w-2xl text-sm sm:text-base text-slate-200/85">
+              {{ service.short_description|default:service.description|truncatewords:35|default:_('No description available.') }}
+            </p>
+          </div>
+
+          <!-- Right: Small feature items -->
+          <div class="flex flex-col gap-3">
+            {% if service.duration %}
+            <div class="group flex items-center gap-3 rounded-xl bg-white/5 p-4 ring-1 ring-white/10 shadow-sm transition-all duration-200 hover:bg-white/10 hover:shadow-md">
+              <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-cyan-400/20 ring-1 ring-cyan-300/30">
+                <i class="bi bi-clock text-cyan-300"></i>
+              </div>
+              <div class="min-w-0">
+                <p class="text-sm font-semibold text-white">{% trans 'Duration' %}</p>
+                <p class="truncate text-xs text-slate-200/80">{{ service.duration }}</p>
+              </div>
+            </div>
+            {% endif %}
+
+            {% if service.price_range %}
+            <div class="group flex items-center gap-3 rounded-xl bg-white/5 p-4 ring-1 ring-white/10 shadow-sm transition-all duration-200 hover:bg-white/10 hover:shadow-md">
+              <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-cyan-400/20 ring-1 ring-cyan-300/30">
+                <i class="bi bi-currency-dollar text-cyan-300"></i>
+              </div>
+              <div class="min-w-0">
+                <p class="text-sm font-semibold text-white">{% trans 'Price Range' %}</p>
+                <p class="truncate text-xs text-slate-200/80">{{ service.price_range }}</p>
+              </div>
+            </div>
+            {% endif %}
+
+            {% if service.requires_consultation %}
+            <div class="group flex items-center gap-3 rounded-xl bg-white/5 p-4 ring-1 ring-white/10 shadow-sm transition-all duration-200 hover:bg-white/10 hover:shadow-md">
+              <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-cyan-400/20 ring-1 ring-cyan-300/30">
+                <i class="bi bi-chat-dots text-cyan-300"></i>
+              </div>
+              <div class="min-w-0">
+                <p class="text-sm font-semibold text-white">{% trans 'Consultation' %}</p>
+                <p class="truncate text-xs text-slate-200/80">{% trans 'Required' %}</p>
+              </div>
+            </div>
+            {% else %}
+            <div class="group flex items-center gap-3 rounded-xl bg-white/5 p-4 ring-1 ring-white/10 shadow-sm transition-all duration-200 hover:bg-white/10 hover:shadow-md">
+              <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-cyan-400/20 ring-1 ring-cyan-300/30">
+                <i class="bi bi-chat-dots text-cyan-300"></i>
+              </div>
+              <div class="min-w-0">
+                <p class="text-sm font-semibold text-white">{% trans 'Consultation' %}</p>
+                <p class="truncate text-xs text-slate-200/80">{% trans 'Not Required' %}</p>
+              </div>
+            </div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+    </section>
+
+<!-- Service Details (Tailwind) -->
+<section class="py-12">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="grid gap-8 lg:grid-cols-3">
+      <!-- Main content -->
+      <div class="lg:col-span-2 space-y-6">
+        <!-- Description -->
+        <div class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-white/10">
+          <h2 class="text-xl font-semibold text-slate-900 dark:text-white">{{ service.about_heading|default:_('About This Service') }}</h2>
+          <div class="prose prose-slate mt-3 max-w-none text-slate-700 dark:prose-invert dark:text-slate-200">{{ service.description|linebreaks|default:_('No description available.') }}</div>
+        </div>
+
+        <!-- Procedure Details -->
+        {% if service.procedure_details %}
+        <div class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-white/10">
+          <h3 class="text-lg font-semibold text-slate-900 dark:text-white">{{ service.procedure_details_heading|default:_('Procedure Details') }}</h3>
+          <div class="prose prose-slate mt-3 max-w-none text-slate-700 dark:prose-invert dark:text-slate-200">{{ service.procedure_details|linebreaks|default:_('No procedure details available.') }}</div>
+        </div>
+        {% endif %}
+
+        <!-- Benefits -->
+        {% if service.benefits %}
+        <div class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-white/10">
+          <h3 class="text-lg font-semibold text-slate-900 dark:text-white">{{ service.benefits_heading|default:_('Benefits') }}</h3>
+          <div class="prose prose-slate mt-3 max-w-none text-slate-700 dark:prose-invert dark:text-slate-200">{{ service.benefits|linebreaks|default:_('No benefits listed.') }}</div>
+        </div>
+        {% endif %}
+
+        <!-- Preparation Instructions -->
+        {% if service.preparation_instructions %}
+        <div class="rounded-2xl border border-blue-200/60 bg-blue-50 p-6 shadow-sm dark:border-cyan-300/20 dark:bg-cyan-900/20">
+          <div class="flex items-start gap-3">
+            <i class="bi bi-info-circle text-blue-600 dark:text-cyan-300 text-xl"></i>
+            <div>
+              <h3 class="text-lg font-semibold text-blue-900 dark:text-cyan-100">{{ service.preparation_instructions_heading|default:_('Preparation Instructions') }}</h3>
+              <div class="prose mt-2 max-w-none text-blue-900/80 dark:prose-invert dark:text-cyan-100/90">{{ service.preparation_instructions|linebreaks|default:_('No preparation instructions available.') }}</div>
+            </div>
+          </div>
+        </div>
+        {% endif %}
+
+        <!-- Recovery Information -->
+        {% if service.recovery_information %}
+        <div class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-white/10">
+          <h3 class="text-lg font-semibold text-slate-900 dark:text-white">{{ service.recovery_information_heading|default:_('Recovery & Aftercare') }}</h3>
+          <div class="prose prose-slate mt-3 max-w-none text-slate-700 dark:prose-invert dark:text-slate-200">{{ service.recovery_information|linebreaks|default:_('No recovery information available.') }}</div>
+        </div>
+        {% endif %}
+
+        <!-- Risks & Considerations -->
+        {% if service.risks_considerations %}
+        <div class="rounded-2xl border border-amber-200/70 bg-amber-50 p-6 shadow-sm dark:border-amber-300/20 dark:bg-amber-900/20">
+          <div class="flex items-start gap-3">
+            <i class="bi bi-exclamation-triangle text-amber-700 dark:text-amber-300 text-xl"></i>
+            <div>
+              <h3 class="text-lg font-semibold text-amber-900 dark:text-amber-100">{{ service.risks_considerations_heading|default:_('Risks & Considerations') }}</h3>
+              <div class="prose mt-2 max-w-none text-amber-900/80 dark:prose-invert dark:text-amber-100/90">{{ service.risks_considerations|linebreaks|default:_('No risks or considerations listed.') }}</div>
+            </div>
+          </div>
+        </div>
+        {% endif %}
+
+        <!-- Video -->
+        {% if service.video_url %}
+        <div class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-white/10">
+          <h3 class="text-lg font-semibold text-slate-900 dark:text-white">{{ service.video_heading|default:_('Video Information') }}</h3>
+          <div class="mt-4 aspect-video overflow-hidden rounded-xl ring-1 ring-slate-200 dark:ring-white/10">
+            <iframe src="{{ service.video_url }}" title="{{ service.title|escape|default:_('Medical Service') }} - {% trans 'Video' %}" allowfullscreen class="h-full w-full"></iframe>
+          </div>
+        </div>
+        {% endif %}
+
+        <!-- Gallery -->
+        {% if gallery_images %}
+        <div class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-white/10">
+          <h3 class="text-lg font-semibold text-slate-900 dark:text-white">{{ service.gallery_heading|default:_('Gallery') }}</h3>
+          <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
+            {% for image in gallery_images %}
+            <button type="button" class="group relative overflow-hidden rounded-xl ring-1 ring-slate-200 transition hover:shadow-md dark:ring-white/10"
+                    onclick="openImageModal('{{ image.image.url|default:'/placeholder.svg?height=180&width=300' }}', '{{ image.caption|default:service.title|escapejs }}')">
+              <img src="{{ image.image.url|default:'/placeholder.svg?height=180&width=300' }}" alt="{{ image.caption|default:service.title|escape|default:_('Gallery Image') }}" class="h-36 w-full object-cover transition duration-300 group-hover:scale-105"/>
+            </button>
+            {% endfor %}
+          </div>
+        </div>
+        {% endif %}
+      </div>
+
+      <!-- Sidebar -->
+      <aside class="lg:col-span-1">
+        <div class="sticky top-24 rounded-2xl bg-white p-6 shadow-lg ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-white/10">
+          <h5 class="text-lg font-semibold text-slate-900 dark:text-white">{% trans 'Service Information' %}</h5>
+          <div class="mt-4 space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-medium text-slate-600 dark:text-slate-300">{% trans 'Category' %}</span>
+              <span class="inline-flex items-center rounded-full px-2.5 py-1 text-xs font-medium text-white" style="background-color: #0066cc">{{ service.category_name|default:'Service Category' }}</span>
+            </div>
+
+            {% if service.duration %}
+            <div class="flex items-center gap-3 rounded-xl bg-slate-50 p-3 ring-1 ring-slate-200 dark:bg-white/5 dark:ring-white/10">
+              <i class="bi bi-clock text-cyan-600 dark:text-cyan-300"></i>
+              <div class="text-sm text-slate-700 dark:text-slate-200">{{ service.duration }}</div>
+            </div>
+            {% endif %}
+
+            {% if service.price_range %}
+            <div class="flex items-center gap-3 rounded-xl bg-slate-50 p-3 ring-1 ring-slate-200 dark:bg-white/5 dark:ring-white/10">
+              <i class="bi bi-currency-dollar text-cyan-600 dark:text-cyan-300"></i>
+              <div class="text-sm text-slate-700 dark:text-slate-200">{{ service.price_range }}</div>
+            </div>
+            {% endif %}
+
+            <div class="flex items-center gap-3 rounded-xl bg-slate-50 p-3 ring-1 ring-slate-200 dark:bg-white/5 dark:ring-white/10">
+              <i class="bi bi-chat-dots text-cyan-600 dark:text-cyan-300"></i>
+              <div class="text-sm text-slate-700 dark:text-slate-200">
+                {% trans 'Consultation' %}: 
+                {% if service.requires_consultation %}
+                  <span class="font-medium text-amber-600 dark:text-amber-300">{% trans 'Required' %}</span>
+                {% else %}
+                  <span class="font-medium text-emerald-600 dark:text-emerald-300">{% trans 'Not Required' %}</span>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+
+          <!-- CTAs -->
+          <div class="mt-6 space-y-3">
+            <button class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-cyan-400 px-5 py-3 text-sm font-semibold text-slate-900 shadow-lg shadow-cyan-400/20 ring-1 ring-slate-200 transition-transform duration-200 hover:scale-[1.02] hover:bg-cyan-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
+                    onclick="openServiceInquiry({{ service.id }}, '{{ service.title|escapejs }}')"
+                    data-bs-toggle="modal" data-bs-target="#inquiryModal">
+              <i class="bi bi-calendar-check"></i>{% trans 'Book Consultation' %}
+            </button>
+
+            <button class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-white/5 px-5 py-3 text-sm font-semibold text-slate-900 ring-1 ring-slate-200 transition-all duration-200 hover:bg-white/10 hover:shadow-md dark:text-white dark:ring-white/10"
+                    data-bs-toggle="modal" data-bs-target="#contactModal">
+              <i class="bi bi-telephone"></i>{% trans 'Call Now' %}
+            </button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+

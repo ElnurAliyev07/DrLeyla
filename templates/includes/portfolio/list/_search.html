@@ -1,0 +1,112 @@
+{% load static %}
+{% load i18n %}
+<!-- Modern Filters and Search Section -->
+<section class="relative py-8 bg-gradient-to-br from-slate-800 via-blue-950 to-teal-900 text-white overflow-hidden">
+  <!-- Subtle Background Elements -->
+  <div class="absolute inset-0 opacity-8 pointer-events-none">
+    <div class="absolute top-1/4 left-1/5 w-64 h-64 bg-gradient-to-r from-blue-300/40 to-teal-300/40 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-1/4 right-1/5 w-48 h-48 bg-gradient-to-r from-teal-300/40 to-green-300/40 rounded-full blur-3xl"></div>
+  </div>
+
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="bg-white/5 backdrop-blur-lg border border-white/10 rounded-2xl p-6 sm:p-8">
+      <!-- Search and Sort -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 mb-6">
+        <!-- Search Form -->
+        <form method="get" class="group relative">
+          <div class="absolute -inset-0.5 bg-gradient-to-r from-blue-400 to-teal-500 rounded-xl blur opacity-15 group-hover:opacity-40 transition duration-300"></div>
+          <div class="relative flex items-center gap-2">
+            <input type="text" name="search" class="form-control w-full bg-slate-900/80 border border-white/10 text-white placeholder-gray-400 rounded-xl py-2.5 px-4 focus:ring-2 focus:ring-blue-400 focus:border-transparent transition-all duration-200" 
+                   placeholder="{% trans 'Search portfolio...' %}" 
+                   value="{{ search_query|default:'' }}">
+            <button type="submit" class="relative bg-gradient-to-r from-blue-500 to-teal-500 text-white font-semibold rounded-xl py-2.5 px-4 hover:scale-105 hover:shadow-md hover:shadow-blue-500/20 transition-all duration-200 flex items-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+              </svg>
+              {% trans 'Search' %}
+            </button>
+          </div>
+        </form>
+
+        <!-- Sort Dropdown -->
+        <div class="group relative flex justify-center md:justify-end">
+          <div class="absolute -inset-0.5 bg-gradient-to-r from-blue-400 to-teal-500 rounded-xl blur opacity-15 group-hover:opacity-40 transition duration-300"></div>
+          <select class="relative bg-slate-900/80 border border-white/10 text-white rounded-xl py-2.5 px-4 focus:ring-2 focus:ring-blue-400 focus:border-transparent transition-all duration-200" style="width: auto;" onchange="updateSort(this.value)">
+            <option value="featured" {% if sort_by == 'featured' %}selected{% endif %}>{% trans 'Featured First' %}</option>
+            <option value="date" {% if sort_by == 'date' %}selected{% endif %}>{% trans 'Most Recent' %}</option>
+            <option value="rating" {% if sort_by == 'rating' %}selected{% endif %}>{% trans 'Highest Rated' %}</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Category Filters -->
+      <div class="category-filters mb-6">
+        <h6 class="text-lg font-semibold text-transparent bg-clip-text bg-gradient-to-r from-white to-blue-100 mb-3">{% trans 'Categories' %}</h6>
+        <div class="flex flex-wrap gap-2 justify-center">
+          <a href="{% url 'portfolio:list' %}" 
+             class="group relative bg-white/5 backdrop-blur-md border border-white/10 text-white font-medium text-sm rounded-xl py-2 px-4 hover:bg-gradient-to-r hover:from-blue-500/80 hover:to-teal-500/80 hover:scale-105 transition-all duration-200">
+            <div class="absolute -inset-0.5 bg-gradient-to-r from-blue-400 to-teal-500 rounded-xl blur opacity-15 group-hover:opacity-40 transition duration-200"></div>
+            <span class="relative">{% trans 'All Categories' %}</span>
+          </a>
+          {% for category in categories %}
+            <a href="{% url 'portfolio:list' %}?category={{ category.slug }}" 
+               class="group relative bg-white/5 backdrop-blur-md border border-white/10 text-white font-medium text-sm rounded-xl py-2 px-4 hover:bg-gradient-to-r hover:from-blue-500/80 hover:to-teal-500/80 hover:scale-105 transition-all duration-200">
+              <div class="absolute -inset-0.5 bg-gradient-to-r from-blue-400 to-teal-500 rounded-xl blur opacity-15 group-hover:opacity-40 transition duration-200"></div>
+              <span class="relative flex items-center gap-1.5">
+                <i class="{{ category.icon_class|default:'bi bi-heart-pulse' }} text-sm"></i>
+                {{ category.name }}
+              </span>
+            </a>
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- Predefined Filters -->
+      {% if predefined_filters %}
+        <div class="predefined-filters">
+          <h6 class="text-lg font-semibold text-transparent bg-clip-text bg-gradient-to-r from-white to-blue-100 mb-3">{% trans 'Quick Filters' %}</h6>
+          <div class="flex flex-wrap gap-2 justify-center">
+            {% for filter in predefined_filters %}
+              <a href="{% url 'portfolio:list' %}?filter={{ filter.slug }}" 
+                 class="group relative bg-white/5 backdrop-blur-md border border-white/10 text-white font-medium text-sm rounded-xl py-2 px-4 hover:bg-gradient-to-r hover:from-blue-500/80 hover:to-teal-500/80 hover:scale-105 transition-all duration-200 {% if selected_filter == filter %}bg-gradient-to-r from-blue-500 to-teal-500{% endif %}">
+                <div class="absolute -inset-0.5 bg-gradient-to-r from-blue-400 to-teal-500 rounded-xl blur opacity-15 group-hover:opacity-40 transition duration-200"></div>
+                <span class="relative">{{ filter.name }}</span>
+              </a>
+            {% endfor %}
+          </div>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- GSAP Animation Script -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      gsap.registerPlugin(ScrollTrigger);
+
+      // Fade-up animations for search, sort, and filters
+      gsap.fromTo('', 
+        { opacity: 0, y: 20 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.6,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: '',
+            start: 'top 90%',
+            toggleActions: 'play none none none',
+            once: true
+          }
+        }
+      );
+    });
+
+    // Sort update function
+    function updateSort(value) {
+      const url = new URL(window.location);
+      url.searchParams.set('sort', value);
+      window.location.href = url.toString();
+    }
+  </script>
+</section>

@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load i18n %}
+
+{% block meta %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% if service.logo %}
+        <link rel="icon" href="{{ service.logo.url }}" type="image/png" />
+    {% else %}
+        <link rel="icon" href="{{ site_settings.default_logo.url }}" type="image/png" />
+    {% endif %}
+
+    <title>{{ service.meta_title|default:service.title }}</title>
+    <meta name="description" content="{{ service.meta_description|default:service.short_description|truncatechars:160 }}">
+    {% if service.meta_keywords %}
+        <meta name="keywords" content="{{ service.meta_keywords }}">
+    {% endif %}
+    <meta name="robots" content="{{ service.robots_meta|default:'index, follow' }}">
+    <link rel="canonical" href="{{ request.build_absolute_uri|default:service.get_canonical_url }}">
+    <meta name="robots" content="{% if service.no_index %}noindex{% else %}index{% endif %}, {% if service.no_follow %}nofollow{% else %}follow{% endif %}" />
+    <meta property="og:title" content="{{ service.og_title|default:service.title }}">
+    <meta property="og:description" content="{{ service.og_description|default:service.short_description|truncatechars:200 }}">
+    {% if service.get_og_image %}
+        <meta property="og:image" content="{{ request.build_absolute_uri|default:'' }}{{ service.get_og_image }}">
+    {% endif %}
+    <meta property="og:url" content="{{ request.build_absolute_uri|default:service.get_canonical_url }}">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ service.twitter_title|default:service.title }}">
+    <meta name="twitter:description" content="{{ service.twitter_description|default:service.short_description|truncatechars:200 }}">
+    {% if service.get_twitter_image %}
+        <meta name="twitter:image" content="{{ request.build_absolute_uri|default:'' }}{{ service.get_twitter_image }}">
+    {% endif %}
+
+{% endblock %}
+
+{% block content %}
+
+{% include 'includes/services/detail/_hero.html' %}
+{% include 'includes/services/detail/_detail.html' %}
+{% include 'includes/services/detail/_faq.html' %}
+{% include 'includes/services/detail/_related_s.html' %}
+{% include 'includes/services/detail/_modal.html' %}
+
+{% endblock %}

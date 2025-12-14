@@ -1,0 +1,129 @@
+{% load i18n %}
+{% load static %}
+
+<form id="serviceInquiryForm" class="space-y-6">
+    <input type="hidden" id="serviceId" name="service_id">
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+            <label for="fullName" class="block text-sm font-medium text-gray-700">{% trans 'Full Name' %} *</label>
+            <input type="text" class="mt-1 w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500" id="fullName" name="full_name" required>
+        </div>
+        <div>
+            <label for="age" class="block text-sm font-medium text-gray-700">{% trans 'Age' %}</label>
+            <input type="number" class="mt-1 w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500" id="age" name="age" min="1" max="120">
+        </div>
+        <div>
+            <label for="email" class="block text-sm font-medium text-gray-700">{% trans 'Email' %} *</label>
+            <input type="email" class="mt-1 w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500" id="email" name="email" required>
+        </div>
+        <div>
+            <label for="phone" class="block text-sm font-medium text-gray-700">{% trans 'Phone' %} *</label>
+            <input type="tel" class="mt-1 w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500" id="phone" name="phone" required>
+        </div>
+        <div>
+            <label for="preferredDate" class="block text-sm font-medium text-gray-700">{% trans 'Preferred Date' %}</label>
+            <input type="date" class="mt-1 w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500" id="preferredDate" name="preferred_date" min="{% now 'Y-m-d' %}">
+        </div>
+        <div>
+            <label for="preferredTime" class="block text-sm font-medium text-gray-700">{% trans 'Preferred Time' %}</label>
+            <select class="mt-1 w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500" id="preferredTime" name="preferred_time">
+                <option value="">{% trans 'Select time' %}</option>
+                <option value="morning">{% trans 'Morning (9:00-12:00)' %}</option>
+                <option value="afternoon">{% trans 'Afternoon (12:00-17:00)' %}</option>
+                <option value="evening">{% trans 'Evening (17:00-19:00)' %}</option>
+            </select>
+        </div>
+        <div class="col-span-1 md:col-span-2">
+            <label for="message" class="block text-sm font-medium text-gray-700">{% trans 'Message/Questions' %}</label>
+            <textarea class="mt-1 w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500" id="message" name="message" rows="3" placeholder="{% trans 'Please describe your needs or any questions you have...' %}"></textarea>
+        </div>
+        
+        <!-- Medical Information (Optional) -->
+        <div class="col-span-1 md:col-span-2">
+            <h6 class="text-gray-500 font-semibold">{% trans 'Medical Information (Optional)' %}</h6>
+            <small class="text-gray-400">{% trans 'This information helps us provide better care' %}</small>
+        </div>
+        <div class="col-span-1 md:col-span-2">
+            <label for="medicalConditions" class="block text-sm font-medium text-gray-700">{% trans 'Medical Conditions' %}</label>
+            <textarea class="mt-1 w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500" id="medicalConditions" name="medical_conditions" rows="2" placeholder="{% trans 'Any relevant medical conditions...' %}"></textarea>
+        </div>
+        <div>
+            <label for="medications" class="block text-sm font-medium text-gray-700">{% trans 'Current Medications' %}</label>
+            <textarea class="mt-1 w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500" id="medications" name="medications" rows="2" placeholder="{% trans 'List current medications...' %}"></textarea>
+        </div>
+        <div>
+            <label for="allergies" class="block text-sm font-medium text-gray-700">{% trans 'Allergies' %}</label>
+            <textarea class="mt-1 w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500" id="allergies" name="allergies" rows="2" placeholder="{% trans 'Any known allergies...' %}"></textarea>
+        </div>
+        
+        <!-- Consent -->
+        <div class="col-span-1 md:col-span-2">
+            <div class="flex items-center">
+                <input class="h-4 w-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500" type="checkbox" id="privacyConsent" name="privacy_consent" required>
+                <label class="ml-2 text-sm text-gray-700" for="privacyConsent">
+                    {% trans 'I agree to the processing of my personal data for medical consultation purposes' %} *
+                </label>
+            </div>
+        </div>
+        <div class="col-span-1 md:col-span-2">
+            <div class="flex items-center">
+                <input class="h-4 w-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500" type="checkbox" id="marketingConsent" name="marketing_consent">
+                <label class="ml-2 text-sm text-gray-700" for="marketingConsent">
+                    {% trans 'I would like to receive information about other services and health tips' %}
+                </label>
+            </div>
+        </div>
+        
+        <div class="col-span-1 md:col-span-2">
+            <button type="submit" class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors">
+                <i class="bi bi-send mr-2"></i>{% trans 'Send Inquiry' %}
+            </button>
+        </div>
+    </div>
+</form>
+
+<script>
+document.getElementById('serviceInquiryForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const formData = new FormData(this);
+    const data = Object.fromEntries(formData.entries());
+    
+    // Convert checkboxes to boolean
+    data.privacy_consent = formData.has('privacy_consent');
+    data.marketing_consent = formData.has('marketing_consent');
+    
+    // Show loading state
+    const submitBtn = this.querySelector('button[type="submit"]');
+    const originalText = submitBtn.innerHTML;
+    submitBtn.innerHTML = '<i class="bi bi-arrow-clockwise spin mr-2"></i>{% trans "Sending..." %}';
+    submitBtn.disabled = true;
+    
+    fetch('{% url "services:inquiry" %}', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': '{{ csrf_token }}',
+        },
+        body: JSON.stringify(data)
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            showNotification(data.message, 'success');
+            this.reset();
+            Flowbite.Modal.getInstance(document.getElementById('inquiryModal')).hide();
+        } else {
+            showNotification(data.message, 'danger');
+        }
+    })
+    .catch(error => {
+        showNotification('{% trans "An error occurred. Please try again." %}', 'danger');
+    })
+    .finally(() => {
+        submitBtn.innerHTML = originalText;
+        submitBtn.disabled = false;
+    });
+});
+</script>

@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load i18n %}
+
+{% block content %}
+
+{% include 'includes/gallery/list/_hero.html' %}
+{% include 'includes/gallery/list/_featured_albums.html' %}
+{% include 'includes/gallery/list/_recent_albums.html' %}
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const elements = document.querySelectorAll('.animate-on-scroll');
+    
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.2
+    });
+
+    elements.forEach(element => {
+        observer.observe(element);
+    });
+
+    const images = document.querySelectorAll('img[data-src]');
+    const imgObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const img = entry.target;
+                img.src = img.dataset.src;
+                img.removeAttribute('data-src');
+                observer.unobserve(img);
+            }
+        });
+    }, {
+        threshold: 0.1
+    });
+
+    images.forEach(img => imgObserver.observe(img));
+});
+</script>
+{% endblock %}

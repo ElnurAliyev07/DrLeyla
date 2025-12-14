@@ -1,0 +1,17 @@
+{% load static %}
+{% load i18n %}
+
+<!-- Album Header -->
+<section class="album-header bg-gradient-to-b from-[#041c33] to-[#2e4b6b] p-8 shadow-2xl animate-on-scroll flex items-center justify-center min-h-[300px]">
+    <div class="container mx-auto px-4 text-center">
+        <h1 class="text-4xl md:text-5xl font-extrabold text-white bg-gradient-to-r from-white to-blue-200 bg-clip-text text-transparent mb-4 tracking-tight">{% trans "Media Gallery" %}</h1>
+        <p class="text-lg md:text-xl text-blue-100 leading-relaxed max-w-3xl mx-auto mb-6">{% trans "Explore our collection of medical procedures, facilities, and educational content" %}</p>
+        <div class="flex items-center justify-center gap-4 mb-6">
+            <span class="bg-blue-500 text-white px-4 py-2 rounded-full text-sm font-semibold">{{ page_obj.paginator.count|default:0 }} {% trans "items" %}</span>
+            <span class="bg-gray-700 text-white px-4 py-2 rounded-full text-sm font-semibold">{{ album.date_created|date:"F Y"|default:'N/A' }}</span>
+            {% if album.is_featured %}
+                <span class="bg-yellow-400 text-black px-4 py-2 rounded-full text-sm font-semibold">{% trans "Featured" %}</span>
+            {% endif %}
+        </div>
+    </div>
+</section>

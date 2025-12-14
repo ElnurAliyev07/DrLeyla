@@ -1,0 +1,36 @@
+{% load static %}
+{% load i18n %}
+
+<!-- Related Services -->
+{% if related_services %}
+<section class="related-services py-4 animate-on-scroll">
+    <div class="container">
+        <div class="text-center mb-4">
+            <h2 class="display-5 fw-bold">{% trans 'Related Services' %}</h2>
+            <p class="lead text-muted">{% trans 'Other services you might be interested in' %}</p>
+        </div>
+        <div class="row g-3">
+            {% for related_service in related_services %}
+                <div class="col-lg-4 col-md-6">
+                    <div class="card h-100 service-card">
+                        {% if related_service.featured_image %}
+                            <img src="{{ related_service.featured_image.url }}" alt="{{ related_service.title|escape }}" class="card-img-top">
+                        {% else %}
+                            <img src="{% static 'images/default-service.jpg' %}" alt="{{ related_service.title|escape|default:'Related Service' }}" class="card-img-top">
+                        {% endif %}
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">{{ related_service.title|default:'Related Service' }}</h5>
+                            <p class="card-text text-muted flex-grow-1">
+                                {{ related_service.short_description|default:related_service.description|truncatewords:15|default:'Lorem ipsum dolor sit amet.' }}
+                            </p>
+                            <a href="{{ related_service.get_absolute_url|default:'#' }}" class="btn btn-outline-primary">
+                                {% trans 'Learn More' %}
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}

@@ -1,0 +1,285 @@
+{% load static %}
+{% load i18n %}
+<!-- Portfolio Grid -->
+<section class="portfolio-grid relative py-12 md:py-16 bg-gradient-to-br from-gray-900 via-blue-900 to-teal-800 overflow-hidden">
+    <!-- Background Decorations -->
+    <div class="absolute inset-0 bg-gradient-to-br from-blue-500/20 to-teal-500/20 opacity-30"></div>
+    <div class="absolute top-0 left-1/4 w-64 h-64 bg-blue-400/40 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-0 right-1/4 w-80 h-80 bg-teal-400/40 rounded-full blur-3xl"></div>
+
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <!-- Category/Filter Header -->
+        {% if selected_category %}
+            <div class="mb-8 animate-fade-in-up">
+                <h2 class="text-2xl md:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-white to-teal-200 mb-2">
+                    {% trans 'Category' %}: {{ selected_category.name }}
+                </h2>
+                {% if selected_category.description %}
+                    <p class="text-lg text-teal-100/90 max-w-2xl">
+                        {{ selected_category.description }}
+                    </p>
+                {% endif %}
+            </div>
+        {% endif %}
+        
+        {% if selected_filter %}
+            <div class="mb-8 animate-fade-in-up">
+                <h2 class="text-2xl md:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-white to-teal-200 mb-2">
+                    {% trans 'Filter' %}: {{ selected_filter.name }}
+                </h2>
+                {% if selected_filter.description %}
+                    <p class="text-lg text-teal-100/90 max-w-2xl">
+                        {{ selected_filter.description }}
+                    </p>
+                {% endif %}
+            </div>
+        {% endif %}
+        
+        <!-- Portfolio Items -->
+        {% if items %}
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="portfolioGrid">
+                {% for item in items %}
+                    <div class="portfolio-item group relative bg-white/10 backdrop-blur-lg border border-white/20 rounded-3xl overflow-hidden transition-all duration-300 hover:bg-white/15 hover:scale-[1.01] hover:shadow-md hover:shadow-teal-500/20 animate-fade-in-up">
+                        <div class="absolute inset-0 bg-gradient-to-r from-blue-400/10 to-teal-400/10 rounded-3xl opacity-0 group-hover:opacity-30 transition-opacity duration-300"></div>
+                        <div class="relative">
+                            <!-- Before/After Images -->
+                            <div class="relative w-full h-56 overflow-hidden">
+                                <img src="{{ item.before_image.url|default:'/placeholder.svg?height=220&width=400' }}"
+                                     alt="{{ item.title }} - Before"
+                                     class="absolute inset-0 w-full h-full object-cover portfolio-before transition-opacity duration-300"
+                                     style="opacity: 0;">
+                                <img src="{{ item.after_image.url|default:'/placeholder.svg?height=220&width=400' }}"
+                                     alt="{{ item.title }} - After"
+                                     class="absolute inset-0 w-full h-full object-cover portfolio-after transition-opacity duration-300"
+                                     style="opacity: 1;">
+                                <!-- Overlay -->
+                                <div class="portfolio-overlay absolute inset-0 bg-gradient-to-b from-transparent to-black/60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                    <div class="text-center text-white">
+                                        <h5 class="text-lg font-semibold">{{ item.title }}</h5>
+                                        <p class="text-sm">{{ item.category.name }}</p>
+                                        {% if item.satisfaction_rating %}
+                                            <div class="rating mb-2 flex justify-center">
+                                                {% for i in "12345" %}
+                                                    {% if forloop.counter <= item.satisfaction_rating %}
+                                                        <svg class="w-5 h-5 text-yellow-300" fill="currentColor" viewBox="0 0 20 20">
+                                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.97a1 1 0 00.95.69h4.15c.969 0 1.371 1.24.588 1.81l-3.357 2.44a1 1 0 00-.364 1.118l1.287 3.97c.3.921-.755 1.688-1.54 1.118l-3.357-2.44a1 1 0 00-1.175 0l-3.357 2.44c-.784.57-1.84-.197-1.54-1.118l1.287-3.97a1 1 0 00-.364-1.118L2.936 8.397c-.784-.57-.381-1.81.588-1.81h4.15a1 1 0 00.95-.69l1.286-3.97z"/>
+                                                        </svg>
+                                                    {% else %}
+                                                        <svg class="w-5 h-5 text-gray-500" fill="currentColor" viewBox="0 0 20 20">
+                                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.97a1 1 0 00.95.69h4.15c.969 0 1.371 1.24.588 1.81l-3.357 2.44a1 1 0 00-.364 1.118l1.287 3.97c.3.921-.755 1.688-1.54 1.118l-3.357-2.44a1 1 0 00-1.175 0l-3.357 2.44c-.784.57-1.84-.197-1.54-1.118l1.287-3.97a1 1 0 00-.364-1.118L2.936 8.397c-.784-.57-.381-1.81.588-1.81h4.15a1 1 0 00.95-.69l1.286-3.97z"/>
+                                                        </svg>
+                                                    {% endif %}
+                                                {% endfor %}
+                                            </div>
+                                        {% endif %}
+                                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0zm-3 9c-4.97 0-9-4.03-9-9s4.03-9 9-9 9 4.03 9 9c0 .99-.16 1.94-.45 2.84"></path>
+                                        </svg>
+                                    </div>
+                                </div>
+                                <!-- Before/After Toggle -->
+                                <div class="absolute top-4 right-4">
+                                    <button class="before-after-toggle relative px-3 py-1 bg-gradient-to-r from-blue-500 to-teal-500 text-white font-medium rounded-lg hover:bg-gradient-to-r hover:from-blue-600 hover:to-teal-600 transition-all duration-300"
+                                            onclick="toggleBeforeAfter(this)">
+                                        <span class="relative z-10">{% trans 'Before' %}</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <!-- Card Body -->
+                            <div class="p-6">
+                                <div class="flex flex-wrap gap-2 mb-3">
+                                    <span class="inline-flex items-center px-3 py-1 bg-gradient-to-r"
+                                          style="background-color: {{ item.category.color|default:'#008080' }};">
+                                        <i class="{{ item.category.icon_class|default:'bi bi-heart-pulse' }} me-1 text-white"></i>
+                                        <span class="text-white text-sm">{{ item.category.name }}</span>
+                                    </span>
+                                    {% if item.is_featured %}
+                                        <span class="inline-flex items-center px-3 py-1 bg-yellow-300 text-gray-900 text-sm rounded-lg">
+                                            {% trans 'Featured' %}
+                                        </span>
+                                    {% endif %}
+                                </div>
+                                <h5 class="text-lg font-semibold text-white mb-2">{{ item.title }}</h5>
+                                <p class="text-gray-300 text-sm">{{ item.description|truncatewords:15|default:'Lorem ipsum dolor sit amet.' }}</p>
+                                <div class="flex flex-wrap gap-4 mt-3 mb-4">
+                                    {% if item.procedure_date %}
+                                        <small class="text-gray-300 flex items-center">
+                                            <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                            </svg>
+                                            {{ item.procedure_date|date:"M Y" }}
+                                        </small>
+                                    {% endif %}
+                                    {% if item.duration %}
+                                        <small class="text-gray-300 flex items-center">
+                                            <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                            </svg>
+                                            {{ item.duration }}
+                                        </small>
+                                    {% endif %}
+                                </div>
+                                <a href="{{ item.get_absolute_url|default:'#' }}"
+                                   class="relative block w-full bg-gradient-to-r from-blue-500 to-teal-500 text-white font-semibold py-3 px-6 rounded-xl hover:bg-gradient-to-r hover:from-blue-600 hover:to-teal-600 focus:outline-none focus:ring-4 focus:ring-teal-400/50 transition-all duration-300 hover:shadow-lg group">
+                                    <span class="relative z-10">{% trans 'View Details' %}</span>
+                                    <div class="absolute inset-0 bg-gradient-to-r from-blue-400 to-teal-400 opacity-0 group-hover:opacity-20 transition-opacity duration-300"></div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+            
+            <!-- Pagination -->
+            {% if items.has_other_pages %}
+                <nav aria-label="{% trans 'Portfolio pagination' %}" class="mt-8">
+                    <ul class="flex justify-center gap-2">
+                        {% if items.has_previous %}
+                            <li>
+                                <a class="relative px-4 py-2 bg-gray-800/80 border border-white/20 rounded-xl text-gray-100 hover:bg-gradient-to-r hover:from-blue-600 hover:to-teal-600 transition-all duration-300 group"
+                                   href="?page={{ items.previous_page_number }}{% if selected_category %}&category={{ selected_category.slug }}{% endif %}{% if search_query %}&search={{ search_query }}{% endif %}{% if sort_by %}&sort={{ sort_by }}{% endif %}">
+                                    <span class="relative z-10"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg></span>
+                                    <div class="absolute inset-0 bg-gradient-to-r from-blue-400 to-teal-400 opacity-0 group-hover:opacity-20 transition-opacity duration-300"></div>
+                                </a>
+                            </li>
+                        {% endif %}
+                        
+                        {% for num in items.paginator.page_range %}
+                            {% if items.number == num %}
+                                <li>
+                                    <span class="relative px-4 py-2 bg-gradient-to-r from-blue-500 to-teal-500 text-white rounded-xl font-semibold transition-all duration-300">
+                                        {{ num }}
+                                    </span>
+                                </li>
+                            {% elif num > items.number|add:'-3' and num < items.number|add:'3' %}
+                                <li>
+                                    <a class="relative px-4 py-2 bg-gray-800/80 border border-white/20 rounded-xl text-gray-100 hover:bg-gradient-to-r hover:from-blue-600 hover:to-teal-600 transition-all duration-300 group"
+                                       href="?page={{ num }}{% if selected_category %}&category={{ selected_category.slug }}{% endif %}{% if search_query %}&search={{ search_query }}{% endif %}{% if sort_by %}&sort={{ sort_by }}{% endif %}">
+                                        <span class="relative z-10">{{ num }}</span>
+                                        <div class="absolute inset-0 bg-gradient-to-r from-blue-400 to-teal-400 opacity-0 group-hover:opacity-20 transition-opacity duration-300"></div>
+                                    </a>
+                                </li>
+                            {% endif %}
+                        {% endfor %}
+                        
+                        {% if items.has_next %}
+                            <li>
+                                <a class="relative px-4 py-2 bg-gray-800/80 border border-white/20 rounded-xl text-gray-100 hover:bg-gradient-to-r hover:from-blue-600 hover:to-teal-600 transition-all duration-300 group"
+                                   href="?page={{ items.next_page_number }}{% if selected_category %}&category={{ selected_category.slug }}{% endif %}{% if search_query %}&search={{ search_query }}{% endif %}{% if sort_by %}&sort={{ sort_by }}{% endif %}">
+                                    <span class="relative z-10"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg></span>
+                                    <div class="absolute inset-0 bg-gradient-to-r from-blue-400 to-teal-400 opacity-0 group-hover:opacity-20 transition-opacity duration-300"></div>
+                                </a>
+                            </li>
+                        {% endif %}
+                    </ul>
+                </nav>
+            {% endif %}
+        {% else %}
+            <div class="text-center py-8">
+                <svg class="w-12 h-12 text-gray-400 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                </svg>
+                <h4 class="text-xl font-semibold text-gray-300 mb-2">{% trans 'No portfolio items found' %}</h4>
+                <p class="text-gray-300 mb-4">{% trans 'Try adjusting your search or filter criteria' %}</p>
+                <a href="{% url 'portfolio:list' %}"
+                   class="relative inline-block bg-gradient-to-r from-blue-500 to-teal-500 text-white font-semibold py-3 px-6 rounded-xl hover:bg-gradient-to-r hover:from-blue-600 hover:to-teal-600 focus:outline-none focus:ring-4 focus:ring-teal-400/50 transition-all duration-300 hover:shadow-lg group">
+                    <span class="relative z-10">{% trans 'View All Portfolio' %}</span>
+                    <div class="absolute inset-0 bg-gradient-to-r from-blue-400 to-teal-400 opacity-0 group-hover:opacity-20 transition-opacity duration-300"></div>
+                </a>
+            </div>
+        {% endif %}
+    </div>
+</section>
+
+<style>
+/* Animations */
+@keyframes fade-in-up {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in-up {
+    animation: fade-in-up 0.6s ease-out forwards;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #38bdf8, #14b8a6);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #14b8a6, #38bdf8);
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .animate-fade-in-up {
+        animation: none;
+        opacity: 1;
+    }
+}
+
+/* Focus States */
+button:focus-visible, a:focus-visible {
+    outline: 2px solid #38bdf8;
+    outline-offset: 2px;
+}
+
+/* Before/After Toggle */
+.portfolio-before, .portfolio-after {
+    transition: opacity 0.3s ease;
+}
+.portfolio-before.show, .portfolio-item:hover .portfolio-before {
+    opacity: 1 !important;
+}
+.portfolio-after.show, .portfolio-item:not(:hover) .portfolio-after {
+    opacity: 1 !important;
+}
+.portfolio-before:not(.show), .portfolio-item:hover .portfolio-after {
+    opacity: 0 !important;
+}
+.portfolio-after:not(.show), .portfolio-item:not(:hover) .portfolio-before {
+    opacity: 0 !important;
+}
+</style>
+
+<script>
+function toggleBeforeAfter(button) {
+    const card = button.closest('.portfolio-item');
+    const beforeImage = card.querySelector('.portfolio-before');
+    const afterImage = card.querySelector('.portfolio-after');
+    const isBefore = beforeImage.classList.contains('show');
+    
+    beforeImage.classList.toggle('show');
+    afterImage.classList.toggle('show');
+    button.textContent = isBefore ? '{% trans "Before" %}' : '{% trans "After" %}';
+}
+
+// Hover effect for Before/After
+document.querySelectorAll('.portfolio-item').forEach(item => {
+    const button = item.querySelector('.before-after-toggle');
+    item.addEventListener('mouseenter', () => {
+        const beforeImage = item.querySelector('.portfolio-before');
+        const afterImage = item.querySelector('.portfolio-after');
+        beforeImage.classList.add('show');
+        afterImage.classList.remove('show');
+        button.textContent = '{% trans "After" %}';
+    });
+    item.addEventListener('mouseleave', () => {
+        const beforeImage = item.querySelector('.portfolio-before');
+        const afterImage = item.querySelector('.portfolio-after');
+        beforeImage.classList.remove('show');
+        afterImage.classList.add('show');
+        button.textContent = '{% trans "Before" %}';
+    });
+});
+</script>

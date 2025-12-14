@@ -1,0 +1,197 @@
+/* General section styling */
+.ul-about {
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+}
+
+/* .ul-section-spacing {
+    padding-top: clamp(60px, 6.31vw, 120px);
+    padding-bottom: clamp(60px, 6.31vw, 120px);
+} */
+
+/* Container styling */
+.ul-container {
+    --container-space-x: 30px;
+    max-width: calc(clamp(1040px, 68.31vw, 1300px) + var(--container-space-x));
+    padding-left: calc(var(--container-space-x) / 2);
+    padding-right: calc(var(--container-space-x) / 2);
+    margin: 0 auto;
+}
+
+/* Timetable wrapper */
+.ul-about-timetable-wrapper {
+    background: linear-gradient(90deg, #041C33 0%, #213C84 100%);
+    color: white;
+    border-radius: 16px;
+    text-align: center;
+    overflow: hidden;
+    position: relative;
+}
+.ul-about-timetable-wrapper::before {
+    content: "";
+    position: absolute;
+    background: url("/static/img/banner-vector-1.svg") no-repeat bottom right / cover;
+    top: 0;
+    left: 0;
+    width: clamp(150px, 8.93vw, 170px);
+    aspect-ratio: 170 / 177;
+    display: inline-block;
+}
+/* Timetable content */
+.ul-about-timetable {
+    padding: clamp(30px, 2.52vw, 48px) clamp(20px, 2.1vw, 40px) 0;
+}
+
+.ul-about-timetable-title {
+    font-size: clamp(20px, 1.26vw, 24px);
+    font-weight: 700;
+    padding-bottom: clamp(14px, 1.26vw, 24px);
+    border-bottom: 1px solid rgba(206, 207, 208, 0.16);
+}
+
+.ul-about-timetable-item {
+    border-bottom: 1px dashed rgba(206, 207, 208, 0.32);
+    padding: clamp(10px, 0.84vw, 16px) 0;
+}
+
+.ul-about-timetable-day {
+    font-family: var(--font-lato, "Lato", sans-serif);
+    font-size: clamp(17px, 1.05vw, 20px);
+    font-weight: 500;
+    display: block;
+    margin-bottom: clamp(3px, 0.32vw, 6px);
+}
+
+.ul-about-timetable-time {
+    font-family: var(--font-lato, "Lato", sans-serif);
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: clamp(15px, 0.95vw, 18px);
+}
+
+/* Contact section */
+.ul-about-contact {
+    background-color: #0D6DFD;
+    padding: clamp(12px, 1.26vw, 24px) clamp(21px, 2.21vw, 42px) clamp(25px, 2.68vw, 51px);
+}
+
+.ul-about-contact-title {
+    color: white;
+    font-weight: 500;
+    font-size: clamp(17px, 1.05vw, 20px);
+    margin-bottom: 6px;
+}
+.ul-about-contact-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.ul-about-contact-list li a {
+    color: #f2f2f2;
+    text-decoration: none;
+    font-size: clamp(15px, 0.95vw, 18px);
+}
+
+/* Vector image */
+.ul-about-vector {
+    position: absolute;
+    z-index: -1;
+    width: clamp(0px, 19.34vw, 368px);
+    right: 0;
+    bottom: 0;
+}
+
+/* Text content */
+.ul-about-txt {
+    padding-left: clamp(32px, 3.36vw, 64px);
+}
+
+.ul-section-sub-title {
+    color: var(--ul-secondary);
+    border: 1.5px solid rgb(32, 126, 208);
+    display: inline-flex;
+    align-items: center;
+    gap: clamp(5px, 0.42vw, 8px);
+    padding: clamp(3px, 0.26vw, 5px) clamp(12px, 0.89vw, 17px);
+    border-radius: 40px;
+    margin-bottom: clamp(5px, 0.42vw, 8px);
+    font-family: var(--font-lato, "Lato", sans-serif);
+    font-size: clamp(15px, 0.95vw, 18px);
+    font-weight: 600;
+}
+
+.ul-section-sub-title::before {
+    content: "💙";
+    font-size: 1.1em;   /* ürəyin ölçüsü */
+    display: inline-block;
+}
+
+
+.ul-section-title {
+    font-weight: 800;
+    font-size: clamp(26px, 2.52vw, 48px);
+    margin-bottom: clamp(8px, 0.58vw, 11px);
+    letter-spacing: 0.5px;
+}
+
+.ul-about-descr {
+    font-size: 17px;
+    color: rgba(4, 28, 51, 0.7);
+    margin-bottom: 1rem;
+}
+
+/* Motto styling */
+.ul-about-motto {
+    display: flex;
+    align-items: center;
+    gap: clamp(9px, 0.63vw, 12px);
+    font-size: clamp(13px, 0.84vw, 16px);
+    color: var(--ul-gray2);
+    margin-top: clamp(14px, 1.52vw, 29px);
+    margin-bottom: clamp(24px, 2.52vw, 48px);
+}
+
+.ul-about-motto a {
+    color: gray;
+    text-decoration: none;
+}
+
+.ul-about-motto .title {
+    font-weight: 600;
+}
+
+/* Button styling */
+.ul-about-btns {
+    display: flex;
+    gap: clamp(10px, 1.05vw, 20px);
+}
+
+.ul-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: clamp(5px, 0.42vw, 8px);
+    padding: clamp(8px, 0.84vw, 16px) clamp(12px, 1.26vw, 24px);
+    background-color: #0d6dfd;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-family: var(--font-lato, "Lato", sans-serif);
+    font-size: clamp(14px, 0.95vw, 18px);
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+}
+.ul-about-btns a:first-child {
+    background-color: #0d6dfd;
+    color: white;
+}
+.ul-btn:hover {
+    background-color: darken(#0d6dfd, 10%);
+}
+.icon-arrow::before {
+    content: "🡕";   /* Heavy North East Arrow */
+    font-size: 20px;        /* oxun ümumi ölçüsü */
+    color: white; /* rəng */
+  }
+  

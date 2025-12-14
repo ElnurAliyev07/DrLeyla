@@ -1,0 +1,180 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load i18n %}
+
+{% block extra_css %}{% endblock %}
+
+{% block content %}
+<!-- Search Hero (Tailwind) -->
+<section class="relative overflow-hidden">
+  <div class="absolute inset-0 -z-10 bg-gradient-to-b from-[#041c33] via-[#0a2a4a] to-[#0f365f]"></div>
+  <div class="pointer-events-none absolute -top-16 -left-16 h-72 w-72 rounded-full bg-cyan-300/10 blur-3xl"></div>
+  <div class="pointer-events-none absolute -bottom-16 -right-24 h-80 w-80 rounded-full bg-indigo-300/10 blur-3xl"></div>
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
+    <div class="text-center text-white">
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">
+        {% trans "Search Results for" %} "{{ query|default:'Search' }}" ({{ total_results|default:0 }})
+      </h1>
+      <p class="mt-2 text-white/80">{% trans "Browse the results below or refine your query." %}</p>
+    </div>
+  </div>
+</section>
+
+<section class="py-12">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="grid gap-8 lg:grid-cols-3">
+      <!-- Main Content -->
+      <div class="lg:col-span-2">
+        {% if posts %}
+        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+          {% for post in posts %}
+          <article class="group overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200 transition hover:shadow-md">
+            <div class="relative">
+              <img src="{{ post.thumbnail.url|default:post.featured_image.url|default:'/static/images/default-blog.jpg' }}" alt="{{ post.title|default:'Blog Post' }}" class="h-52 w-full object-cover transition duration-300 group-hover:scale-[1.02]" />
+              <a href="{% url 'blog:category' post.category.slug|default:'#' %}" class="absolute left-3 top-3 inline-flex items-center rounded-full px-3 py-1 text-xs font-medium text-white shadow" style="background-color: {{ post.category.color|default:'#0066cc' }};">
+                {{ post.category.name|default:'Category' }}
+              </a>
+            </div>
+            <div class="p-5">
+              <h2 class="text-lg font-semibold text-slate-900">
+                <a href="{% url 'blog:post_detail' post.slug|default:'#' %}" class="transition-colors hover:text-cyan-600">{{ post.title|default:'Blog Post' }}</a>
+              </h2>
+              <p class="mt-2 line-clamp-3 text-sm text-slate-600">{{ post.excerpt|default:'Lorem ipsum dolor sit amet.' }}</p>
+              <div class="mt-4 flex items-center justify-between text-xs text-slate-500">
+                <span>{{ post.author|default:'Dr. Leyla' }} • {{ post.published_at|date:"M d, Y" }}</span>
+                <span class="flex items-center gap-3">
+                  <span class="inline-flex items-center gap-1"><i class="bi bi-eye"></i> {{ post.views_count|default:0 }} {% trans "views" %}</span>
+                  <span class="inline-flex items-center gap-1"><i class="bi bi-clock"></i> {{ post.reading_time|default:5 }} {% trans "min" %}</span>
+                </span>
+              </div>
+              <div class="mt-4">
+                <a href="{% url 'blog:post_detail' post.slug|default:'#' %}" class="inline-flex items-center gap-2 rounded-xl bg-cyan-400 px-4 py-2 text-sm font-semibold text-slate-900 shadow shadow-cyan-400/20 transition hover:bg-cyan-300">{% trans "Read More" %}</a>
+              </div>
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+
+        <!-- Pagination -->
+        {% if page_obj.has_other_pages %}
+        <nav class="mt-8">
+          <ul class="flex items-center justify-center gap-2">
+            {% if page_obj.has_previous %}
+            <li>
+              <a class="inline-flex h-10 w-10 items-center justify-center rounded-lg ring-1 ring-slate-300 text-slate-700 hover:bg-slate-50" href="?page={{ page_obj.previous_page_number }}&q={{ query|urlencode }}">
+                <i class="bi bi-chevron-left"></i>
+              </a>
+            </li>
+            {% endif %}
+            {% for num in page_obj.paginator.page_range %}
+              {% if page_obj.number == num %}
+              <li>
+                <span class="inline-flex h-10 min-w-10 items-center justify-center rounded-lg bg-cyan-500 px-3 text-sm font-semibold text-white">{{ num }}</span>
+              </li>
+              {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+              <li>
+                <a class="inline-flex h-10 min-w-10 items-center justify-center rounded-lg ring-1 ring-slate-300 px-3 text-sm text-slate-700 hover:bg-slate-50" href="?page={{ num }}&q={{ query|urlencode }}">{{ num }}</a>
+              </li>
+              {% endif %}
+            {% endfor %}
+            {% if page_obj.has_next %}
+            <li>
+              <a class="inline-flex h-10 w-10 items-center justify-center rounded-lg ring-1 ring-slate-300 text-slate-700 hover:bg-slate-50" href="?page={{ page_obj.next_page_number }}&q={{ query|urlencode }}">
+                <i class="bi bi-chevron-right"></i>
+              </a>
+            </li>
+            {% endif %}
+          </ul>
+        </nav>
+        {% endif %}
+        {% else %}
+        <div class="rounded-2xl bg-white p-8 text-center shadow-sm ring-1 ring-slate-200">
+          <i class="bi bi-search text-4xl text-slate-400"></i>
+          <h2 class="mt-3 text-lg font-semibold text-slate-900">{% trans "No articles found" %}</h2>
+          <p class="mt-1 text-slate-500">{% trans "Try adjusting your search criteria or browse our categories." %}</p>
+        </div>
+        {% endif %}
+      </div>
+
+      <!-- Sidebar -->
+      <aside class="space-y-6">
+        <!-- Newsletter -->
+        <div class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
+          <h5 class="text-lg font-semibold text-slate-900">{% trans "Subscribe to Newsletter" %}</h5>
+          <p class="mt-1 text-sm text-slate-600">{% trans "Get the latest medical insights delivered to your inbox" %}</p>
+          <form id="newsletter-form" method="post" action="{% url 'blog:newsletter_subscribe' %}" class="mt-4 space-y-3">
+            {% csrf_token %}
+            <div>{{ newsletter_form.email }}</div>
+            <div>{{ newsletter_form.name }}</div>
+            <button type="submit" class="inline-flex w-full items-center justify-center rounded-xl bg-cyan-500 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-cyan-600">{% trans "Subscribe" %}</button>
+          </form>
+        </div>
+
+        <!-- Categories -->
+        <div class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
+          <h5 class="text-lg font-semibold text-slate-900">{% trans "Categories" %}</h5>
+          <ul class="mt-3 space-y-2">
+            {% for category in categories %}
+            <li>
+              <a href="{{ category.get_absolute_url|default:'#' }}" class="flex items-center justify-between rounded-xl px-3 py-2 text-slate-700 transition hover:bg-slate-50">
+                <span class="inline-flex items-center gap-2">
+                  <i class="{{ category.icon|default:'bi bi-heart-pulse' }}" style="color: {{ category.color|default:'#0066cc' }};"></i>
+                  {{ category.name|default:'Category' }}
+                </span>
+                <span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700">{{ category.post_count|default:0 }}</span>
+              </a>
+            </li>
+            {% endfor %}
+          </ul>
+        </div>
+
+        <!-- Recent Posts -->
+        <div class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
+          <h5 class="text-lg font-semibold text-slate-900">{% trans "Recent Posts" %}</h5>
+          {% for post in recent_posts %}
+          <div class="mt-3 flex items-center gap-3">
+            <img src="{{ post.thumbnail.url|default:post.featured_image.url|default:'/static/images/default-blog.jpg' }}" alt="{{ post.title|default:'Recent Post' }}" class="h-14 w-14 rounded-lg object-cover" />
+            <div>
+              <h6 class="text-sm font-medium text-slate-900">
+                <a href="{{ post.get_absolute_url|default:'#' }}" class="transition-colors hover:text-cyan-600">{{ post.title|truncatewords:8|default:'Recent Post' }}</a>
+              </h6>
+              <small class="text-xs text-slate-500">{{ post.published_at|date:"M d, Y" }}</small>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.getElementById('newsletter-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const formData = new FormData(this);
+    
+    fetch('{% url "blog:newsletter_subscribe" %}', {
+        method: 'POST',
+        body: formData,
+        headers: {
+            'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            showNotification(data.message, 'success');
+            this.reset();
+        } else {
+            showNotification(data.message, 'danger');
+        }
+    })
+    .catch(error => {
+        showNotification('{% trans "An error occurred. Please try again." %}', 'danger');
+    });
+});
+</script>
+{% endblock %}

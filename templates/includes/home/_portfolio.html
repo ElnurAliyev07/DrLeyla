@@ -1,0 +1,243 @@
+{% load static %}
+{% load i18n %}
+
+<!-- Portfolio Preview -->
+<section class="scroll-section relative py-12 lg:py-16 bg-gradient-to-br from-[#0a2744] to-[#1a3a6e] overflow-hidden">
+    
+    <!-- Background decorative elements -->
+    <div class="absolute inset-0 pointer-events-none">
+        <div class="absolute top-16 left-8 w-32 h-32 bg-gradient-to-br from-[#0d6dfd]/20 to-[#213c84]/20 rounded-full opacity-20 animate-pulse"></div>
+        <div class="absolute bottom-16 right-8 w-24 h-24 bg-gradient-to-br from-[#DBE9A1]/20 to-[#0d6dfd]/20 rounded-full opacity-20 animate-pulse"></div>
+    </div>
+
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <!-- Section Header -->
+        {% if results_section %}
+        <div class="text-center mb-10 lg:mb-12 animate-item opacity-0 translate-y-8 transition-all duration-700 ease-out">
+            <div class="inline-flex items-center px-3 py-1 bg-[#DBE9A1]/20 border border-[#DBE9A1]/50 rounded-full mb-3">
+                <span class="text-[#DBE9A1] font-semibold text-sm tracking-wide">
+                    <i class="bi bi-heart-fill mr-1"></i>
+                    {{ results_section.title }}
+                </span>
+            </div>
+            <p class="text-lg sm:text-xl text-white/70 max-w-3xl mx-auto leading-relaxed">{{ results_section.description }}</p>
+        </div>
+        {% else %}
+        <div class="text-center mb-10 lg:mb-12 animate-item opacity-0 translate-y-8 transition-all duration-700 ease-out">
+            <div class="inline-flex items-center px-3 py-1 bg-[#DBE9A1]/20 border border-[#DBE9A1]/50 rounded-full mb-3">
+                <span class="text-[#DBE9A1] font-semibold text-sm tracking-wide">
+                    <i class="bi bi-heart-fill mr-1"></i>
+                    {% trans 'Nəticələrimiz' %}
+                </span>
+            </div>
+            <p class="text-lg sm:text-xl text-white/70 max-w-3xl mx-auto leading-relaxed">{% trans 'Rinoplastika əməliyyatlarımızın əvvəl və sonra nəticələri' %}</p>
+        </div>
+        {% endif %}
+
+        <!-- Grid with wider cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+            {% for item in featured_portfolio|slice:":3" %}
+                <div class="group portfolio-item animate-item opacity-0 translate-y-8 transition-all duration-700 ease-out">
+                    <a href="{{ item.get_absolute_url }}" class="block">
+                        <div class="bg-white/10 backdrop-blur-sm rounded-2xl shadow-lg hover:shadow-xl border border-white/20 overflow-hidden transition-all duration-300 transform hover:-translate-y-1">
+                            <div class="relative overflow-hidden h-48 sm:h-52">
+                                {% if item.before_image %}
+                                    <img src="{{ item.before_image.url }}" alt="{{ item.title }} - Before" 
+                                         class="absolute inset-0 w-full h-full object-cover transition-opacity duration-500 portfolio-before opacity-0 group-hover:opacity-100" />
+                                {% else %}
+                                    <img src="{% static 'img/port.webp' %}" alt="{% trans 'Medical Procedure' %} - Before" 
+                                         class="absolute inset-0 w-full h-full object-cover transition-opacity duration-500 portfolio-before opacity-0 group-hover:opacity-100" />
+                                {% endif %}
+                                
+                                {% if item.after_image %}
+                                    <img src="{{ item.after_image.url }}" alt="{{ item.title }} - After" 
+                                         class="absolute inset-0 w-full h-full object-cover transition-opacity duration-500 portfolio-after opacity-100 group-hover:opacity-0" />
+                                {% else %}
+                                    <img src="{% static 'img/port.webp' %}" alt="{% trans 'Medical Procedure' %} - After" 
+                                         class="absolute inset-0 w-full h-full object-cover transition-opacity duration-500 portfolio-after opacity-100 group-hover:opacity-0" />
+                                {% endif %}
+                                
+                                <!-- Overlay -->
+                                <div class="absolute inset-0 bg-gradient-to-t from-[#041c33]/60 via-[#041c33]/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-center justify-center">
+                                    <div class="text-center text-white transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                                        <h5 class="text-lg font-bold mb-2">{{ item.title }}</h5>
+                                        <p class="text-sm opacity-90 mb-4">{{ item.category.name }}</p>
+                                        <div class="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center mx-auto">
+                                            <i class="bi bi-eye text-lg"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Before/After Toggle Button -->
+                                <div class="absolute top-3 right-3">
+                                    <button onclick="toggleBeforeAfter(event, this)" 
+                                            class="px-2.5 py-1 bg-white/90 backdrop-blur-sm text-[#041c33] text-xs font-semibold rounded-full border border-white/50 hover:bg-[#DBE9A1] hover:text-[#041c33] transition-all duration-300 shadow-md">
+                                        {% trans 'Before' %}
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="p-4 text-center">
+                                <h6 class="text-lg font-bold text-white mb-2">{{ item.title }}</h6>
+                                {% if item.satisfaction_rating %}
+                                    <div class="flex justify-center space-x-1 mb-2">
+                                        {% for i in "12345" %}
+                                            <svg class="w-5 h-5 {% if forloop.counter <= item.satisfaction_rating %}text-[#DBE9A1]{% else %}text-white/30{% endif %}" fill="currentColor" viewBox="0 0 20 20">
+                                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.97a1 1 0 00.95.69h4.15c.969 0 1.371 1.24.588 1.81l-3.357 2.44a1 1 0 00-.364 1.118l1.287 3.97c.3.921-.755 1.688-1.54 1.118l-3.357-2.44a1 1 0 00-1.175 0l-3.357 2.44c-.784.57-1.84-.197-1.54-1.118l1.287-3.97a1 1 0 00-.364-1.118L2.27 9.397c-.783-.57-.38-1.81.588-1.81h4.15a1 1 0 00.95-.69l1.286-3.97z"/>
+                                            </svg>
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            {% empty %}
+                {% for i in "123" %}
+                    <div class="group portfolio-item animate-item opacity-0 translate-y-8 transition-all duration-700 ease-out">
+                        <a href="{% url 'portfolio:list' %}" class="block">
+                            <div class="bg-white/10 backdrop-blur-sm rounded-2xl shadow-lg hover:shadow-xl border border-white/20 overflow-hidden transition-all duration-300 transform hover:-translate-y-1">
+                                <div class="relative overflow-hidden h-48 sm:h-52">
+                                    <img src="{% static 'img/port.webp' %}" alt="{% trans 'Medical Procedure' %} - Before" 
+                                         class="absolute inset-0 w-full h-full object-cover transition-opacity duration-500 portfolio-before opacity-0 group-hover:opacity-100" />
+                                    <img src="{% static 'img/port.webp' %}" alt="{% trans 'Medical Procedure' %} - After" 
+                                         class="absolute inset-0 w-full h-full object-cover transition-opacity duration-500 portfolio-after opacity-100 group-hover:opacity-0" />
+                                    
+                                    <div class="absolute inset-0 bg-gradient-to-t from-[#041c33]/60 via-[#041c33]/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-center justify-center">
+                                        <div class="text-center text-white transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                                            <h5 class="text-lg font-bold mb-2">{% trans 'Medical Procedure' %}</h5>
+                                            <p class="text-sm opacity-90 mb-4">{% trans 'Professional Treatment' %}</p>
+                                            <div class="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center mx-auto">
+                                                <i class="bi bi-eye text-lg"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="absolute top-3 right-3">
+                                        <button onclick="toggleBeforeAfter(event, this)" 
+                                                class="px-2.5 py-1 bg-white/90 backdrop-blur-sm text-[#041c33] text-xs font-semibold rounded-full border border-white/50 hover:bg-[#DBE9A1] hover:text-[#041c33] transition-all duration-300 shadow-md">
+                                            {% trans 'Before' %}
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <div class="p-4 text-center">
+                                    <h6 class="text-lg font-bold text-white mb-2">{% trans 'Medical Procedure' %}</h6>
+                                    <div class="flex justify-center space-x-1 mb-2">
+                                        {% for i in "12345" %}
+                                            <svg class="w-5 h-5 {% if forloop.counter <= 4 %}text-[#DBE9A1]{% else %}text-white/30{% endif %}" fill="currentColor" viewBox="0 0 20 20">
+                                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.97a1 1 0 00.95.69h4.15c.969 0 1.371 1.24.588 1.81l-3.357 2.44a1 1 0 00-.364 1.118l1.287 3.97c.3.921-.755 1.688-1.54 1.118l-3.357-2.44a1 1 0 00-1.175 0l-3.357 2.44c-.784.57-1.84-.197-1.54-1.118l1.287-3.97a1 1 0 00-.364-1.118L2.27 9.397c-.783-.57-.38-1.81.588-1.81h4.15a1 1 0 00.95-.69l1.286-3.97z"/>
+                                            </svg>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                {% endfor %}
+            {% endfor %}
+        </div>
+
+        <!-- CTA button -->
+        <div class="text-center mt-10 lg:mt-12 animate-item opacity-0 translate-y-8 transition-all duration-700 ease-out">
+            <a href="{% url 'portfolio:list' %}" 
+               class="group inline-flex items-center px-6 py-3 bg-[#0d6dfd] hover:bg-[#DBE9A1] hover:text-[#041c33] text-white font-semibold text-base rounded-lg transition-all duration-300 transform hover:scale-105 shadow-md hover:shadow-lg">
+                <span>{% trans 'View Portfolio' %}</span>
+                <i class="bi bi-arrow-right ml-2 transition-transform group-hover:translate-x-1"></i>
+            </a>
+        </div>
+    </div>
+
+    <style>
+        /* Vector animation */
+        @keyframes pulse {
+            0%, 100% { opacity: 0.2; transform: scale(0.9); }
+            50% { opacity: 0.3; transform: scale(1.1); }
+        }
+
+        .animate-vector {
+            transition: transform 1s ease-out, opacity 1s ease-out;
+        }
+
+        .scale-90 {
+            transform: scale(0.9);
+        }
+
+        .scale-100 {
+            transform: scale(1);
+        }
+    </style>
+</section>
+
+<!-- JavaScript for before/after toggle functionality and scroll animations -->
+<script>
+function toggleBeforeAfter(event, button) {
+    event.preventDefault();
+    const portfolioItem = button.closest('.portfolio-item');
+    const beforeImg = portfolioItem.querySelector('.portfolio-before');
+    const afterImg = portfolioItem.querySelector('.portfolio-after');
+    
+    if (beforeImg.style.opacity === '1') {
+        beforeImg.style.opacity = '0';
+        afterImg.style.opacity = '1';
+        button.textContent = '{% trans "Before" %}';
+    } else {
+        beforeImg.style.opacity = '1';
+        afterImg.style.opacity = '0';
+        button.textContent = '{% trans "After" %}';
+    }
+}
+
+// Ensure hover effect works as expected
+document.querySelectorAll('.portfolio-item').forEach(item => {
+    item.addEventListener('mouseenter', () => {
+        const beforeImg = item.querySelector('.portfolio-before');
+        const afterImg = item.querySelector('.portfolio-after');
+        const toggleButton = item.querySelector('button');
+        beforeImg.style.opacity = '1';
+        afterImg.style.opacity = '0';
+        if (toggleButton) toggleButton.textContent = '{% trans "After" %}';
+    });
+    item.addEventListener('mouseleave', () => {
+        const beforeImg = item.querySelector('.portfolio-before');
+        const afterImg = item.querySelector('.portfolio-after');
+        const toggleButton = item.querySelector('button');
+        beforeImg.style.opacity = '0';
+        afterImg.style.opacity = '1';
+        if (toggleButton) toggleButton.textContent = '{% trans "Before" %}';
+    });
+});
+
+// Scroll animation for stagger effect
+document.addEventListener('DOMContentLoaded', function() {
+    const sections = document.querySelectorAll('.scroll-section');
+    
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+    
+    const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                // Animate vectors
+                const vectors = entry.target.querySelectorAll('.animate-vector');
+                vectors.forEach(vector => vector.classList.add('scale-100'));
+                
+                // Animate child items with staggered delays
+                const items = entry.target.querySelectorAll('.animate-item');
+                items.forEach((item, index) => {
+                    setTimeout(() => {
+                        item.classList.remove('opacity-0', 'translate-y-8');
+                        item.classList.add('opacity-100', 'translate-y-0');
+                    }, index * 150);
+                });
+                
+                observer.unobserve(entry.target);
+            }
+        });
+    }, observerOptions);
+    
+    sections.forEach(section => observer.observe(section));
+});
+</script>

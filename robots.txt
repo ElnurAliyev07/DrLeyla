@@ -1,0 +1,93 @@
+# robots.txt for drleyla.mediamarketinq.az
+# Dr. leyla Media Marketing Website
+
+# Bütün axtarış mühərrikləri üçün əsas qaydalar
+User-agent: *
+
+# İcazə verilən səhifələr
+Allow: /
+Allow: /about
+Allow: /services
+Allow: /portfolio
+Allow: /gallery
+Allow: /blog
+Allow: /contact
+
+# Alt səhifələr
+Allow: /portfolio/
+Allow: /services/
+Allow: /blog/
+
+# Static resurslar
+Allow: /css/
+Allow: /js/
+Allow: /images/
+Allow: /fonts/
+Allow: /uploads/
+Allow: /assets/
+Allow: /media/
+
+# İcazə verilməyən sahələr
+Disallow: /admin/
+Disallow: /wp-admin/
+Disallow: /wp-includes/
+Disallow: /wp-content/plugins/
+Disallow: /wp-content/themes/
+Disallow: /private/
+Disallow: /temp/
+Disallow: /backup/
+Disallow: /test/
+Disallow: /dev/
+Disallow: /*.pdf$
+Disallow: /*?print=1
+Disallow: /search/
+Disallow: /*?s=
+Disallow: /*?search=
+Disallow: /*?lang=*&*
+
+# Duplicate content (dil parametrləri)
+Disallow: /*?lang=az
+Disallow: /*?lang=en  
+Disallow: /*?lang=ru
+Disallow: /*&lang=*
+
+# Google Bot üçün xüsusi qaydalar
+User-agent: Googlebot
+Allow: /
+Allow: /sitemap.xml
+Allow: /robots.txt
+Crawl-delay: 1
+
+# Bing Bot üçün qaydalar
+User-agent: Bingbot
+Allow: /
+Allow: /sitemap.xml
+Crawl-delay: 2
+
+# Yandex Bot üçün qaydalar (Rusiya bazarı üçün)
+User-agent: YandexBot
+Allow: /
+Allow: /sitemap.xml
+Crawl-delay: 1
+
+# Spam və pis botlar
+User-agent: SemrushBot
+Disallow: /
+
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: MJ12bot
+Disallow: /
+
+User-agent: DotBot
+Disallow: /
+
+User-agent: BLEXBot
+Disallow: /
+
+# Sitemap məkanının göstərilməsi
+Sitemap: https://drleyla.mediamarketinq.az/sitemap.xml
+
+# Host göstəricisi (əsas domain)
+Host: https://drleyla.mediamarketinq.az

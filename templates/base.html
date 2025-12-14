@@ -1,0 +1,571 @@
+{% load static %}
+{% load i18n %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}" dir="{% if LANGUAGE_BIDI %}rtl{% else %}ltr{% endif %}">
+<head>
+    {% block meta %}
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ seo_data.seo_title|default:site_settings.site_title }}</title>
+
+    {% if seo_data.logo %}
+        <link rel="icon" href="{{ seo_data.logo }}" type="image/png" />
+    {% else %}
+        <link rel="icon" href="{{ site_settings.default_logo.url }}" type="image/png" />
+    {% endif %}
+
+    <meta name="description" content="{{ seo_data.seo_description|default:site_settings.meta_description }}" />
+    <meta name="keywords" content="{{ seo_data.meta_keywords|default:site_settings.meta_keywords }}" />
+    <link rel="canonical" href="{{ seo_data.canonical_url|default:request.build_absolute_uri }}" />
+    <meta name="robots" content="{% if seo_data.no_index %}noindex{% else %}index{% endif %}, {% if seo_data.no_follow %}nofollow{% else %}follow{% endif %}" />
+
+    <!-- Open Graph and Twitter Meta -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="{{ site_settings.site_title }}" />
+    {% get_current_language as current_language %}
+    <meta property="og:locale" content="{{ current_language }}_{{ current_language|upper }}" />
+    <meta property="og:title" content="{{ seo_data.og_title|default:seo_data.seo_title|default:site_settings.site_title }}" />
+    <meta property="og:description" content="{{ seo_data.og_description|default:seo_data.seo_description|default:site_settings.meta_description }}" />
+
+    <meta property="og:image" content="{{ seo_data.og_image }}" />
+    <meta property="og:image:alt" content="{{ seo_data.og_title|default:seo_data.seo_title|default:site_settings.site_title }}" />
+    
+    <meta property="og:url" content="{{ seo_data.canonical_url|default:request.build_absolute_uri }}" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@yourhandle" />
+    <meta name="twitter:title" content="{{ seo_data.og_title|default:seo_data.seo_title|default:site_settings.site_title }}" />
+    <meta name="twitter:description" content="{{ seo_data.og_description|default:seo_data.seo_description|default:site_settings.meta_description }}" />
+    
+    <meta name="twitter:image" content="{{ seo_data.og_image }}" />
+
+    <meta name="author" content="{{ site_settings.navbar_brand }}" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="theme-color" content="#2196f3" />
+    {% endblock %}
+
+    <!-- External Styles -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollToPlugin.min.js" defer></script>
+    <script src="{% static 'js/main.js' %}" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@2.5.2/dist/flowbite.min.js"></script>
+
+    <!-- Modern Preloader and Smooth Scroll Styles -->
+    <style>
+        /* Modern Preloader Styles */
+        .preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 9999;
+            background: #ffffff;
+            transition: opacity 0.5s ease-out;
+        }
+        
+        .preloader-content {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+            background: #ffffff;
+        }
+        
+        .curtain-left, .curtain-right {
+            position: absolute;
+            top: 0;
+            width: 50%;
+            height: 100%;
+            background: #ffffff;
+            z-index: 3;
+            will-change: transform;
+        }
+        
+        .curtain-left { left: 0; transform-origin: left; }
+        .curtain-right { right: 0; transform-origin: right; }
+        
+        .preloader.hidden {
+            pointer-events: none;
+            opacity: 0;
+            visibility: hidden;
+        }
+        
+        /* Loading Spinner */
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid rgba(33, 150, 243, 0.1);
+            border-radius: 50%;
+            border-top-color: #2196f3;
+            animation: spin 1s ease-in-out infinite;
+            margin-bottom: 20px;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Loading Text */
+        .loading-text {
+            font-family: 'Inter', sans-serif;
+            font-size: 18px;
+            font-weight: 500;
+            color: #2196f3;
+            letter-spacing: 0.5px;
+        }
+        
+        .loading-dots {
+            display: inline-block;
+            position: relative;
+            width: 20px;
+            height: 20px;
+            vertical-align: middle;
+        }
+        
+        .loading-dots:after {
+            content: '...';
+            position: absolute;
+            left: 0;
+            animation: dots 1.5s steps(4, end) infinite;
+        }
+        
+        @keyframes dots {
+            0% { content: ''; }
+            25% { content: '.'; }
+            50% { content: '..'; }
+            75% { content: '...'; }
+            100% { content: ''; }
+        }
+        /* Preloader with Curtain Effect */
+        .preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 9999;
+            overflow: hidden;
+        }
+        
+        .preloader-content {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #f8fdff 0%, #e3f2fd 50%, #ffffff 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .curtain-left, .curtain-right {
+            position: absolute;
+            top: 0;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(135deg, #f8fdff 0%, #e3f2fd 50%, #ffffff 100%);
+            z-index: 10001;
+        }
+        
+        .curtain-left {
+            left: 0;
+            transform-origin: left center;
+        }
+        
+        .curtain-right {
+            right: 0;
+            transform-origin: right center;
+        }
+        
+        .preloader.hidden {
+            pointer-events: none;
+        }
+        
+        .main-content {
+            opacity: 0;
+            transform: scale(0.98);
+        }
+        
+        /* Centered Spinner */
+        .spinner {
+            width: 48px;
+            height: 48px;
+            border: 4px solid rgba(33, 150, 243, 0.25);
+            border-top-color: #2196f3;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Enhanced Smooth Scroll Animations */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        .animate-fade-up {
+            opacity: 0;
+            transform: translateY(40px);
+        }
+        
+        .animate-fade-up.in-view {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .animate-slide-right {
+            opacity: 0;
+            transform: translateX(-50px);
+        }
+        
+        .animate-slide-right.in-view {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .animate-slide-left {
+            opacity: 0;
+            transform: translateX(50px);
+        }
+        
+        .animate-slide-left.in-view {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .animate-scale {
+            opacity: 0;
+            transform: scale(0.9);
+        }
+        
+        .animate-scale.in-view {
+            opacity: 1;
+            transform: scale(1);
+        }
+        
+        .animate-stagger > * {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .animate-stagger.in-view > * {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Respect Reduced Motion */
+        @media (prefers-reduced-motion: reduce) {
+            .tablet-pill, .medical-cross, .particle, .loading-text, 
+            .animate-fade-up, .animate-slide-right, .animate-slide-left, 
+            .animate-scale, .animate-stagger > * {
+                animation: none;
+                transition: none;
+                opacity: 1 !important;
+                transform: none !important;
+            }
+            html { scroll-behavior: auto; }
+        }
+        
+        /* Mobile Optimization */
+        @media (max-width: 768px) {
+            .medical-tablet { width: 100px; height: 50px; }
+            .tablet-pill { width: 100px; height: 50px; }
+            .loading-text { font-size: 16px; }
+            .medical-particles { width: 150px; height: 150px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Modern Preloader with Curtain Effect -->
+    <div class="preloader" id="preloader">
+        <!-- Preloader Content -->
+        <div class="preloader-content">
+            <!-- Loading Spinner -->
+            <div class="spinner"></div>
+            
+            <!-- Loading Text -->
+            <div class="loading-text">
+                Yüklənir<span class="loading-dots"></span>
+            </div>
+        </div>
+        
+        <!-- Curtain Elements -->
+        <div class="curtain-left" id="curtainLeft"></div>
+        <div class="curtain-right" id="curtainRight"></div>
+    </div>
+
+    {% include 'includes/base/_navbar.html' %}
+
+    <main class="main-content">
+        {% block content %}
+        
+        <!-- Example Sections demonstrating scroll animations -->
+        <section class="section animate-scale min-h-[60vh] flex items-center justify-center bg-gradient-to-br from-sky-50 via-white to-sky-100">
+            <div class="text-center px-6">
+                <h1 class="text-3xl md:text-5xl font-semibold text-sky-700">Smooth Page Reveal</h1>
+                <p class="mt-4 max-w-2xl mx-auto text-slate-600">Curtain opening preloader, gentle content reveal, and GSAP ScrollTrigger-powered section animations.</p>
+                <a href="#features" class="inline-block mt-8 px-6 py-3 rounded-xl bg-sky-600 text-white hover:bg-sky-700 transition">Explore Features</a>
+            </div>
+        </section>
+
+        <section id="features" class="section animate-fade-up py-20">
+            <div class="container mx-auto px-6">
+                <h2 class="text-2xl md:text-3xl font-semibold text-slate-800">On-Scroll Animations</h2>
+                <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 animate-stagger">
+                    <div class="p-6 rounded-2xl border border-slate-200 bg-white shadow-sm">
+                        <h3 class="font-semibold text-slate-800">Fade Up</h3>
+                        <p class="mt-2 text-slate-600">Sections fade and rise into place with power4.out easing.</p>
+                    </div>
+                    <div class="p-6 rounded-2xl border border-slate-200 bg-white shadow-sm animate-slide-right">
+                        <h3 class="font-semibold text-slate-800">Slide Right</h3>
+                        <p class="mt-2 text-slate-600">Elements can slide from the left to center smoothly.</p>
+                    </div>
+                    <div class="p-6 rounded-2xl border border-slate-200 bg-white shadow-sm animate-slide-left">
+                        <h3 class="font-semibold text-slate-800">Slide Left</h3>
+                        <p class="mt-2 text-slate-600">Or slide in from the right with the same easing.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section animate-fade-up py-20 bg-slate-50">
+            <div class="container mx-auto px-6">
+                <div class="grid gap-10 md:grid-cols-2 items-center">
+                    <div class="space-y-4">
+                        <h2 class="text-2xl md:text-3xl font-semibold text-slate-800">Production-Ready</h2>
+                        <p class="text-slate-600">Built with TailwindCSS and GSAP, respects reduced motion, and optimized for mobile.</p>
+                    </div>
+                    <div class="h-48 rounded-2xl bg-gradient-to-r from-sky-200 to-emerald-200 parallax-element"></div>
+                </div>
+            </div>
+        </section>
+
+        {% endblock %}
+    </main>
+
+    {% include 'includes/base/_footer.html' %}
+    {% include 'includes/base/_cta.html' %}
+    {% include 'includes/base/_privmodal.html' %}
+    {% include 'includes/home/_contact.html' %}
+
+    <!-- Modern Animation Script -->
+    <script>
+        // Modern Preloader with Curtain Opening Effect
+        document.addEventListener('DOMContentLoaded', () => {
+            const preloader = document.getElementById('preloader');
+            const curtainLeft = document.getElementById('curtainLeft');
+            const curtainRight = document.getElementById('curtainRight');
+            const mainContent = document.querySelector('.main-content');
+            
+            // Set initial styles
+            mainContent.style.opacity = '0';
+            mainContent.style.transform = 'scale(0.98)';
+            
+            // Create GSAP timeline for animations
+            const tl = gsap.timeline({
+                defaults: { ease: "power4.out" },
+                onComplete: () => {
+                    // Clean up after animation completes
+                    preloader.classList.add('hidden');
+                    mainContent.style.opacity = '1';
+                    mainContent.style.transform = 'scale(1)';
+                    document.body.style.overflow = 'auto';
+                    
+                    // Initialize scroll animations
+                    initScrollAnimations();
+                }
+            });
+            
+            // Animation sequence
+            tl.to([curtainLeft, curtainRight], {
+                x: (i) => i === 0 ? '-100%' : '100%',
+                duration: 1.2,
+                stagger: 0.05
+            })
+            .to(preloader, {
+                opacity: 0,
+                duration: 0.8,
+                onStart: () => {
+                    // Fade in main content during preloader fade out
+                    mainContent.style.opacity = '1';
+                    mainContent.style.transform = 'scale(1)';
+                }
+            }, '-=0.6'); // Overlap with curtain animation
+            
+            // Force complete after 2.5s max to prevent hanging
+            setTimeout(() => {
+                if (tl.totalProgress() < 0.9) {
+                    tl.progress(1);
+                }
+            }, 2500);
+        });
+
+        // Modern Scroll Animations with GSAP ScrollTrigger
+        function initScrollAnimations() {
+            // Register ScrollTrigger plugin
+            gsap.registerPlugin(ScrollTrigger);
+            
+            // Common animation settings
+            const animationSettings = {
+                duration: 0.8,
+                ease: "power4.out",
+                stagger: 0.1
+            };
+            
+            // Animation for fade-up elements
+            gsap.utils.toArray('.animate-fade-up, .section').forEach((el, i) => {
+                gsap.fromTo(el, 
+                    { opacity: 0, y: 40 },
+                    {
+                        scrollTrigger: {
+                            trigger: el,
+                            start: 'top 85%',
+                            toggleActions: 'play none none none',
+                            onEnter: () => el.classList.add('in-view')
+                        },
+                        ...animationSettings,
+                        y: 0,
+                        opacity: 1,
+                        delay: i * 0.1
+                    }
+                );
+            });
+            
+            // Animation for slide-right elements
+            gsap.utils.toArray('.animate-slide-right').forEach((el, i) => {
+                gsap.fromTo(el,
+                    { opacity: 0, x: -60 },
+                    {
+                        scrollTrigger: {
+                            trigger: el,
+                            start: 'top 85%',
+                            toggleActions: 'play none none none',
+                            onEnter: () => el.classList.add('in-view')
+                        },
+                        ...animationSettings,
+                        x: 0,
+                        opacity: 1,
+                        delay: i * 0.1
+                    }
+                );
+            });
+            
+            // Animation for slide-left elements
+            gsap.utils.toArray('.animate-slide-left').forEach((el, i) => {
+                gsap.fromTo(el,
+                    { opacity: 0, x: 60 },
+                    {
+                        scrollTrigger: {
+                            trigger: el,
+                            start: 'top 85%',
+                            toggleActions: 'play none none none',
+                            onEnter: () => el.classList.add('in-view')
+                        },
+                        ...animationSettings,
+                        x: 0,
+                        opacity: 1,
+                        delay: i * 0.1
+                    }
+                );
+            });
+            
+            // Animation for scale elements
+            gsap.utils.toArray('.animate-scale').forEach((el, i) => {
+                gsap.fromTo(el,
+                    { opacity: 0, scale: 0.9 },
+                    {
+                        scrollTrigger: {
+                            trigger: el,
+                            start: 'top 85%',
+                            toggleActions: 'play none none none',
+                            onEnter: () => el.classList.add('in-view')
+                        },
+                        ...animationSettings,
+                        scale: 1,
+                        opacity: 1,
+                        delay: i * 0.1
+                    }
+                );
+            });
+            
+            // Staggered animation for child elements
+            gsap.utils.toArray('.animate-stagger').forEach((el, i) => {
+                gsap.fromTo(el.children,
+                    { opacity: 0, y: 40 },
+                    {
+                        scrollTrigger: {
+                            trigger: el,
+                            start: 'top 85%',
+                            toggleActions: 'play none none none',
+                            onEnter: () => el.classList.add('in-view')
+                        },
+                        ...animationSettings,
+                        y: 0,
+                        opacity: 1,
+                        stagger: 0.1,
+                        delay: i * 0.1
+                    }
+                );
+            });
+            
+            // Refresh ScrollTrigger after all animations are set up
+            ScrollTrigger.refresh();
+        }
+
+        // Smooth scrolling for anchor links
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        gsap.to(window, {
+                            duration: 1.5, // Slightly increased for smoother scrolling
+                            scrollTo: {
+                                y: target,
+                                offsetY: 80
+                            },
+                            ease: "power3.out" // Softer easing
+                        });
+                    }
+                });
+            });
+
+            // Add hover animations for buttons and cards
+            gsap.utils.toArray(".btn, .card, .service-card").forEach(element => {
+                element.addEventListener('mouseenter', () => {
+                    gsap.to(element, {
+                        scale: 1.05,
+                        duration: 0.4, // Slightly increased for smoother hover
+                        ease: "power3.out"
+                    });
+                });
+
+                element.addEventListener('mouseleave', () => {
+                    gsap.to(element, {
+                        scale: 1,
+                        duration: 0.4,
+                        ease: "power3.out"
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{% load static %}
+{% load i18n %}
+
+<!-- Contact Modal -->
+<div id="contactModal" class="fixed inset-0 flex items-center justify-center z-50 hidden transition-opacity duration-300" tabindex="-1" aria-labelledby="contactModalLabel" aria-hidden="true">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl relative transform transition-all duration-300 scale-95 opacity-0" id="contactModalContent">
+        <div class="flex items-center justify-between p-6 border-b border-gray-200">
+            <h5 class="text-2xl font-semibold text-gray-800" id="contactModalLabel">{% trans 'Book an Appointment' %}</h5>
+            <button type="button" onclick="closeModal()" class="text-gray-500 hover:text-gray-700 transition-transform duration-200 hover:scale-110" aria-label="Close">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </div>
+        <div class="p-6 bg-gray-50">
+            {% include 'pages/contact_form/form_snippet.html' %}
+        </div>
+    </div>
+</div>

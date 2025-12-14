@@ -1,0 +1,180 @@
+{% load static %}
+{% load i18n %}
+
+<section class="relative min-h-screen bg-[#041c33] flex items-center overflow-hidden">
+    <!-- Animated Plus Icons with fixed animations -->
+    <div class="absolute top-[15%] right-[10%] text-4xl font-bold text-blue-500/80 pointer-events-none animate-[floatPlus_6s_ease-in-out_infinite] z-0">+</div>
+    <div class="absolute top-[35%] right-[25%] text-5xl font-bold text-blue-500/80 pointer-events-none animate-[floatPlus_6s_ease-in-out_1.5s_infinite] z-0">+</div>
+    <div class="absolute top-[60%] right-[15%] text-4xl font-bold text-blue-500/80 pointer-events-none animate-[floatPlus_6s_ease-in-out_3s_infinite] z-0">+</div>
+    <div class="absolute top-[20%] right-[35%] text-3xl font-bold text-blue-500/80 pointer-events-none animate-[floatPlus_6s_ease-in-out_4.5s_infinite] z-0">+</div>
+    <div class="absolute top-[50%] right-[5%] text-5xl font-bold text-blue-500/80 pointer-events-none animate-[floatPlus_6s_ease-in-out_2s_infinite] z-0">+</div>
+    <div class="absolute top-[75%] right-[30%] text-4xl font-bold text-blue-500/80 pointer-events-none animate-[floatPlus_6s_ease-in-out_5s_infinite] z-0">+</div>
+
+    <!-- Enhanced Background Grain with subtle animation -->
+    <div class="absolute inset-0 bg-[url('data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\"><defs><pattern id=\"grain\" width=\"100\" height=\"100\" patternUnits=\"userSpaceOnUse\"><circle cx=\"50\" cy=\"50\" r=\"0.5\" fill=\"%23000\" opacity=\"0.02\"/></pattern></defs><rect width=\"100\" height=\"100\" fill=\"url(%23grain)\"/></svg></div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20">
+        <div class="grid lg:grid-cols-2 items-center gap-6">
+            <!-- Content with entrance animations -->
+            <div class="text-center lg:text-left opacity-0 animate-slideInLeft">
+                <div class="inline-flex items-center gap-2 px-3 py-1 border-2 border-[#DBE9A1] text-[#DBE9A1] rounded-full">
+                    <i class="bi bi-heart-fill mr-1"></i>
+                    {% trans 'Hi I AM' %}
+                </div>
+                <h1 class="text-3xl lg:text-5xl font-bold text-white mb-3 animate-fadeInUp">
+                    {{ doctor_bio_home.title|default:_('Meet Dr. Leyla Jafarova — Your Trusted Healthcare Partner') }}
+                </h1>
+                <p class="text-base lg:text-lg text-white/70 mb-6 leading-relaxed animate-fadeInUp animation-delay-200">
+                    {{ doctor_bio_home.short_bio|default:_('Burun estetikası və funksional burun cərrahiyyəsi sahəsində 10+ il təcrübə. Hər xəstə üçün fərdi yanaşma və təbii nəticələr.') }}
+                </p>
+
+                <!-- Stats with hover animations -->
+                <div class="grid grid-cols-3 gap-3 mb-6">
+                    <div class="p-4 bg-white/10 backdrop-blur-sm rounded-xl border border-white/30 text-center transform hover:scale-105 hover:shadow-xl transition-all duration-300 animate-fadeInUp animation-delay-300">
+                        <h3 class="text-2xl font-bold text-transparent bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text mb-1">{{ doctor_bio_home.successful_operations|default:"500" }}+</h3>
+                        <p class="text-xs text-white/70">{{ doctor_bio_home.successful_operations_label|default:_('Successful Operations') }}</p>
+                    </div>
+                    <div class="p-4 bg-white/10 backdrop-blur-sm rounded-xl border border-white/30 text-center transform hover:scale-105 hover:shadow-xl transition-all duration-300 animate-fadeInUp animation-delay-400">
+                        <h3 class="text-2xl font-bold text-transparent bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text mb-1">{{ doctor_bio_home.years_experience|default:"10" }}+</h3>
+                        <p class="text-xs text-white/70">{{ doctor_bio_home.years_experience_label|default:_('Years of Experience') }}</p>
+                    </div>
+                    <div class="p-4 bg-white/10 backdrop-blur-sm rounded-xl border border-white/30 text-center transform hover:scale-105 hover:shadow-xl transition-all duration-300 animate-fadeInUp animation-delay-500">
+                        <h3 class="text-2xl font-bold text-transparent bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text mb-1">{{ doctor_bio_home.satisfaction_rate|default:"98" }}%</h3>
+                        <p class="text-xs text-white/70">{{ doctor_bio_home.satisfaction_rate_label|default:_('Satisfaction Rate') }}</p>
+                    </div>
+                </div>
+
+                <!-- Enhanced Buttons with animations -->
+                <div class="flex flex-wrap gap-4 animate-fadeInUp animation-delay-600">
+                    <a href="{% url 'services:list' %}" class="inline-flex items-center gap-2 px-5 py-3 bg-[#0d6dfd] hover:bg-[#DBE9A1] text-white hover:text-[#041c33] font-semibold text-sm lg:text-base rounded-md transition-all duration-300 hover:scale-105 hover:shadow-lg">
+                        {% trans 'Xidmətlərimiz' %}
+                        <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                        </svg>
+                    </a>
+                    <button onclick="openContactModal()" class="inline-flex cursor-pointer items-center gap-2 px-5 py-2.5 bg-[#041c33] border border-white hover:bg-white hover:text-[#041c33] text-white font-semibold text-sm lg:text-base rounded-lg transition-all duration-300 ease-in-out hover:scale-105 hover:shadow-lg">
+                        {% trans 'Randevu Al' %}
+                        <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Image with enhanced animations -->
+            <div class="text-center mt-6 lg:mt-0 opacity-0 animate-slideInRight">
+                <div class="relative hover:scale-105 transition-all duration-500">
+                    <img src="{{ doctor_bio.hero_photo.url|default:'/static/img/drr.png' }}" 
+                         alt="{{ doctor_bio.full_name|default:_('Dr. Leyla Jafarova') }}" 
+                         class="w-full max-h-[80vh] object-contain drop-shadow-2xl">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#041c33] via-transparent to-transparent opacity-30"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        /* Enhanced floatPlus animation for plus icons */
+        @keyframes floatPlus {
+            0% { 
+                opacity: 0.3; 
+                transform: scale(0.8) rotate(0deg) translateY(0px); 
+            }
+            25% { 
+                opacity: 0.7; 
+                transform: scale(1.2) rotate(90deg) translateY(-15px); 
+            }
+            50% { 
+                opacity: 0.9; 
+                transform: scale(1) rotate(180deg) translateY(0px); 
+            }
+            75% { 
+                opacity: 0.5; 
+                transform: scale(1.1) rotate(270deg) translateY(15px); 
+            }
+            100% { 
+                opacity: 0.3; 
+                transform: scale(0.8) rotate(360deg) translateY(0px); 
+            }
+        }
+
+        @keyframes grain {
+            0%, 100% { transform: translate(0, 0); }
+            10% { transform: translate(-5%, -5%); }
+            20% { transform: translate(-10%, 5%); }
+            30% { transform: translate(5%, -10%); }
+            40% { transform: translate(-5%, 15%); }
+            50% { transform: translate(-10%, 5%); }
+            60% { transform: translate(15%, 0); }
+            70% { transform: translate(0, 10%); }
+            80% { transform: translate(-15%, 0); }
+            90% { transform: translate(10%, 5%); }
+        }
+
+        /* Page load animations */
+        .animate-fadeIn {
+            animation: fadeIn 1s ease-in forwards;
+        }
+
+        .animate-fadeInUp {
+            animation: fadeInUp 1s ease-out forwards;
+        }
+
+        .animate-slideInLeft {
+            animation: slideInLeft 1s ease-out forwards;
+        }
+
+        .animate-slideInRight {
+            animation: slideInRight 1s ease-out forwards;
+        }
+
+        .animate-grain {
+            animation: grain 8s steps(10) infinite;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Animation delays */
+        .animation-delay-200 { animation-delay: 0.2s; }
+        .animation-delay-300 { animation-delay: 0.3s; }
+        .animation-delay-400 { animation-delay: 0.4s; }
+        .animation-delay-500 { animation-delay: 0.5s; }
+        .animation-delay-600 { animation-delay: 0.6s; }
+    </style>
+</section>

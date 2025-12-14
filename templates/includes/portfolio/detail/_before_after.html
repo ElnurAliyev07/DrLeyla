@@ -1,0 +1,59 @@
+
+{% load static %}
+{% load i18n %}
+<!-- Before & After -->
+<div class="bg-gradient-to-br from-violet-50 to-purple-50 p-6 rounded-xl shadow-lg mb-6 animate-on-scroll border border-violet-200/50">
+    <h2 class="text-3xl font-bold text-violet-800 mb-4 flex items-center">
+        <svg class="w-7 h-7 mr-3 text-violet-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+        </svg>
+        {% trans 'Before & After' %}
+    </h2>
+    <p class="text-violet-600 mb-6 text-lg">{% trans 'See the transformation results' %}</p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {% if item.before_image %}
+            <div class="group">
+                <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-all duration-300 transform group-hover:-translate-y-1">
+                    <div class="relative">
+                        <img src="{{ item.before_image.url }}" class="w-full h-64 object-cover" alt="{% trans 'Before' %}">
+                        <div class="absolute top-4 left-4">
+                            <span class="bg-red-500 text-white px-3 py-1 rounded-full text-sm font-medium">{% trans 'Before' %}</span>
+                        </div>
+                    </div>
+                    <div class="p-4 bg-gradient-to-r from-red-50 to-orange-50">
+                        <p class="text-center text-red-700 font-medium">{% trans 'Before' %}</p>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+        {% if item.after_image %}
+            <div class="group">
+                <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-all duration-300 transform group-hover:-translate-y-1">
+                    <div class="relative">
+                        <img src="{{ item.after_image.url }}" class="w-full h-64 object-cover" alt="{% trans 'After' %}">
+                        <div class="absolute top-4 left-4">
+                            <span class="bg-green-500 text-white px-3 py-1 rounded-full text-sm font-medium">{% trans 'After' %}</span>
+                        </div>
+                    </div>
+                    <div class="p-4 bg-gradient-to-r from-green-50 to-emerald-50">
+                        <p class="text-center text-green-700 font-medium">{% trans 'After' %}</p>
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <div class="group">
+                <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-all duration-300 transform group-hover:-translate-y-1">
+                    <div class="relative">
+                        <img src="{% static 'images/default-after.jpg' %}" class="w-full h-64 object-cover" alt="{% trans 'After' %}">
+                        <div class="absolute top-4 left-4">
+                            <span class="bg-green-500 text-white px-3 py-1 rounded-full text-sm font-medium">{% trans 'After' %}</span>
+                        </div>
+                    </div>
+                    <div class="p-4 bg-gradient-to-r from-green-50 to-emerald-50">
+                        <p class="text-center text-green-700 font-medium">{% trans 'After' %}</p>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</div>

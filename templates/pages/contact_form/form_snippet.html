@@ -1,0 +1,73 @@
+<!-- Quick Contact Form for Modal -->
+ {% load i18n %}
+<style>
+/* Yalnız modal içindəki btn-close-u ağ etmək */
+#contactModal .btn-close {
+    filter: invert(1);
+}
+</style>
+
+<form id="quickContactForm" class="quick-contact-form">
+    <div class="row g-3">
+        <div class="col-12">
+            <label for="quickName" class="form-label">{% trans 'Your Name' %}</label>
+            <input type="text" class="form-control" id="quickName" name="name" required>
+        </div>
+        
+        <div class="col-12">
+            <label for="quickPhone" class="form-label">{% trans 'Phone Number' %}</label>
+            <input type="tel" class="form-control" id="quickPhone" name="phone" required>
+        </div>
+        
+        <div class="col-12">
+            <label for="quickMessage" class="form-label">{% trans 'Message (Optional)' %}</label>
+            <textarea class="form-control" id="quickMessage" name="message" rows="3"></textarea>
+        </div>
+        
+        {% comment %} <div class="col-12">
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="quickPrivacy" required>
+                <label class="form-check-label" for="quickPrivacy">
+                    {% trans 'I agree to the privacy policy' %}
+                </label>
+            </div>
+        </div>
+         {% endcomment %}
+         
+        <div class="col-12 text-center">
+            <button type="submit" class="btn btn-primary btn-lg">
+                <i class="bi bi-telephone me-2"></i>{% trans 'Request Call Back' %}
+            </button>
+        </div>
+    </div>
+</form>
+
+<script>
+document.getElementById('quickContactForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const formData = new FormData(this);
+    const data = Object.fromEntries(formData);
+    
+    fetch('{% url "contact_form:quick_contact" %}', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(data)
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            alert(data.message);
+            document.getElementById('contactModal').querySelector('.btn-close').click();
+            this.reset();
+        } else {
+            alert(data.message);
+        }
+    })
+    .catch(error => {
+        alert('{% trans "An error occurred. Please try again." %}');
+    });
+});
+</script>

@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load i18n %}
+
+{% block meta %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% if item.logo %}
+        <link rel="icon" href="{{ album.logo.url }}" type="image/png" />
+    {% else %}
+        <link rel="icon" href="{{ site_settings.default_logo.url }}" type="image/png" />
+    {% endif %}
+    <title>{{ album.meta_title|default:album.title }}</title>
+    <meta name="description" content="{{ album.meta_description|default:album.description|truncatechars:160 }}">
+    {% if album.meta_keywords %}
+        <meta name="keywords" content="{{ album.meta_keywords }}">
+    {% endif %}
+    <meta name="robots" content="{{ album.robots_meta|default:'index, follow' }}">
+    <link rel="canonical" href="{{ request.build_absolute_uri|default:album.get_canonical_url }}">
+    <meta name="robots" content="{% if album.no_index %}noindex{% else %}index{% endif %}, {% if album.no_follow %}nofollow{% else %}follow{% endif %}" />
+    <meta property="og:title" content="{{ album.og_title|default:album.title }}">
+    <meta property="og:description" content="{{ album.og_description|default:album.description|truncatechars:200 }}">
+    {% if album.get_og_image %}
+        <meta property="og:image" content="{{ request.build_absolute_uri|default:'' }}{{ album.get_og_image }}">
+    {% endif %}
+    <meta property="og:url" content="{{ request.build_absolute_uri|default:album.get_canonical_url }}">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ album.twitter_title|default:album.title }}">
+    <meta name="twitter:description" content="{{ album.twitter_description|default:album.description|truncatechars:200 }}">
+    {% if album.get_twitter_image %}
+        <meta name="twitter:image" content="{{ request.build_absolute_uri|default:'' }}{{ album.get_twitter_image }}">
+    {% endif %}
+{% endblock %}
+
+{% block content %}
+
+{% include 'includes/gallery/detail/_hero.html' %}
+{% include 'includes/gallery/detail/_search.html' %}
+{% include 'includes/gallery/detail/_items.html' %}
+{% include 'includes/gallery/detail/_related_items.html' %}
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+lightbox.option({
+    'resizeDuration': 200,
+    'wrapAround': true,
+    'albumLabel': "{% trans 'Image' %} %1 {% trans 'of' %} %2"
+});
+</script>
+{% endblock %}

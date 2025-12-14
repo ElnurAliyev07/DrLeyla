@@ -1,0 +1,158 @@
+{% load static %}
+{% load i18n %}
+
+<!-- Contact Modal -->
+<div id="contactModal" class="fixed inset-0 bg-[#041c33]/50 backdrop-blur-lg flex items-center justify-center z-50 hidden transition-opacity duration-300 ease-out p-4" tabindex="-1" aria-labelledby="contactModalLabel" aria-hidden="true">
+    <div class="bg-white/10 backdrop-blur-sm rounded-3xl shadow-2xl w-full max-w-md relative transform transition-all duration-300 ease-out scale-95 opacity-0" id="contactModalContent">
+        <div class="flex items-center justify-between p-5 bg-[#0d6dfd] text-white rounded-t-3xl">
+            <h5 class="text-xl font-semibold tracking-tight" id="contactModalLabel">{% trans 'Randevu Alın' %}</h5>
+            <button type="button" onclick="closeContactModal()" class="text-white hover:text-[#DBE9A1] transition-transform duration-200 hover:scale-105 focus:outline-none" aria-label="Close">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </div>
+        <div class="p-6 bg-[#041c33]/80">
+            <form id="quickContactForm" action="{% url 'core:quick_contact' %}" method="post" class="space-y-4">
+                {% csrf_token %}
+                <div>
+                    <label for="name" class="block text-sm font-medium text-white/90 mb-1.5">{% trans 'Adınız' %}</label>
+                    <input type="text" 
+                           id="name" 
+                           name="name" 
+                           required 
+                           placeholder="{% trans 'Adınızı daxil edin' %}" 
+                           class="w-full px-4 py-2 border border-white/20 rounded-lg bg-white/10 text-white focus:ring-2 focus:ring-[#DBE9A1] focus:border-transparent transition-all duration-200 placeholder-white/50" />
+                </div>
+                <div>
+                    <label for="phone" class="block text-sm font-medium text-white/90 mb-1.5">{% trans 'Telefon Nömrəniz' %}</label>
+                    <input type="tel" 
+                           id="phone" 
+                           name="phone" 
+                           required 
+                           placeholder="{% trans 'Telefon nömrənizi daxil edin' %}" 
+                           class="w-full px-4 py-2 border border-white/20 rounded-lg bg-white/10 text-white focus:ring-2 focus:ring-[#DBE9A1] focus:border-transparent transition-all duration-200 placeholder-white/50" />
+                </div>
+                <div>
+                    <label for="message" class="block text-sm font-medium text-white/90 mb-1.5">{% trans 'Mesajınız' %}</label>
+                    <textarea id="message" 
+                              name="message" 
+                              rows="4" 
+                              placeholder="{% trans 'Mesajınızı yazın...' %}" 
+                              class="w-full px-4 py-2 border border-white/20 rounded-lg bg-white/10 text-white focus:ring-2 focus:ring-[#DBE9A1] focus:border-transparent transition-all duration-200 placeholder-white/50 resize-none"></textarea>
+                </div>
+                <button type="submit" 
+                        class="w-full bg-[#0d6dfd] hover:bg-[#DBE9A1] hover:text-[#041c33] text-white font-medium py-2 px-6 rounded-lg transition-all duration-300 ease-in-out transform hover:scale-105 shadow-md hover:shadow-lg">
+                    {% trans 'Göndər' %}
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    // Open Modal
+    window.openContactModal = function () {
+        const modal = document.getElementById('contactModal');
+        const content = modal.querySelector('#contactModalContent');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+        setTimeout(() => {
+            content.classList.remove('scale-95', 'opacity-0');
+            content.classList.add('scale-100', 'opacity-100');
+        }, 10);
+    };
+
+    // Close Modal
+    window.closeContactModal = function () {
+        const modal = document.getElementById('contactModal');
+        const content = modal.querySelector('#contactModalContent');
+        content.classList.remove('scale-100', 'opacity-100');
+        content.classList.add('scale-95', 'opacity-0');
+        setTimeout(() => {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }, 300);
+    };
+
+    // Close on Backdrop Click
+    document.getElementById('contactModal').addEventListener('click', function (e) {
+        if (e.target === this) {
+            closeContactModal();
+        }
+    });
+
+    // Form Submission
+    document.getElementById("quickContactForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const formData = new FormData(this);
+        const submitButton = this.querySelector('button[type="submit"]');
+        const originalText = submitButton.textContent;
+
+        submitButton.textContent = '{% trans "Göndərilir..." %}';
+        submitButton.disabled = true;
+
+        fetch("{% url 'core:quick_contact' %}", {
+            method: "POST",
+            body: JSON.stringify({
+                name: formData.get("name"),
+                phone: formData.get("phone"),
+                message: formData.get("message"),
+            }),
+            headers: {
+                "Content-Type": "application/json",
+                "X-CSRFToken": "{{ csrf_token }}",
+            },
+        })
+        .then(response => response.json())
+        .then(data => {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-4 right-4 z-50 p-4 rounded-lg shadow-lg transform transition-all duration-300 translate-x-full ${
+                data.success ? 'bg-[#0d6dfd] text-white' : 'bg-red-600 text-white'
+            }`;
+            notification.textContent = data.message;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.classList.remove('translate-x-full');
+            }, 100);
+
+            setTimeout(() => {
+                notification.classList.add('translate-x-full');
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+
+            if (data.success) {
+                this.reset();
+                closeContactModal();
+            }
+        })
+        .catch(() => {
+            const notification = document.createElement('div');
+            notification.className = 'fixed top-4 right-4 z-50 p-4 rounded-lg shadow-lg bg-red-600 text-white transform transition-all duration-300 translate-x-full';
+            notification.textContent = '{% trans "Xəta baş verdi. Zəhmət olmasa yenidən cəhd edin." %}';
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.classList.remove('translate-x-full');
+            }, 100);
+
+            setTimeout(() => {
+                notification.classList.add('translate-x-full');
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        })
+        .finally(() => {
+            submitButton.textContent = originalText;
+            submitButton.disabled = false;
+        });
+    });
+});
+</script>

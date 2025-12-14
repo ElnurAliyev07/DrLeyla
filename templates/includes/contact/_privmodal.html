@@ -1,0 +1,65 @@
+{% load static %}
+{% load i18n %}
+
+<!-- Privacy Policy Modal -->
+<div id="privacyPolicyModal" class="fixed inset-0 bg-blue-500/10 backdrop-blur-lg flex items-center justify-center z-50 hidden transition-opacity duration-300 ease-out p-4" tabindex="-1" aria-labelledby="privacyPolicyModalLabel" aria-hidden="true">
+    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg w-full max-w-lg relative transform transition-all duration-300 ease-out scale-95 opacity-0" id="privacyModalContent">
+        <div class="flex items-center justify-between p-5 bg-blue-600 dark:bg-blue-800 text-white rounded-t-2xl">
+            <h5 class="text-lg font-semibold" id="privacyPolicyModalLabel">{% trans 'Məxfilik Siyasəti' %}</h5>
+            <button type="button" onclick="closePrivacyModal()" class="text-white hover:text-gray-200 transition-transform duration-200 hover:scale-105 focus:outline-none" aria-label="Close">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </div>
+        <div class="p-5 text-gray-700 dark:text-gray-200 text-sm leading-relaxed">
+            {{ site_settings.privacy_policy_content|safe|default:'Məxfilik siyasəti məlumatı mövcud deyil.' }}
+            <p class="mt-4">
+                {% trans 'Ətraflı məlumat üçün bizimlə əlaqə saxlayın:' %}
+                <a href="mailto:{{ site_settings.email|default:'info@drLeylajafarov.az' }}" class="text-blue-600 dark:text-blue-400 hover:underline">
+                    {{ site_settings.email|default:'info@drLeylajafarov.az' }}
+                </a>.
+            </p>
+        </div>
+        <div class="p-5 pt-0">
+            <button type="button" onclick="closePrivacyModal()" class="w-full bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 text-gray-800 dark:text-gray-200 font-medium py-2 rounded-lg transition-all duration-300 transform hover:scale-105">
+                {% trans 'Bağla' %}
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    // Privacy Policy Modal
+    window.openPrivacyModal = function () {
+        const modal = document.getElementById('privacyPolicyModal');
+        const content = modal.querySelector('#privacyModalContent');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+        setTimeout(() => {
+            content.classList.remove('scale-95', 'opacity-0');
+            content.classList.add('scale-100', 'opacity-100');
+        }, 10);
+    };
+
+    window.closePrivacyModal = function () {
+        const modal = document.getElementById('privacyPolicyModal');
+        const content = modal.querySelector('#privacyModalContent');
+        content.classList.remove('scale-100', 'opacity-100');
+        content.classList.add('scale-95', 'opacity-0');
+        setTimeout(() => {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }, 300);
+    };
+
+    document.getElementById('privacyPolicyModal').addEventListener('click', function (e) {
+        if (e.target === this) {
+            closePrivacyModal();
+        }
+    });
+});
+</script>

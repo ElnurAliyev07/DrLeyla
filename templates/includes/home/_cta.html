@@ -1,0 +1,62 @@
+{% load static %}
+{% load i18n %}
+
+<section class="relative py-10 bg-gradient-to-r from-blue-600 to-indigo-700 overflow-hidden">
+    <!-- Background Pattern -->
+    <div class="absolute inset-0 opacity-10">
+        <svg class="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+            <defs>
+                <pattern id="emergency-pattern" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+                    <circle cx="10" cy="10" r="1" fill="white" opacity="0.3"/>
+                </pattern>
+            </defs>
+            <rect width="100" height="100" fill="url(#emergency-pattern)"/>
+        </svg>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="flex flex-col lg:flex-row items-center justify-between gap-6">
+            <!-- Text Content -->
+            <div class="text-center lg:text-left flex-1">
+                {% if appointment_section %}
+                <span class="inline-flex px-3 py-1 bg-white/20 text-white rounded-full text-sm font-medium mb-3 backdrop-blur-sm">
+                    <i class="bi bi-heart-fill mr-1"></i>
+                    {{ appointment_section.title }}
+                </span>
+                <h2 class="text-2xl md:text-3xl font-bold text-white mb-2 leading-tight">
+                    <i class="bi bi-heart-fill mr-1"></i>
+                    {{ appointment_section.description }}
+                </h2>
+                {% else %}
+                <span class="inline-flex px-3 py-1 bg-white/20 text-white rounded-full text-sm font-medium mb-3 backdrop-blur-sm">
+                    <i class="bi bi-heart-fill mr-1"></i>
+                    {% trans 'Do You Need Emergency Care' %}
+                </span>
+                <h2 class="text-2xl md:text-3xl font-bold text-white mb-2 leading-tight">
+                    <i class="bi bi-heart-fill mr-1"></i>
+                    {% trans 'Do You Have Health Problems' %}
+                </h2>
+                {% endif %}
+                
+                <div class="w-12 h-0.5 bg-white/60 mx-auto lg:mx-0 mt-3"></div>
+            </div>
+
+            <!-- CTA Button -->
+            <div class="flex-shrink-0">
+                <a href="{% url 'core:contact' %}" class="group inline-flex items-center px-5 py-2.5 bg-white text-blue-600 font-semibold text-sm rounded-full hover:bg-blue-50 transition-all duration-300 hover:scale-105 shadow hover:shadow-md">
+                    <span class="mr-2">{% trans 'I NEED HELP' %}</span>
+                    <div class="w-5 h-5 bg-blue-600 rounded-full flex items-center justify-center group-hover:bg-blue-700 transition-colors">
+                        <svg class="w-3 h-3 text-white group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                        </svg>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pulse Animation -->
+    <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 pointer-events-none">
+        <div class="w-48 h-48 bg-white/5 rounded-full animate-ping"></div>
+    </div>
+</section>

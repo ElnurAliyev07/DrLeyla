@@ -1,0 +1,134 @@
+{% load static %}
+{% load i18n %}
+
+<section class="scroll-section relative py-12 lg:py-16 bg-gradient-to-br from-[#0a2744] to-[#1a3a6e] overflow-hidden">
+    <div class="absolute inset-0 pointer-events-none">
+        <img src="{% static 'img/qualification-vector-1.svg' %}" 
+             alt="vector" 
+             class="absolute top-24 left-0 w-64 lg:w-60" style="filter: invert(1);">
+    </div>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Başlıq və təsvir -->
+        <div class="text-center mb-12 animate-item opacity-0 translate-y-8 transition-all duration-700 ease-out">
+            <div class="inline-flex items-center px-3 py-1 bg-[#DBE9A1]/20 border border-[#DBE9A1]/50 rounded-full mb-3">
+                <span class="text-[#DBE9A1] font-semibold text-sm tracking-wide">
+                    <i class="bi bi-heart-fill mr-1"></i>
+                    {{ about_section.title|default:_('Meet Dr. Leyla') }}
+                </span>
+            </div>
+            <p class="text-lg text-white/70 max-w-2xl mx-auto">
+                {{ about_section.description|default:_('Learn more about our approach to medical care') }}
+            </p>
+        </div>
+
+        <!-- Video bölməsi -->
+        <div class="flex justify-center">
+            <div class="w-full max-w-3xl">
+                <div class="bg-white/10 backdrop-blur-sm rounded-xl shadow-lg border border-white/20">
+                    <div class="aspect-video relative">
+                        {% if doctor_bio_home.intro_video_file %}
+                            <video controls class="w-full h-full object-cover rounded-t-xl">
+                                <source src="{{ doctor_bio_home.intro_video_file.url }}" type="video/mp4" />
+                                {% trans 'Your browser does not support the video tag.' %}
+                            </video>
+                        {% elif doctor_bio_home.intro_video_url %}
+                            <iframe src="{{ doctor_bio_home.intro_video_url }}" title="{% trans 'Dr. Leyla Introduction' %}" allowfullscreen class="w-full h-full rounded-t-xl"></iframe>
+                        {% else %}
+                            <div class="flex items-center justify-center h-full bg-[#041c33]/50 text-white/70 rounded-t-xl">
+                                <div class="text-center">
+                                    <svg class="w-12 h-12 mx-auto mb-2 text-[#DBE9A1]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                                    </svg>
+                                    <p>{% trans 'No introductory video available at this time.' %}</p>
+                                </div>
+                            </div>
+                        {% endif %}
+
+                        {% if doctor_bio_home.intro_video_file or doctor_bio_home.intro_video_url %}
+                            <div class="absolute inset-0 flex items-center justify-center bg-[#041c33]/25 hover:bg-[#041c33]/15 transition-all duration-300 cursor-pointer group">
+                                <div class="w-16 h-16 bg-white/90 backdrop-blur-sm rounded-full flex items-center justify-center group-hover:scale-105 transition-transform">
+                                    <svg class="w-6 h-6 text-[#0d6dfd] ml-1" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/>
+                                    </svg>
+                                </div>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                {% if doctor_bio.translations.intro_video_caption %}
+                    <p class="text-center mt-4 text-white/70 italic text-sm">
+                        {{ doctor_bio.translations.intro_video_caption }}
+                    </p>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Əlaqə düyməsi -->
+        {% if not doctor_bio.intro_video_file and not doctor_bio.intro_video_url %}
+            <div class="text-center mt-8 animate-item opacity-0 translate-y-8 transition-all duration-700 ease-out">
+                <a href="{% url 'core:contact' %}" class="inline-flex items-center px-6 py-3 bg-[#0d6dfd] hover:bg-[#DBE9A1] hover:text-[#041c33] text-white font-medium rounded-full transition-all duration-300 hover:scale-105 shadow-md hover:shadow-lg">
+                    {% trans 'Contact Us to Learn More' %}
+                    <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                    </svg>
+                </a>
+            </div>
+        {% endif %}
+    </div>
+
+    <style>
+        /* Vector animation */
+        @keyframes pulse {
+            0%, 100% { opacity: 0.2; transform: scale(0.9); }
+            50% { opacity: 0.3; transform: scale(1.1); }
+        }
+
+        .animate-vector {
+            animation: pulse 3s ease-in-out infinite;
+            transition: transform 1s ease-out, opacity 1s ease-out;
+        }
+
+        .scale-90 {
+            transform: scale(0.9);
+        }
+
+        .scale-100 {
+            transform: scale(1);
+        }
+    </style>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const sections = document.querySelectorAll('.scroll-section');
+    
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+    
+    const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                // Animate vector
+                const vector = entry.target.querySelector('.animate-vector');
+                if (vector) vector.classList.add('scale-100');
+                
+                // Animate child items with fade-up effect
+                const items = entry.target.querySelectorAll('.animate-item');
+                items.forEach((item, index) => {
+                    setTimeout(() => {
+                        item.classList.remove('opacity-0', 'translate-y-8');
+                        item.classList.add('opacity-100', 'translate-y-0');
+                    }, index * 150);
+                });
+                
+                observer.unobserve(entry.target);
+            }
+        });
+    }, observerOptions);
+    
+    sections.forEach(section => observer.observe(section));
+});
+</script>

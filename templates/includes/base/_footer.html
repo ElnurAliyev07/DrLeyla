@@ -1,0 +1,148 @@
+{% load static %}
+{% load i18n %}
+
+<footer class="bg-slate-900 text-white py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Şirkət Məlumatları -->
+            <div>
+                <h5 class="flex items-center text-lg font-bold mb-3">
+                    {% if site_settings.footer_logo %}
+                        <img src="{{ site_settings.footer_logo.url }}" alt="{{ site_settings.footer_brand|default:'Dr. Leyla Jafarov' }}" class="mr-2 h-7" />
+                    {% endif %}
+                    <i class="bi bi-heart-pulse mr-2 text-blue-400"></i>
+                    {{ site_settings.footer_brand|default:_('Dr. Leyla Jafarov') }}
+                </h5>
+                <p class="text-gray-300 mb-4 text-sm">
+                    {{ site_settings.footer_description|default:_('Rinoplastika və burun estetikası sahəsində peşəkar xidmətlər. İllər boyu təcrübə və xəstə məmnuniyyəti bizim prioritetimizdir.') }}
+                </p>
+                <div class="flex space-x-3">
+                    {% for link in social_links %}
+                        {% if link.instagram_url %}
+                            <a href="{{ link.instagram_url }}" target="_blank" class="w-8 h-8 bg-blue-600 hover:bg-blue-700 rounded-full flex items-center justify-center text-white transition-all hover:scale-105" title="Instagram">
+                                <i class="bi bi-instagram"></i>
+                            </a>
+                        {% endif %}
+                        {% if link.facebook_url %}
+                            <a href="{{ link.facebook_url }}" target="_blank" class="w-8 h-8 bg-blue-600 hover:bg-blue-700 rounded-full flex items-center justify-center text-white transition-all hover:scale-105" title="Facebook">
+                                <i class="bi bi-facebook"></i>
+                            </a>
+                        {% endif %}
+                        {% if link.youtube_url %}
+                            <a href="{{ link.youtube_url }}" target="_blank" class="w-8 h-8 bg-red-600 hover:bg-red-700 rounded-full flex items-center justify-center text-white transition-all hover:scale-105" title="YouTube">
+                                <i class="bi bi-youtube"></i>
+                            </a>
+                        {% endif %}
+                        {% if link.whatsapp %}
+                            <a href="https://wa.me/{{ link.whatsapp }}" target="_blank" class="w-8 h-8 bg-green-600 hover:bg-green-700 rounded-full flex items-center justify-center text-white transition-all hover:scale-105" title="WhatsApp">
+                                <i class="bi bi-whatsapp"></i>
+                            </a>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Sürətli Keçidlər -->
+            <div>
+                <h6 class="text-base font-bold mb-3 text-blue-400 uppercase">{% trans 'Sürətli Keçidlər' %}</h6>
+                <ul class="space-y-2">
+                    <li>
+                        <a href="{% url 'core:home' %}" class="text-gray-300 hover:text-blue-400 transition-colors flex items-center group">
+                            <i class="fas fa-chevron-right text-xs mr-2 text-blue-400 group-hover:translate-x-1 transition-transform"></i>
+                            {% trans 'Ana Səhifə' %}
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{% url 'core:about' %}" class="text-gray-300 hover:text-blue-400 transition-colors flex items-center group">
+                            <i class="fas fa-chevron-right text-xs mr-2 text-blue-400 group-hover:translate-x-1 transition-transform"></i>
+                            {% trans 'Haqqımızda' %}
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{% url 'services:list' %}" class="text-gray-300 hover:text-blue-400 transition-colors flex items-center group">
+                            <i class="fas fa-chevron-right text-xs mr-2 text-blue-400 group-hover:translate-x-1 transition-transform"></i>
+                            {% trans 'Xidmətlər' %}
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{% url 'portfolio:list' %}" class="text-gray-300 hover:text-blue-400 transition-colors flex items-center group">
+                            <i class="fas fa-chevron-right text-xs mr-2 text-blue-400 group-hover:translate-x-1 transition-transform"></i>
+                            {% trans 'Portfolio' %}
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Əlaqə Məlumatları -->
+            <div>
+                <h6 class="text-base font-bold mb-3 text-blue-400 uppercase">{% trans 'Əlaqə Məlumatları' %}</h6>
+                <div class="space-y-3">
+                    <div class="flex items-start space-x-2">
+                        <div class="w-7 h-7 bg-blue-600 rounded flex items-center justify-center flex-shrink-0 mt-1">
+                            <i class="bi bi-geo-alt text-white text-xs"></i>
+                        </div>
+                        <p class="text-gray-300 text-sm">
+                            {{ site_settings.address|default:_('Bakı, Azərbaycan') }}
+                        </p>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <div class="w-7 h-7 bg-blue-600 rounded flex items-center justify-center flex-shrink-0">
+                            <i class="bi bi-telephone text-white text-xs"></i>
+                        </div>
+                        <a href="tel:{{ site_settings.phone_number|default:'+994501234567' }}" class="text-gray-300 hover:text-blue-400 transition-colors text-sm">
+                            {{ site_settings.phone_number|default:'+994 50 123 45 67' }}
+                        </a>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <div class="w-7 h-7 bg-blue-600 rounded flex items-center justify-center flex-shrink-0">
+                            <i class="bi bi-envelope text-white text-xs"></i>
+                        </div>
+                        <a href="mailto:{{ site_settings.email|default:'info@drLeylajafarov.az' }}" class="text-gray-300 hover:text-blue-400 transition-colors text-sm">
+                            {{ site_settings.email|default:'info@drLeylajafarov.az' }}
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- İş Saatları -->
+            <div>
+                <h6 class="text-base font-bold mb-3 text-blue-400 uppercase">{% trans 'İş Saatları' %}</h6>
+                <div class="space-y-2">
+                    {% for schedule in site_settings.working_hours.all %}
+                        <div class="flex justify-between py-1 border-b border-gray-700 text-sm">
+                            <span class="text-gray-300 font-medium">{{ schedule.day }}:</span>
+                            <span class="{% if schedule.is_closed %}text-red-400{% else %}text-green-400{% endif %} font-semibold">
+                                {{ schedule.hours|default:_('Bağlı') }}
+                            </span>
+                        </div>
+                    {% empty %}
+                        <div class="flex justify-between py-1 border-b border-gray-700 text-sm">
+                            <span class="text-gray-300 font-medium">{% trans 'Bazar ertəsi - Cümə' %}:</span>
+                            <span class="text-green-400 font-semibold">09:00 - 18:00</span>
+                        </div>
+                        <div class="flex justify-between py-1 border-b border-gray-700 text-sm">
+                            <span class="text-gray-300 font-medium">{% trans 'Şənbə' %}:</span>
+                            <span class="text-green-400 font-semibold">09:00 - 15:00</span>
+                        </div>
+                        <div class="flex justify-between py-1 text-sm">
+                            <span class="text-gray-300 font-medium">{% trans 'Bazar' %}:</span>
+                            <span class="text-red-400 font-semibold">{% trans 'Bağlı' %}</span>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Alt Hissə -->
+        <div class="border-t border-gray-700 mt-8 pt-6">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4 text-sm">
+                <p class="text-gray-400">
+                    &copy; {% now "Y" %} {{ site_settings.footer_brand|default:_('Dr. Leyla Jafarov') }}. {% trans 'Bütün hüquqlar qorunur.' %}
+                </p>
+                <button onclick="openPrivacyModal()" class="text-gray-400 hover:text-blue-400 transition-colors">
+                    {% trans 'Privacy Policy' %}
+                </button>
+            </div>
+        </div>
+    </div>
+</footer>

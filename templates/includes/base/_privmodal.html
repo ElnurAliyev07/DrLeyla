@@ -1,0 +1,190 @@
+{% load static %}
+{% load i18n %}
+
+<!-- Privacy Policy Modal -->
+<div id="privacyPolicyModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50 opacity-0 invisible transition-all duration-300">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-4xl max-h-[90vh] overflow-hidden transform scale-95 transition-all duration-300">
+        <!-- Modal Header -->
+        <div class="flex items-center justify-between p-6 border-b border-gray-200 bg-gradient-to-r from-blue-600 to-blue-700">
+            <h3 class="text-2xl font-bold text-white flex items-center">
+                <i class="fas fa-shield-alt mr-3"></i>
+                {% trans 'Privacy Policy' %}
+            </h3>
+            <button onclick="closePrivacyModal()" class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-white hover:bg-opacity-20 transition-all duration-300">
+                <i class="fas fa-times text-white"></i>
+            </button>
+        </div>
+        
+        <!-- Modal Body -->
+        <div class="p-6 overflow-y-auto max-h-[calc(90vh-120px)]">
+            <div class="prose prose-lg max-w-none">
+                {% if site_settings.privacy_policy_content %}
+                    {{ site_settings.privacy_policy_content|safe }}
+                {% else %}
+                    <div class="space-y-6">
+                        <div class="bg-blue-50 p-6 rounded-lg border-l-4 border-blue-600">
+                            <h4 class="text-lg font-semibold text-blue-900 mb-2">{% trans 'Məxfilik Siyasəti' %}</h4>
+                            <p class="text-blue-800">{% trans 'Sizin şəxsi məlumatlarınızın təhlükəsizliyi bizim üçün çox vacibdir.' %}</p>
+                        </div>
+                        
+                        <div>
+                            <h5 class="text-xl font-semibold text-gray-900 mb-3">{% trans 'Məlumat Toplama' %}</h5>
+                            <p class="text-gray-700 leading-relaxed">{% trans 'Biz yalnız tibbi xidmətlərimizi təqdim etmək üçün lazım olan məlumatları toplayırıq. Bu məlumatlara ad, soyad, telefon nömrəsi və email ünvanı daxildir.' %}</p>
+                        </div>
+                        
+                        <div>
+                            <h5 class="text-xl font-semibold text-gray-900 mb-3">{% trans 'Məlumatların İstifadəsi' %}</h5>
+                            <p class="text-gray-700 leading-relaxed">{% trans 'Toplanan məlumatlar yalnız sizinlə əlaqə saxlamaq və tibbi xidmətlərimizi təqdim etmək üçün istifadə olunur. Məlumatlarınız üçüncü şəxslərlə paylaşılmır.' %}</p>
+                        </div>
+                        
+                        <div>
+                            <h5 class="text-xl font-semibold text-gray-900 mb-3">{% trans 'Məlumat Təhlükəsizliyi' %}</h5>
+                            <p class="text-gray-700 leading-relaxed">{% trans 'Şəxsi məlumatlarınızın təhlükəsizliyini təmin etmək üçün müasir texnologiyalardan istifadə edirik.' %}</p>
+                        </div>
+                    </div>
+                {% endif %}
+                
+                <div class="mt-8 p-4 bg-gray-50 rounded-lg">
+                    <p class="text-gray-700">
+                        {% trans 'Əlavə suallarınız üçün bizə müraciət edin:' %} 
+                        <a href="mailto:{{ site_settings.email|default:'info@drLeylajafarov.az' }}" class="text-blue-600 hover:text-blue-700 font-semibold">
+                            {{ site_settings.email|default:'info@drLeylajafarov.az' }}
+                        </a>
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Modal Footer -->
+        <div class="flex items-center justify-end p-6 border-t border-gray-200 bg-gray-50">
+            <button onclick="closePrivacyModal()" 
+                    class="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-semibold transition-all duration-300 transform hover:scale-105">
+                {% trans 'Bağla' %}
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Theme Toggle Button -->
+<!-- <button id="theme-toggle" class="fixed bottom-60 right-6 w-12 h-12 bg-blue-600 hover:bg-blue-700 text-white rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-110 z-40">
+    <i class="fas fa-moon"></i>
+</button> -->
+
+<script>
+function openPrivacyModal() {
+    const modal = document.getElementById('privacyPolicyModal');
+    modal.classList.remove('opacity-0', 'invisible');
+    modal.querySelector('.bg-white').classList.remove('scale-95');
+    modal.querySelector('.bg-white').classList.add('scale-100');
+    document.body.style.overflow = 'hidden';
+}
+
+function closePrivacyModal() {
+    const modal = document.getElementById('privacyPolicyModal');
+    modal.classList.add('opacity-0', 'invisible');
+    modal.querySelector('.bg-white').classList.remove('scale-100');
+    modal.querySelector('.bg-white').classList.add('scale-95');
+    document.body.style.overflow = 'auto';
+}
+
+// Close modal when clicking outside
+document.getElementById('privacyPolicyModal').addEventListener('click', function(e) {
+    if (e.target === this) {
+        closePrivacyModal();
+    }
+});
+
+// Theme toggle functionality
+document.addEventListener("DOMContentLoaded", function () {
+    // Animate on scroll
+    const animateElements = document.querySelectorAll(".animate-on-scroll");
+    const observer = new IntersectionObserver(
+        (entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("animated");
+                    observer.unobserve(entry.target);
+                }
+            });
+        },
+        {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px",
+        }
+    );
+    animateElements.forEach((element) => observer.observe(element));
+
+    // Dark/Light mode toggle
+    const themeToggle = document.getElementById("theme-toggle");
+    const body = document.body;
+
+    // Check localStorage for saved theme
+    if (localStorage.getItem("theme") === "dark") {
+        body.classList.add("dark");
+        themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+    } else {
+        themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+    }
+
+    // Toggle theme on click
+    themeToggle.addEventListener("click", () => {
+        if (body.classList.contains("dark")) {
+            body.classList.remove("dark");
+            localStorage.setItem("theme", "light");
+            themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+        } else {
+            body.classList.add("dark");
+            localStorage.setItem("theme", "dark");
+            themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+        }
+    });
+});
+</script>
+
+<!-- Add dark mode styles -->
+<style>
+.dark {
+    background-color: #0f172a;
+    color: #f1f5f9;
+}
+
+.dark header {
+    background-color: #1e293b;
+}
+
+.dark .bg-white {
+    background-color: #1e293b;
+    color: #f1f5f9;
+}
+
+.dark .text-gray-900 {
+    color: #f1f5f9;
+}
+
+.dark .border-gray-100 {
+    border-color: #334155;
+}
+
+.dark .bg-gray-50 {
+    background-color: #334155;
+}
+
+.dark .bg-gray-100 {
+    background-color: #475569;
+}
+
+.animated {
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+</style>

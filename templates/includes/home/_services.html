@@ -1,0 +1,167 @@
+{% load static %}
+{% load i18n %}
+
+<section class="scroll-section relative py-12 bg-gradient-to-br from-[#0a2744] to-[#1a3a6e] overflow-hidden">
+    <!-- Background Vectors -->
+    <div class="absolute inset-0 pointer-events-none">
+        <img src="{% static 'img/service-vector-1.svg' %}" 
+             alt="vector" 
+             class="absolute top-2 left-2 w-44 lg:w-52"
+             style="filter: invert(1);">
+    </div>
+    
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <!-- Section Header -->
+        <div class="text-center mb-8 animate-item opacity-0 translate-y-8 transition-all duration-700 ease-out">
+            {% if service_section %}
+            <span class="inline-flex items-center px-3 py-1 bg-[#DBE9A1]/20 text-[#DBE9A1] text-sm font-medium rounded-full mb-3">
+                <i class="bi bi-heart-fill mr-1"></i>
+                {{ service_section.title }}
+            </span>   
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-3">{{ service_section.description }}</h2>
+            {% else %}
+            <span class="inline-flex items-center px-3 py-1 bg-[#DBE9A1]/20 text-[#DBE9A1] text-sm font-medium rounded-full mb-3">
+                <i class="bi bi-heart-fill mr-1"></i>
+                {% trans 'Services I Provide' %}
+            </span>
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-3">{% trans 'Medical Services I Provide' %}</h2>
+            {% endif %}
+        </div>
+
+        <!-- Services Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+            {% for service in featured_services|slice:":3" %}
+                <div class="group bg-white/10 backdrop-blur-sm rounded-xl shadow-md hover:shadow-lg border border-white/20 overflow-hidden transition-all duration-300 hover:-translate-y-1 flex flex-col animate-item opacity-0 translate-y-8 transition-all duration-700 ease-out">
+                    <img src="{{ service.featured_image.url|default:'/static/img/service.png' }}" alt="{{ service.title|default:'Service' }}" class="w-full h-28 sm:h-32 object-cover transition-transform duration-500 group-hover:scale-105">
+                    <div class="p-4 sm:p-5 flex flex-col flex-grow">
+                        <div class="mb-2">
+                            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium text-white" style="background-color: {{ service.category_name.color|default:'#0d6dfd' }};">
+                                <i class="{{ service.category_name.icon_class|default:'bi bi-heart-pulse' }} mr-1"></i>
+                                {{ service.category_name|default:'General Category' }}
+                            </span>
+                        </div>
+                        <h5 class="text-base sm:text-lg font-bold text-white mb-2 group-hover:text-[#DBE9A1] transition-colors duration-300">
+                            {{ service.title|default:'Medical Service' }}
+                        </h5>
+                        <p class="text-white/70 text-sm leading-relaxed flex-grow mb-3">
+                            {{ service.short_description|default:service.description|truncatewords:20|default:'Lorem ipsum dolor sit amet.' }}
+                        </p>
+                        <div class="flex flex-wrap gap-3 mb-3">
+                            <span class="text-white/70 text-xs sm:text-sm flex items-center">
+                                <i class="bi bi-clock mr-1 text-[#DBE9A1]"></i>{{ service.duration|default:'30-60 min' }}
+                            </span>
+                            <span class="text-white/70 text-xs sm:text-sm flex items-center">
+                                <i class="bi bi-currency-dollar mr-1 text-green-600"></i>{{ service.price_range|default:'50-100 AZN' }}
+                            </span>
+                        </div>
+                        <a href="{{ service.get_absolute_url }}" class="inline-flex items-center justify-center w-full px-4 py-2 bg-[#0d6dfd] hover:bg-[#DBE9A1] hover:text-[#041c33] text-white font-medium text-sm rounded-md transition-all duration-300 hover:scale-105">
+                            {% trans 'Read More' %}
+                            <i class="bi bi-arrow-right ml-1 transition-transform group-hover:translate-x-1"></i>
+                        </a>
+                    </div>
+                </div>
+            {% empty %}
+                {% for i in "123" %}
+                    <div class="group bg-white/10 backdrop-blur-sm rounded-xl shadow-md hover:shadow-lg border border-white/20 overflow-hidden transition-all duration-300 hover:-translate-y-1 flex flex-col animate-item opacity-0 translate-y-8 transition-all duration-700 ease-out">
+                        <img src="{% static 'img/service.png' %}" alt="{% trans 'Service' %}" class="w-full h-28 sm:h-32 object-cover transition-transform duration-500 group-hover:scale-105">
+                        <div class="p-4 sm:p-5 flex flex-col flex-grow">
+                            <div class="mb-2">
+                                <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium text-white bg-[#0d6dfd]">
+                                    <i class="bi bi-heart-pulse mr-1"></i>{% trans 'General Category' %}
+                                </span>
+                            </div>
+                            <h5 class="text-base sm:text-lg font-bold text-white mb-2 group-hover:text-[#DBE9A1] transition-colors duration-300">
+                                {% trans 'Medical Service' %}
+                            </h5>
+                            <p class="text-white/70 text-sm leading-relaxed flex-grow mb-3">
+                                {% trans 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.'|truncatewords:20 %}
+                            </p>
+                            <div class="flex flex-wrap gap-3 mb-3">
+                                <span class="text-white/70 text-xs sm:text-sm flex items-center">
+                                    <i class="bi bi-clock mr-1 text-[#DBE9A1]"></i>{% trans '30-60 min' %}
+                                </span>
+                                <span class="text-white/70 text-xs sm:text-sm flex items-center">
+                                    <i class="bi bi-currency-dollar mr-1 text-green-600"></i>{% trans '50-100 AZN' %}
+                                </span>
+                            </div>
+                            <a href="{% url 'services:list' %}" class="inline-flex items-center justify-center w-full px-4 py-2 bg-[#0d6dfd] hover:bg-[#DBE9A1] hover:text-[#041c33] text-white font-medium text-sm rounded-md transition-all duration-300 hover:scale-105">
+                                {% trans 'Read More' %}
+                                <i class="bi bi-arrow-right ml-1 transition-transform group-hover:translate-x-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                {% endfor %}
+            {% endfor %}
+        </div>
+
+        <!-- View All Button -->
+        <div class="text-center mt-5 animate-item opacity-0 translate-y-8 transition-all duration-700 ease-out">
+            <a href="{% url 'services:list' %}" class="inline-flex items-center px-6 py-3 bg-[#0d6dfd] hover:bg-[#DBE9A1] hover:text-[#041c33] text-white font-medium text-sm rounded-md transition-all duration-300 hover:scale-105 shadow hover:shadow-md">
+                {% trans 'Bütün Xidmətlər' %}
+                <i class="bi bi-arrow-right ml-2 transition-transform group-hover:translate-x-1"></i>
+            </a>
+        </div>
+    </div>
+
+    <style>
+        /* Grain animation (optional, if desired) */
+        @keyframes grain {
+            0%, 100% { transform: translate(0, 0); }
+            10% { transform: translate(-5%, -5%); }
+            20% { transform: translate(-10%, 5%); }
+            30% { transform: translate(5%, -10%); }
+            40% { transform: translate(-5%, 15%); }
+            50% { transform: translate(-10%, 5%); }
+            60% { transform: translate(15%, 0); }
+            70% { transform: translate(0, 10%); }
+            80% { transform: translate(-15%, 0); }
+            90% { transform: translate(10%, 5%); }
+        }
+
+        .animate-vector {
+            transition: transform 1s ease-out, opacity 1s ease-out;
+        }
+
+        .scale-90 {
+            transform: scale(0.9);
+        }
+
+        .scale-100 {
+            transform: scale(1);
+        }
+    </style>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const sections = document.querySelectorAll('.scroll-section');
+    
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+    
+    const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                // Animate vector
+                const vector = entry.target.querySelector('.animate-vector');
+                if (vector) vector.classList.add('scale-100');
+                
+                // Animate child items with staggered delays
+                const items = entry.target.querySelectorAll('.animate-item');
+                items.forEach((item, index) => {
+                    setTimeout(() => {
+                        item.classList.remove('opacity-0', 'translate-y-8');
+                        item.classList.add('opacity-100', 'translate-y-0');
+                    }, index * 150);
+                });
+                
+                observer.unobserve(entry.target);
+            }
+        });
+    }, observerOptions);
+    
+    sections.forEach(section => observer.observe(section));
+});
+</script>

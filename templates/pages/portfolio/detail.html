@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load i18n %}
+
+{% block meta %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% if item.logo %}
+        <link rel="icon" href="{{ item.logo.url }}" type="image/png" />
+    {% else %}
+        <link rel="icon" href="{{ site_settings.default_logo.url }}" type="image/png" />
+    {% endif %}
+    <title>{{ item.meta_title|default:item.title }}</title>
+    <meta name="description" content="{{ item.meta_description|default:item.description|truncatechars:160 }}">
+    {% if item.meta_keywords %}
+        <meta name="keywords" content="{{ item.meta_keywords }}">
+    {% endif %}
+    <meta name="robots" content="{{ item.robots_meta|default:'index, follow' }}">
+    <link rel="canonical" href="{{ request.build_absolute_uri|default:item.get_canonical_url }}">
+    <meta name="robots" content="{% if item.no_index %}noindex{% else %}index{% endif %}, {% if item.no_follow %}nofollow{% else %}follow{% endif %}" />
+    <meta property="og:title" content="{{ item.og_title|default:item.title }}">
+    <meta property="og:description" content="{{ item.og_description|default:item.description|truncatechars:200 }}">
+    {% if item.get_og_image %}
+        <meta property="og:image" content="{{ request.build_absolute_uri|default:'' }}{{ item.get_og_image }}">
+    {% endif %}
+    <meta property="og:url" content="{{ request.build_absolute_uri|default:item.get_canonical_url }}">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ item.twitter_title|default:item.title }}">
+    <meta name="twitter:description" content="{{ item.twitter_description|default:item.description|truncatechars:200 }}">
+    {% if item.get_twitter_image %}
+        <meta name="twitter:image" content="{{ request.build_absolute_uri|default:'' }}{{ item.get_twitter_image }}">
+    {% endif %}
+{% endblock %}
+
+{% block content %}
+    {% include 'includes/portfolio/detail/_hero.html' %}
+    {% include 'includes/portfolio/detail/_before_after.html' %}
+    {% include 'includes/portfolio/detail/_details.html' %}
+    {% include 'includes/portfolio/detail/_patient_review.html' %}
+    {% include 'includes/portfolio/detail/_related_procedures.html' %}
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const iframe = document.querySelector('iframe');
+    if (iframe) {
+        let src = iframe.getAttribute('src');
+        if (src && src.includes('youtube.com/watch')) {
+            const videoId = src.split('v=')[1]?.split('&')[0];
+            if (videoId) {
+                iframe.setAttribute('src', `https://www.youtube.com/embed/${videoId}`);
+            }
+        }
+    }
+    document.querySelectorAll('.related-procedures .card').forEach(card => {
+        const afterImage = card.querySelector('.portfolio-after');
+        const beforeImage = card.querySelector('.portfolio-before');
+        if (afterImage && beforeImage) {
+            card.addEventListener('mouseenter', () => {
+                afterImage.style.opacity = '0';
+                beforeImage.style.opacity = '1';
+            });
+            card.addEventListener('mouseleave', () => {
+                afterImage.style.opacity = '1';
+                beforeImage.style.opacity = '0';
+            });
+        }
+    });
+});
+</script>
+{% endblock %}

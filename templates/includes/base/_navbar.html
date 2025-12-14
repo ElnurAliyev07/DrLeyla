@@ -1,0 +1,498 @@
+{% load static %}
+{% load i18n %}
+
+<header class="relative w-full bg-slate-900 font-sans">
+    <!-- Top Header -->
+    <div class="relative bg-slate-900 py-4">
+        <div class="absolute inset-0 w-1/2 bg-gradient-to-r from-blue-600 to-blue-700 [clip-path:polygon(0_100%,100%_100%,92%_0,0_0)]"></div>
+        
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
+            <div class="flex flex-wrap items-center justify-between gap-y-4">
+                <!-- Left Side: Help Line and Open Hours (Desktop), Phone (Mobile) -->
+                <div class="flex flex-wrap items-center gap-4 lg:gap-6">
+                    <div class="flex items-center gap-3 text-white font-semibold">
+                        <i class="fas fa-phone text-lime-300 text-sm"></i>
+                        <div class="text-xs lg:text-sm">
+                            <span class="hidden sm:inline">{% trans 'Help Line' %}: </span>
+                            <a href="tel:{{ site_settings.phone_number|default:'+208-6666-0112' }}" 
+                               class="hover:text-lime-300 transition-colors duration-300">
+                                {{ site_settings.phone_number|default:'+208-6666-0112' }}
+                            </a>
+                        </div>
+                    </div>
+                    {% for schedule in site_settings.working_hours.all %}
+                    <div class="hidden lg:flex items-center gap-3 text-white font-semibold">
+                        <i class="fas fa-clock text-lime-300 text-sm"></i>
+                        <div class="text-sm">
+                            {% trans 'Open Hours' %}: {{ schedule.day }} {{ schedule.hours }}
+                        </div>
+                    </div>
+                    {% empty %}
+                    <div class="hidden lg:flex items-center gap-3 text-white font-semibold">
+                        <i class="fas fa-clock text-lime-300 text-sm"></i>
+                        <div class="text-sm">
+                            {% trans 'Open Hours' %}: {% trans 'Mon - Fri 8:00 AM - 6:00 PM' %}
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                <!-- Right Side: Email (Desktop and Mobile) -->
+                <div class="flex items-center gap-3 text-white font-semibold">
+                    <i class="fas fa-envelope text-lime-300 text-sm"></i>
+                    <div class="text-xs lg:text-sm">
+                        <a href="mailto:{{ site_settings.email|default:'info@drleylajafarov.az' }}" 
+                           class="hover:text-lime-300 transition-colors duration-300">
+                            {{ site_settings.email|default:'info@drleylajafarov.az' }}
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Navigation -->
+    <div class="relative bg-transparent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white shadow-md rounded-lg px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
+                <!-- Logo -->
+                <a href="{% url 'core:home' %}" class="flex items-center text-blue-600 font-bold text-xl hover:text-blue-700 transition-all duration-300 transform hover:scale-105">
+                    {% if site_settings.logo %}
+                        <img src="{{ site_settings.logo.url }}" alt="{{ site_settings.navbar_brand|default:'Dr. Leyla' }}" class="h-8 w-auto mr-2" />
+                    {% endif %}
+                    <i class="bi bi-heart-pulse text-2xl mr-2"></i>
+                    {{ site_settings.navbar_brand|default:'Dr. Leyla' }}
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center space-x-6 xl:space-x-8">
+                    <a href="{% url 'core:home' %}" class="relative text-gray-900 font-semibold text-sm uppercase tracking-wide hover:text-blue-600 transition-colors duration-300 group">
+                        {% trans 'Home' %}
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-blue-600 transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="{% url 'core:about' %}" class="relative text-gray-900 font-semibold text-sm uppercase tracking-wide hover:text-blue-600 transition-colors duration-300 group">
+                        {% trans 'About' %}
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-blue-600 transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <!-- Services Dropdown -->
+                    <div class="relative group">
+                        <button class="flex items-center text-gray-900 font-semibold text-sm uppercase tracking-wide hover:text-blue-600 transition-colors duration-300">
+                            {% trans 'Services' %}
+                            <i class="fas fa-chevron-down ml-1 text-xs transition-transform duration-300 group-hover:rotate-180"></i>
+                        </button>
+                        <div class="absolute top-full left-0 w-64 bg-white shadow-lg border border-gray-100 rounded-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0 z-50">
+                            <div class="py-2">
+                                <a href="{% url 'services:list' %}" class="flex items-center px-4 py-2 text-gray-700 hover:text-blue-600 hover:bg-blue-50 transition-all duration-300">
+                                    <i class="fas fa-list w-5 text-blue-600"></i>
+                                    <span class="ml-2 font-medium">{% trans 'All Services' %}</span>
+                                </a>
+                                <hr class="my-1 border-gray-100">
+                                {% for service in featured_services %}
+                                    <a href="{{ service.get_absolute_url }}" class="flex items-center px-4 py-2 text-gray-700 hover:text-blue-600 hover:bg-blue-50 transition-all duration-300">
+                                        <i class="fas fa-notes-medical w-5 text-blue-600"></i>
+                                        <span class="ml-2 font-medium">{{ service.title }}</span>
+                                    </a>
+                                {% empty %}
+                                    <a href="#" class="flex items-center px-4 py-2 text-gray-700 hover:text-blue-600 hover:bg-blue-50 transition-all duration-300">
+                                        <i class="fas fa-notes-medical w-5 text-blue-600"></i>
+                                        <span class="ml-2 font-medium">{% trans 'Rhinoplasty' %}</span>
+                                    </a>
+                                    <a href="#" class="flex items-center px-4 py-2 text-gray-700 hover:text-blue-600 hover:bg-blue-50 transition-all duration-300">
+                                        <i class="fas fa-notes-medical w-5 text-blue-600"></i>
+                                        <span class="ml-2 font-medium">{% trans 'Septoplasty' %}</span>
+                                    </a>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                    <a href="{% url 'portfolio:list' %}" class="relative text-gray-900 font-semibold text-sm uppercase tracking-wide hover:text-blue-600 transition-colors duration-300 group">
+                        {% trans 'Portfolio' %}
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-blue-600 transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="{% url 'gallery:gallery_list' %}" class="relative text-gray-900 font-semibold text-sm uppercase tracking-wide hover:text-blue-600 transition-colors duration-300 group">
+                        {% trans 'Gallery' %}
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-blue-600 transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <!-- Blog Dropdown -->
+                    <div class="relative group">
+                        <button class="flex items-center text-gray-900 font-semibold text-sm uppercase tracking-wide hover:text-blue-600 transition-colors duration-300">
+                            {% trans 'Blog' %}
+                            <i class="fas fa-chevron-down ml-1 text-xs transition-transform duration-300 group-hover:rotate-180"></i>
+                        </button>
+                        <div class="absolute top-full left-0 w-56 bg-white shadow-lg border border-gray-100 rounded-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0 z-50">
+                            <div class="py-2">
+                                <a href="{% url 'blog:blog_list' %}" class="flex items-center px-4 py-2 text-gray-700 hover:text-blue-600 hover:bg-blue-50 transition-all duration-300">
+                                    <i class="fas fa-list w-5 text-blue-600"></i>
+                                    <span class="ml-2 font-medium">{% trans 'Blogs' %}</span>
+                                </a>
+                                <a href="{% url 'blog:blog_list' %}" class="flex items-center px-4 py-2 text-gray-700 hover:text-blue-600 hover:bg-blue-50 transition-all duration-300">
+                                    <i class="fas fa-th-list w-5 text-blue-600"></i>
+                                    <span class="ml-2 font-medium">{% trans 'Blog Layout 2' %}</span>
+                                </a>
+                                <a href="#" class="flex items-center px-4 py-2 text-gray-700 hover:text-blue-600 hover:bg-blue-50 transition-all duration-300">
+                                    <i class="fas fa-file-alt w-5 text-blue-600"></i>
+                                    <span class="ml-2 font-medium">{% trans 'Blog Details' %}</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="{% url 'core:contact' %}" class="relative text-gray-900 font-semibold text-sm uppercase tracking-wide hover:text-blue-600 transition-colors duration-300 group">
+                        {% trans 'Contact' %}
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-blue-600 transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <!-- Language Dropdown -->
+                    <div class="relative group">
+                        <button class="flex cursor-pointer items-center text-gray-900 font-semibold text-sm uppercase tracking-wide hover:text-blue-600 transition-colors duration-300">
+                            <i class="fas fa-globe text-base mr-1"></i>
+                            {% get_current_language as CURRENT_LANGUAGE %}{{ CURRENT_LANGUAGE|upper }}
+                            <i class="fas fa-chevron-down ml-1 text-xs transition-transform duration-300 group-hover:rotate-180"></i>
+                        </button>
+                        <div class="absolute top-full right-0 w-48 bg-white shadow-lg border border-gray-100 rounded-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0 z-50">
+                            <div class="py-2">
+                                {% get_available_languages as LANGUAGES %}
+                                {% for lang_code, lang_name in LANGUAGES %}
+                                    <form action="{% url 'set_language' %}" method="post" class="w-full">
+                                        {% csrf_token %}
+                                        <input name="next" type="hidden" value="{{ request.get_full_path }}" />
+                                        <input name="language" type="hidden" value="{{ lang_code }}" />
+                                        <button type="submit" class="flex items-center w-full px-4 py-2 text-gray-700 hover:text-blue-600 hover:bg-blue-50 transition-all duration-300 {% if lang_code == CURRENT_LANGUAGE %}bg-blue-50 text-blue-600 font-semibold{% endif %}">
+                                            <i class="fas fa-globe w-5 text-blue-600"></i>
+                                            <span class="cursor-pointer ml-2 font-medium">{{ lang_name }}</span>
+                                            {% if lang_code == CURRENT_LANGUAGE %}
+                                                <i class="fas fa-check ml-auto text-blue-600"></i>
+                                            {% endif %}
+                                        </button>
+                                    </form>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Desktop CTA -->
+                    <button onclick="openContactModal()" class="cursor-pointer flex items-center px-5 py-2 bg-lime-300 text-slate-900 font-semibold text-sm uppercase rounded-md hover:bg-slate-900 hover:text-lime-300 transition-all duration-300 hover:scale-105 shadow">
+                        <i class="fas fa-calendar-check mr-2"></i>
+                        {% trans 'Book Appointment' %}
+                    </button>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-button" class="lg:hidden flex items-center justify-center w-10 h-10 bg-gray-100 rounded-md hover:bg-gray-200 transition-colors duration-300">
+                    <span class="sr-only">{% trans 'Open menu' %}</span>
+                    <div class="w-5 h-5 flex flex-col justify-center items-center space-y-1">
+                        <span class="block w-full h-0.5 bg-gray-600 transform transition duration-300"></span>
+                        <span class="block w-full h-0.5 bg-gray-600 transform transition duration-300"></span>
+                        <span class="block w-full h-0.5 bg-gray-600 transform transition duration-300"></span>
+                    </div>
+                </button>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="lg:hidden fixed top-0 right-0 h-full w-4/5 max-w-sm bg-white shadow-lg border-l border-gray-100 opacity-0 invisible transition-all duration-300 transform translate-x-full z-50">
+                <div class="flex flex-col h-full">
+                    <div class="flex items-center justify-between p-4 border-b border-gray-100">
+                        <a href="{% url 'core:home' %}" class="flex items-center text-blue-600 font-bold text-xl">
+                            {% if site_settings.logo %}
+                                <img src="{{ site_settings.logo.url }}" alt="{{ site_settings.navbar_brand|default:'Dr. Leyla' }}" class="h-8 w-auto mr-2" />
+                            {% endif %}
+                            {{ site_settings.navbar_brand|default:'Dr. Leyla' }}
+                        </a>
+                        <button id="mobile-menu-close" class="text-gray-600 hover:text-gray-900">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="flex-1 overflow-y-auto px-4 py-6">
+                        <nav class="space-y-3">
+                            <a href="{% url 'core:home' %}" class="block py-2 text-gray-900 font-semibold text-sm uppercase hover:text-blue-600 transition-colors duration-300 border-b border-gray-100">
+                                {% trans 'Home' %}
+                            </a>
+                            <a href="{% url 'core:about' %}" class="block py-2 text-gray-900 font-semibold text-sm uppercase hover:text-blue-600 transition-colors duration-300 border-b border-gray-100">
+                                {% trans 'About' %}
+                            </a>
+                            <!-- Mobile Services -->
+                            <div class="border-b border-gray-100">
+                                <button class="mobile-dropdown-trigger flex items-center justify-between w-full py-2 text-gray-900 font-semibold text-sm uppercase hover:text-blue-600 transition-colors duration-300">
+                                    {% trans 'Services' %}
+                                    <i class="fas fa-chevron-down text-xs transition-transform duration-300"></i>
+                                </button>
+                                <div class="mobile-dropdown-content hidden pl-4 pb-2 space-y-2">
+                                    <a href="{% url 'services:list' %}" class="block py-2 text-gray-600 hover:text-blue-600 transition-colors duration-300 text-sm">
+                                        {% trans 'All Services' %}
+                                    </a>
+                                    {% for service in featured_services %}
+                                        <a href="{{ service.get_absolute_url }}" class="block py-2 text-gray-600 hover:text-blue-600 transition-colors duration-300 text-sm">
+                                            {{ service.title }}
+                                        </a>
+                                    {% empty %}
+                                        <a href="#" class="block py-2 text-gray-600 hover:text-blue-600 transition-colors duration-300 text-sm">
+                                            {% trans 'Rhinoplasty' %}
+                                        </a>
+                                        <a href="#" class="block py-2 text-gray-600 hover:text-blue-600 transition-colors duration-300 text-sm">
+                                            {% trans 'Septoplasty' %}
+                                        </a>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                            <a href="{% url 'portfolio:list' %}" class="block py-2 text-gray-900 font-semibold text-sm uppercase hover:text-blue-600 transition-colors duration-300 border-b border-gray-100">
+                                {% trans 'Portfolio' %}
+                            </a>
+                            <a href="{% url 'gallery:gallery_list' %}" class="block py-2 text-gray-900 font-semibold text-sm uppercase hover:text-blue-600 transition-colors duration-300 border-b border-gray-100">
+                                {% trans 'Gallery' %}
+                            </a>
+                            <!-- Mobile Blog -->
+                            <div class="border-b border-gray-100">
+                                <button class="mobile-dropdown-trigger flex items-center justify-between w-full py-2 text-gray-900 font-semibold text-sm uppercase hover:text-blue-600 transition-colors duration-300">
+                                    {% trans 'Blog' %}
+                                    <i class="fas fa-chevron-down text-xs transition-transform duration-300"></i>
+                                </button>
+                                <div class="mobile-dropdown-content hidden pl-4 pb-2 space-y-2">
+                                    <a href="{% url 'blog:blog_list' %}" class="block py-2 text-gray-600 hover:text-blue-600 transition-colors duration-300 text-sm">
+                                        {% trans 'Blogs' %}
+                                    </a>
+                                    <a href="{% url 'blog:blog_list' %}" class="block py-2 text-gray-600 hover:text-blue-600 transition-colors duration-300 text-sm">
+                                        {% trans 'Blog Layout 2' %}
+                                    </a>
+                                    <a href="#" class="block py-2 text-gray-600 hover:text-blue-600 transition-colors duration-300 text-sm">
+                                        {% trans 'Blog Details' %}
+                                    </a>
+                                </div>
+                            </div>
+                            <a href="{% url 'core:contact' %}" class="block py-2 text-gray-900 font-semibold text-sm uppercase hover:text-blue-600 transition-colors duration-300 border-b border-gray-100">
+                                {% trans 'Contact' %}
+                            </a>
+                            <!-- Mobile Language -->
+                            <div class="border-b border-gray-100">
+                                <button class="mobile-dropdown-trigger flex items-center justify-between w-full py-2 text-gray-900 font-semibold text-sm uppercase hover:text-blue-600 transition-colors duration-300">
+                                    <span class="flex items-center">
+                                        <i class="fas fa-globe mr-2"></i>
+                                        {% get_current_language as CURRENT_LANGUAGE %}{{ CURRENT_LANGUAGE|upper }}
+                                    </span>
+                                    <i class="fas fa-chevron-down text-xs transition-transform duration-300"></i>
+                                </button>
+                                <div class="mobile-dropdown-content hidden pl-4 pb-2 space-y-2">
+                                    {% get_available_languages as LANGUAGES %}
+                                    {% for lang_code, lang_name in LANGUAGES %}
+                                        <form action="{% url 'set_language' %}" method="post" class="block">
+                                            {% csrf_token %}
+                                            <input name="next" type="hidden" value="{{ request.get_full_path }}" />
+                                            <input name="language" type="hidden" value="{{ lang_code }}" />
+                                            <button type="submit" class="w-full text-left py-2 text-gray-600 hover:text-blue-600 transition-colors duration-300 text-sm {% if lang_code == CURRENT_LANGUAGE %}text-blue-600 font-semibold{% endif %}">
+                                                {{ lang_name }}
+                                            </button>
+                                        </form>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        </nav>
+                    </div>
+                    <!-- Mobile CTA -->
+                    <div class="p-4 border-t border-gray-100">
+                        <button onclick="openContactModal()" class="cursor-pointer flex items-center justify-center w-full px-5 py-3 bg-lime-300 text-slate-900 font-semibold text-sm uppercase rounded-md hover:bg-slate-900 hover:text-lime-300 transition-all duration-300">
+                            <i class="fas fa-calendar-check mr-2"></i>
+                            {% trans 'Book Appointment' %}
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Modal -->
+    <div id="contactModal" class="fixed inset-0 bg-blue-500/10 backdrop-blur-lg flex items-center justify-center z-50 hidden transition-opacity duration-300 ease-out p-4" tabindex="-1" aria-labelledby="contactModalLabel" aria-hidden="true">
+        <div class="bg-white dark:bg-gray-900 rounded-3xl shadow-2xl w-full max-w-md relative transform transition-all duration-300 ease-out scale-95 opacity-0" id="contactModalContent">
+            <div class="flex items-center justify-between p-5 bg-blue-600 dark:bg-blue-800 text-white rounded-t-3xl">
+                <h5 class="text-xl font-semibold tracking-tight" id="contactModalLabel">{% trans 'Randevu Alın' %}</h5>
+                <button type="button" onclick="closeContactModal()" class="text-white hover:text-gray-200 dark:hover:text-gray-300 transition-transform duration-200 hover:scale-105 focus:outline-none" aria-label="Close">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            <div class="p-6 bg-gray-50 dark:bg-gray-800">
+                <form id="quickContactForm" action="{% url 'core:quick_contact' %}" method="post" class="space-y-4">
+                    {% csrf_token %}
+                    <div>
+                        <label for="name" class="block text-sm font-medium text-gray-800 dark:text-gray-200 mb-1.5">{% trans 'Adınız' %}</label>
+                        <input type="text" 
+                               id="name" 
+                               name="name" 
+                               required 
+                               placeholder="{% trans 'Adınızı daxil edin' %}" 
+                               class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-400 focus:border-transparent transition-all duration-200 placeholder-gray-400 dark:placeholder-gray-500" />
+                    </div>
+                    <div>
+                        <label for="phone" class="block text-sm font-medium text-gray-800 dark:text-gray-200 mb-1.5">{% trans 'Telefon Nömrəniz' %}</label>
+                        <input type="tel" 
+                               id="phone" 
+                               name="phone" 
+                               required 
+                               placeholder="{% trans 'Telefon nömrənizi daxil edin' %}" 
+                               class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-400 focus:border-transparent transition-all duration-200 placeholder-gray-400 dark:placeholder-gray-500" />
+                    </div>
+                    <div>
+                        <label for="message" class="block text-sm font-medium text-gray-800 dark:text-gray-200 mb-1.5">{% trans 'Mesajınız' %}</label>
+                        <textarea id="message" 
+                                  name="message" 
+                                  rows="4" 
+                                  placeholder="{% trans 'Mesajınızı yazın...' %}" 
+                                  class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-400 focus:border-transparent transition-all duration-200 placeholder-gray-400 dark:placeholder-gray-500 resize-none"></textarea>
+                    </div>
+                    <button type="submit" 
+                            class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-6 rounded-lg transition-all duration-300 ease-in-out transform hover:scale-105 shadow-md hover:shadow-lg">
+                        {% trans 'Göndər' %}
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</header>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    // Mobile Menu Toggle
+    const mobileMenuButton = document.getElementById('mobile-menu-button');
+    const mobileMenuClose = document.getElementById('mobile-menu-close');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileDropdownTriggers = document.querySelectorAll('.mobile-dropdown-trigger');
+
+    mobileMenuButton.addEventListener('click', () => {
+        mobileMenu.classList.remove('invisible', 'opacity-0', 'translate-x-full');
+        mobileMenu.classList.add('opacity-100', 'translate-x-0');
+        document.body.style.overflow = 'hidden';
+    });
+
+    mobileMenuClose.addEventListener('click', () => {
+        mobileMenu.classList.remove('opacity-100', 'translate-x-0');
+        mobileMenu.classList.add('invisible', 'opacity-0', 'translate-x-full');
+        document.body.style.overflow = '';
+    });
+
+    // Mobile Dropdown Toggle
+    mobileDropdownTriggers.forEach(trigger => {
+        trigger.addEventListener('click', () => {
+            const dropdownContent = trigger.nextElementSibling;
+            const chevron = trigger.querySelector('.fa-chevron-down');
+            dropdownContent.classList.toggle('hidden');
+            chevron.classList.toggle('rotate-180');
+        });
+    });
+
+    // Modal Functions
+    window.openContactModal = function () {
+        const modal = document.getElementById('contactModal');
+        const content = modal.querySelector('#contactModalContent');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+        setTimeout(() => {
+            content.classList.remove('scale-95', 'opacity-0');
+            content.classList.add('scale-100', 'opacity-100');
+        }, 10);
+    };
+
+    window.closeContactModal = function () {
+        const modal = document.getElementById('contactModal');
+        const content = modal.querySelector('#contactModalContent');
+        content.classList.remove('scale-100', 'opacity-100');
+        content.classList.add('scale-95', 'opacity-0');
+        setTimeout(() => {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }, 300);
+    };
+
+    document.getElementById('contactModal').addEventListener('click', function (e) {
+        if (e.target === this) {
+            closeContactModal();
+        }
+    });
+
+    // Form Submission
+    document.getElementById("quickContactForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const formData = new FormData(this);
+        const submitButton = this.querySelector('button[type="submit"]');
+        const originalText = submitButton.textContent;
+
+        submitButton.textContent = '{% trans "Göndərilir..." %}';
+        submitButton.disabled = true;
+
+        fetch("{% url 'core:quick_contact' %}", {
+            method: "POST",
+            body: JSON.stringify({
+                name: formData.get("name"),
+                phone: formData.get("phone"),
+                message: formData.get("message"),
+            }),
+            headers: {
+                "Content-Type": "application/json",
+                "X-CSRFToken": "{{ csrf_token }}",
+            },
+        })
+        .then(response => response.json())
+        .then(data => {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-4 right-4 z-50 p-4 rounded-lg shadow-lg transform transition-all duration-300 translate-x-full ${
+                data.success ? 'bg-green-600 text-white' : 'bg-red-600 text-white'
+            }`;
+            notification.textContent = data.message;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.classList.remove('translate-x-full');
+            }, 100);
+
+            setTimeout(() => {
+                notification.classList.add('translate-x-full');
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+
+            if (data.success) {
+                this.reset();
+                closeContactModal();
+            }
+        })
+        .catch(() => {
+            const notification = document.createElement('div');
+            notification.className = 'fixed top-4 right-4 z-50 p-4 rounded-lg shadow-lg bg-red-600 text-white transform transition-all duration-300 translate-x-full';
+            notification.textContent = '{% trans "Xəta baş verdi. Zəhmət olmasa yenidən cəhd edin." %}';
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.classList.remove('translate-x-full');
+            }, 100);
+
+            setTimeout(() => {
+                notification.classList.add('translate-x-full');
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        })
+        .finally(() => {
+            submitButton.textContent = originalText;
+            submitButton.disabled = false;
+        });
+    });
+
+    // Scroll Animation Trigger
+    const animateElements = document.querySelectorAll(".animate-on-scroll");
+    const observer = new IntersectionObserver(
+        (entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("animated");
+                    observer.unobserve(entry.target);
+                }
+            });
+        },
+        {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px",
+        }
+    );
+    animateElements.forEach((element) => observer.observe(element));
+});
+</script>

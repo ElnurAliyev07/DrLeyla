@@ -1,0 +1,156 @@
+{% load static %}
+{% load i18n %}
+
+<section class="scroll-section relative py-12 lg:py-16 bg-gradient-to-r from-[#0a2744] to-[#1a3a6e] overflow-hidden">
+    <!-- Background decorative elements -->
+    <div class="absolute top-0 left-0 right-0 bottom-0 
+        bg-[url('data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\">
+        <defs>
+            <pattern id=\"grain\" width=\"100\" height=\"100\" patternUnits=\"userSpaceOnUse\">
+                <circle cx=\"50\" cy=\"50\" r=\"0.5\" fill=\"%23FFF\" opacity=\"0.03\"/>
+            </pattern>
+        </defs>
+        <rect width=\"100\" height=\"100\" fill=\"url(%23grain)\"/>
+        </svg')] animate-grain"></div>
+
+    <img src="{% static 'img/about-vector.svg' %}" alt="vector" class="absolute bottom-0 right-0 w-64 lg:w-80 opacity-20 transition-transform duration-1000 animate-vector scale-90">
+    <div class="absolute top-0 left-0 w-32 lg:w-40 aspect-[170/177] bg-[url('/static/img/banner-vector-1.svg')] bg-no-repeat bg-cover transition-transform duration-1000 animate-banner scale-90"></div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid md:grid-cols-12 gap-4">
+            <!-- Timetable & Contact -->
+            <div class="md:col-span-4 animate-item animate-left opacity-0 -translate-x-8 scale-95 transition-all duration-700 ease-out">
+                <div class="bg-gradient-to-r from-[#041c33] to-[#213c84] text-white rounded-2xl text-center overflow-hidden">
+                    <!-- Timetable -->
+                    <div class="p-6 lg:p-8">
+                        <h3 class="text-lg lg:text-xl font-bold border-b border-gray-300/20 pb-4">{{ about_section_home.time_for_meet_title|default:"Time For Meet" }}</h3>
+                        <div class="space-y-3">
+                            <div class="border-b border-dashed border-gray-300/30 py-3">
+                                <span class="block text-base lg:text-lg font-medium mb-1">{{ about_section_home.monday_friday_label|default:"Monday - Friday" }}</span>
+                                <span class="text-sm lg:text-base text-white/70">{{ about_section_home.monday_friday_time|default:"9:00 AM - 6:00 PM" }}</span>
+                            </div>
+                            <div class="border-b border-dashed border-gray-300/30 py-3">
+                                <span class="block text-base lg:text-lg font-medium mb-1">{{ about_section_home.saturday_sunday_label|default:"Saturday - Sunday" }}</span>
+                                <span class="text-sm lg:text-base text-white/70">{{ about_section_home.saturday_sunday_time|default:"9:00 AM - 6:00 PM" }}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Emergency Contact -->
+                    <div class="bg-[#0d6dfd] p-4 lg:p-6">
+                        <h3 class="text-base lg:text-lg font-medium mb-2">{{ about_section_home.emergency_care_title|default:"For Emergency Care" }}</h3>
+                        <ul class="list-none p-0 m-0">
+                            <li>
+                                <a href="tel:{{ about_section_home.phone_number|default:'+208-6666-0112' }}" class="text-sm lg:text-base text-gray-200 hover:text-white transition-colors">{{ about_section_home.phone_number|default:"+208-6666-0112" }}</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- About Content -->
+            <div class="md:col-span-8 pl-0 md:pl-8 lg:pl-12 animate-item animate-right opacity-0 translate-y-4 -translate-x-4 transition-all duration-800 ease-out delay-200">
+                <div>
+                    <div class="inline-flex items-center px-3 py-1 border-2 border-[#DBE9A1] rounded-full mb-2 gap-2 text-sm lg:text-base font-semibold text-[#DBE9A1]">
+                        <i class="bi bi-heart-fill mr-1"></i>
+                        {{ about_section_home.about_me_label|default:"About Me" }}
+                    </div>
+                    <h2 class="text-2xl lg:text-4xl font-extrabold text-white mb-2">{{ about_section_home.journey_title|default:"My Journey in Medicine" }}</h2>
+                    <p class="text-base lg:text-lg text-white/70 mb-4">
+                        {{ about_section_home.description1|default:"I am Dr. Tushar Raja, a [Specialization, e.g., Internal Medicine Specialist] with a passion for providing holistic, evidence-based medical care. With over 12 years of experience, I have had the privilege of treating thousands of patients with empathy, accuracy, and dedication." }}
+                    </p>
+                    <p class="text-base lg:text-lg text-white/70 mb-4">
+                        {{ about_section_home.description2|default:"I strongly believe that medicine is not just about treating diseases, but about understanding people, building trust, and guiding them toward long-term wellness." }}
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="{% url 'core:contact' %}" 
+                           class="inline-flex items-center gap-2 px-4 py-2 
+                                  bg-[#0d6dfd] text-white font-semibold text-sm lg:text-base 
+                                  rounded-lg transition-all duration-300 ease-in-out transform
+                                  hover:bg-[#DBE9A1] hover:text-[#041c33] hover:scale-105">
+                            {{ about_section_home.send_message_button|default:"SEND MESSAGE" }}
+                            <span class="text-xl">🡕</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        /* Grain animation */
+        @keyframes grain {
+            0%, 100% { transform: translate(0, 0); }
+            10% { transform: translate(-5%, -5%); }
+            20% { transform: translate(-10%, 5%); }
+            30% { transform: translate(5%, -10%); }
+            40% { transform: translate(-5%, 15%); }
+            50% { transform: translate(-10%, 5%); }
+            60% { transform: translate(15%, 0); }
+            70% { transform: translate(0, 10%); }
+            80% { transform: translate(-15%, 0); }
+            90% { transform: translate(10%, 5%); }
+        }
+
+        .animate-grain {
+            animation: grain 8s steps(10) infinite;
+        }
+
+        .animate-vector {
+            transition: transform 1s ease-out, opacity 1s ease-out;
+        }
+
+        .animate-banner {
+            transition: transform 1s ease-out, opacity 1s ease-out;
+        }
+
+        .scale-90 {
+            transform: scale(0.9);
+        }
+
+        .scale-100 {
+            transform: scale(1);
+        }
+    </style>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const sections = document.querySelectorAll('.scroll-section');
+    
+    const observerOptions = {
+        threshold: 0.1, 
+        rootMargin: '0px 0px -50px 0px'
+    };
+    
+    const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                // Animate background elements
+                const vector = entry.target.querySelector('.animate-vector');
+                if (vector) vector.classList.add('scale-100');
+                
+                const banner = entry.target.querySelector('.animate-banner');
+                if (banner) banner.classList.add('scale-100');
+                
+                // Animate child items with staggered delays
+                const items = entry.target.querySelectorAll('.animate-item');
+                items.forEach((item, index) => {
+                    setTimeout(() => {
+                        if (item.classList.contains('animate-left')) {
+                            item.classList.remove('opacity-0', '-translate-x-8', 'scale-95');
+                            item.classList.add('opacity-100', 'translate-x-0', 'scale-100');
+                        } else if (item.classList.contains('animate-right')) {
+                            item.classList.remove('opacity-0', 'translate-y-4', '-translate-x-4');
+                            item.classList.add('opacity-100', 'translate-y-0', 'translate-x-0');
+                        }
+                    }, index * 150);
+                });
+                
+                observer.unobserve(entry.target);
+            }
+        });
+    }, observerOptions);
+    
+    sections.forEach(section => observer.observe(section));
+});
+</script>

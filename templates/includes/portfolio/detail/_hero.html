@@ -1,0 +1,55 @@
+{% load static %}
+{% load i18n %}
+<!-- Portfolio Item Header -->
+<div class="portfolio-detail-hero bg-gradient-to-b from-[#041c33] to-[#2e4b6b] p-6 shadow-2xl animate-on-scroll">
+    <div class="flex items-center gap-3 mb-4">
+        <span class="bg-blue-500 text-white px-3 py-1 rounded-full text-sm font-medium">{{ item.category.name|default:'Procedure Category' }}</span>
+        {% if item.is_featured %}
+            <span class="bg-yellow-400 text-black px-3 py-1 rounded-full text-sm font-medium">{% trans 'Featured' %}</span>
+        {% endif %}
+    </div>
+    
+    <div class="text-white">
+        <h1 class="text-4xl font-bold mb-4 bg-gradient-to-r from-white to-blue-200 bg-clip-text text-transparent">{{ item.title|default:'Portfolio Item' }}</h1>
+        <p class="text-blue-100 mb-6 leading-relaxed text-lg">{{ item.description|linebreaks|default:'Lorem ipsum dolor sit amet, consectetur adipiscing elit.' }}</p>
+        
+        <div class="flex flex-wrap gap-6 text-blue-200">
+            {% if item.procedure_date %}
+                <div class="flex items-center gap-2">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z"/>
+                    </svg>
+                    <span>{{ item.procedure_date|date:"F Y" }}</span>
+                </div>
+            {% endif %}
+            {% if item.duration %}
+                <div class="flex items-center gap-2">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z"/>
+                    </svg>
+                    <span>{{ item.duration }}</span>
+                </div>
+            {% endif %}
+            {% if item.recovery_time %}
+                <div class="flex items-center gap-2">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z"/>
+                    </svg>
+                    <span>{{ item.recovery_time }} {% trans 'recovery' %}</span>
+                </div>
+            {% endif %}
+            {% if item.satisfaction_rating %}
+                <div class="flex items-center gap-2">
+                    <div class="flex text-yellow-400">
+                        {% for i in "12345" %}
+                            <svg class="w-5 h-5 {% if forloop.counter <= item.satisfaction_rating %}fill-current{% else %}text-gray-600{% endif %}" viewBox="0 0 20 20">
+                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                            </svg>
+                        {% endfor %}
+                    </div>
+                    <span class="ml-2">{{ item.satisfaction_rating }}/5 {% trans 'satisfaction' %}</span>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>

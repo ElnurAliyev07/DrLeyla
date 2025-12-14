@@ -1,0 +1,101 @@
+{% load static %}
+{% load i18n %}
+
+<!-- Service FAQ -->
+{% if service_faqs %}
+<section class="py-14 bg-gradient-to-br from-[#041c33] via-[#0b2b4d] to-[#0f365f] text-white overflow-hidden relative">
+  <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 relative">
+    <!-- Subtle background elements -->
+    <div class="absolute inset-0 opacity-10 pointer-events-none">
+      <div class="absolute top-1/4 left-1/5 w-64 h-64 bg-gradient-to-r from-blue-300/40 to-cyan-300/40 rounded-full blur-3xl"></div>
+      <div class="absolute bottom-1/4 right-1/5 w-48 h-48 bg-gradient-to-r from-cyan-300/40 to-teal-300/40 rounded-full blur-3xl"></div>
+    </div>
+
+    <div class="text-center mb-10">
+      <h2 class="text-3xl md:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-white to-blue-100 mb-2 tracking-tight">
+        {% trans 'Frequently Asked Questions' %}
+      </h2>
+      <p class="text-lg text-white/80">
+        {% trans 'Common questions about this service' %}
+      </p>
+      <div class="h-1 w-20 bg-gradient-to-r from-cyan-400 to-blue-400 rounded-full mx-auto mt-2"></div>
+    </div>
+
+    <div class="space-y-5" id="faqAccordion">
+      {% for faq in service_faqs %}
+      <div class="group relative bg-white/5 backdrop-blur-lg border border-white/10 rounded-2xl overflow-hidden transition-all duration-300 hover:bg-white/10 hover:scale-[1.01] hover:shadow-md hover:shadow-cyan-500/10">
+        <div class="absolute inset-0 bg-gradient-to-r from-cyan-400/10 to-blue-400/10 rounded-2xl opacity-0 group-hover:opacity-25 transition-opacity duration-300"></div>
+        <h3>
+          <button
+            class="relative w-full flex items-center justify-between text-left px-6 py-4 text-lg font-semibold text-transparent bg-clip-text bg-gradient-to-r from-cyan-200 to-blue-200 hover:text-white focus:outline-none focus:ring-2 focus:ring-cyan-400/50 transition"
+            type="button"
+            aria-expanded="false"
+            aria-controls="faqCollapse{{ faq.id }}"
+            data-faq-toggle="faqCollapse{{ faq.id }}"
+          >
+            <span>{{ faq.question|default:'FAQ Question' }}</span>
+            <svg class="w-5 h-5 ml-2 flex-shrink-0 transition-transform duration-300 rotate-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </button>
+        </h3>
+        <div
+          id="faqCollapse{{ faq.id }}"
+          class="faq-answer max-h-0 overflow-hidden transition-all duration-500 ease-in-out"
+          style="transition-property: max-height;"
+        >
+          <div class="px-6 py-5 text-white/90 text-base">
+            {{ faq.answer|linebreaks|default:'Lorem ipsum dolor sit amet.' }}
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('[data-faq-toggle]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var targetId = this.getAttribute('data-faq-toggle');
+        var target = document.getElementById(targetId);
+        var expanded = this.getAttribute('aria-expanded') === 'true';
+
+        // Close others
+        document.querySelectorAll('.faq-answer').forEach(function (el) {
+          if (el !== target) {
+            el.style.maxHeight = '0';
+            el.classList.add('overflow-hidden');
+          }
+        });
+        document.querySelectorAll('[data-faq-toggle]').forEach(function (b) {
+          if (b !== btn) {
+            b.setAttribute('aria-expanded', 'false');
+            var svg = b.querySelector('svg');
+            if (svg) svg.classList.remove('rotate-180');
+          }
+        });
+
+        // Toggle current
+        var svgIcon = this.querySelector('svg');
+        if (!expanded) {
+          target.style.maxHeight = target.scrollHeight + 'px';
+          target.classList.remove('overflow-hidden');
+          this.setAttribute('aria-expanded', 'true');
+          if (svgIcon) svgIcon.classList.add('rotate-180');
+        } else {
+          target.style.maxHeight = '0';
+          target.classList.add('overflow-hidden');
+          this.setAttribute('aria-expanded', 'false');
+          if (svgIcon) svgIcon.classList.remove('rotate-180');
+        }
+      });
+    });
+  });
+</script>
+
+<style>
+  .rotate-180 { transform: rotate(180deg); }
+</style>

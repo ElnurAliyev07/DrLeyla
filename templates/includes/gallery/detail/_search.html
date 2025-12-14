@@ -1,0 +1,33 @@
+{% load static %}
+{% load i18n %}
+
+<!-- Filters and Search -->
+<section class="py-6 bg-blue-50 animate-on-scroll">
+    <div class="container mx-auto px-4">
+        <div class="media-filters">
+            <form method="get" class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+                {% csrf_token %}
+                <div class="md:col-span-4">
+                    <label class="block text-sm font-medium text-blue-900 mb-1" for="search-input">{% trans "Search" %}</label>
+                    <input type="text" name="search" id="search-input" class="w-full p-2 border border-blue-200 rounded-lg focus:ring-2 focus:ring-blue-300 focus:border-blue-400 text-blue-900 placeholder-gray-400" value="{{ search_query|default:'' }}" placeholder="{% trans 'Search media...' %}" aria-describedby="search-help">
+                    <small id="search-help" class="text-xs text-gray-500 mt-1">{% trans "Enter keywords to search media items" %}</small>
+                </div>
+                <div class="md:col-span-3">
+                    <label class="block text-sm font-medium text-blue-900 mb-1" for="media-type">{% trans "Media Type" %}</label>
+                    <select name="type" id="media-type" class="w-full p-2 border border-blue-200 rounded-lg focus:ring-2 focus:ring-blue-300 focus:border-blue-400 text-blue-900 bg-white" aria-describedby="type-help">
+                        <option value="">{% trans "All Types" %}</option>
+                        <option value="image" {% if current_filter == 'image' %}selected{% endif %}>{% trans "Images" %}</option>
+                        <option value="video" {% if current_filter == 'video' %}selected{% endif %}>{% trans "Videos" %}</option>
+                    </select>
+                    <small id="type-help" class="text-xs text-gray-500 mt-1">{% trans "Filter by media type" %}</small>
+                </div>
+                <div class="md:col-span-2">
+                    <button type="submit" class="w-full p-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors duration-200">{% trans "Filter" %}</button>
+                </div>
+                <div class="md:col-span-3">
+                    <a href="{% url 'gallery:album_detail' album.slug|default:'#' %}" class="w-full p-2 border border-blue-200 text-blue-600 rounded-lg hover:bg-blue-100 hover:text-blue-800 transition-colors duration-200 text-center inline-block">{% trans "Clear" %}</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,124 @@
+{% load static %}
+{% load i18n %}
+
+<!-- Service Inquiry Modal -->
+<div id="inquiryModal" class="fixed inset-0 bg-gray-900 bg-opacity-50 flex items-center justify-center z-50 hidden">
+    <div class="bg-white/95 backdrop-blur-lg rounded-3xl shadow-2xl border border-white/20 w-full max-w-2xl mx-4 overflow-hidden">
+        <!-- Header -->
+        <div class="bg-gradient-to-r from-[#041c33] to-[#0a2a4a] px-6 py-4 flex items-center justify-between">
+            <h5 class="modal-title text-xl font-bold text-white">{% trans 'Service Inquiry' %}</h5>
+            <button onclick="closeModal()" class="text-white/80 hover:text-white hover:scale-110 transition-all duration-300" aria-label="{% trans 'Close' %}">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </div>
+        <!-- Body -->
+        <div class="p-6">
+            {% include 'pages/services/inquiry_form.html' %}
+        </div>
+    </div>
+</div>
+
+<!-- Image Modal -->
+<div id="imageModal" class="fixed inset-0 bg-gray-900 bg-opacity-50 flex items-center justify-center z-50 hidden">
+    <div class="bg-white/95 backdrop-blur-lg rounded-3xl shadow-2xl border border-white/20 w-full max-w-3xl mx-4 overflow-hidden">
+        <!-- Header -->
+        <div class="bg-gradient-to-r from-[#041c33] to-[#0a2a4a] px-6 py-4 flex items-center justify-between">
+            <h5 id="imageModalTitle" class="text-xl font-bold text-white"></h5>
+            <button onclick="closeImageModal()" class="text-white/80 hover:text-white hover:scale-110 transition-all duration-300" aria-label="{% trans 'Close' %}">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </div>
+        <!-- Body -->
+        <div class="p-6 text-center">
+            <img id="imageModalImg" src="{% static 'images/placeholder.jpg' %}" class="max-w-full h-auto rounded-lg mx-auto" alt="">
+        </div>
+    </div>
+</div>
+
+<script>
+let currentServiceId = {{ service.id|default:0 }};
+let currentServiceTitle = '{{ service.title|escapejs|default:"Medical Service" }}';
+
+function openServiceInquiry(serviceId, serviceTitle) {
+    try {
+        currentServiceId = serviceId;
+        currentServiceTitle = serviceTitle;
+        const serviceIdInput = document.getElementById('serviceId');
+        const modal = document.getElementById('inquiryModal');
+        const modalTitle = document.querySelector('#inquiryModal .modal-title');
+
+        if (!modal || !serviceIdInput || !modalTitle) {
+            console.error('Inquiry modal or form elements not found');
+            return;
+        }
+
+        serviceIdInput.value = serviceId;
+        modalTitle.textContent = `{% trans "Inquiry for" %}: ${serviceTitle}`;
+        modal.classList.remove('hidden');
+    } catch (error) {
+        console.error('Error opening inquiry modal:', error);
+    }
+}
+
+function closeModal() {
+    const modal = document.getElementById('inquiryModal');
+    if (modal) {
+        modal.classList.add('hidden');
+        const form = document.getElementById('serviceInquiryForm');
+        if (form) form.reset();
+    }
+}
+
+function openImageModal(imageSrc, caption) {
+    try {
+        const modal = document.getElementById('imageModal');
+        const image = document.getElementById('imageModalImg');
+        const title = document.getElementById('imageModalTitle');
+
+        if (!modal || !image || !title) {
+            console.error('Image modal elements not found');
+            return;
+        }
+
+        image.src = imageSrc;
+        title.textContent = caption;
+        modal.classList.remove('hidden');
+    } catch (error) {
+        console.error('Error opening image modal:', error);
+    }
+}
+
+function closeImageModal() {
+    const modal = document.getElementById('imageModal');
+    if (modal) {
+        modal.classList.add('hidden');
+    }
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    try {
+        const serviceIdInput = document.getElementById('serviceId');
+        if (serviceIdInput) {
+            serviceIdInput.value = currentServiceId;
+        }
+
+        // Process YouTube video URL
+        const iframe = document.querySelector('iframe');
+        if (iframe) {
+            let src = iframe.getAttribute('src');
+            if (src && src.includes('youtube.com/watch')) {
+                const videoId = src.split('v=')[1]?.split('&')[0];
+                if (videoId) {
+                    iframe.setAttribute('src', `https://www.youtube.com/embed/${videoId}`);
+                }
+            }
+        }
+    } catch (error) {
+        console.error('Error in DOMContentLoaded:', error);
+    }
+});
+</script>

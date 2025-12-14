@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load i18n %}
+
+{% block content %}
+
+{% include 'includes/about/_hero.html' %}
+{% include 'includes/about/_bio.html' %}
+{% include 'includes/about/_certificate.html' %}
+{% include 'includes/about/_patient_review.html' %}
+{% include 'includes/about/_faq.html' %}
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        // FAQ Toggle with Smooth Animation
+        const faqQuestions = document.querySelectorAll(".faq-question");
+        faqQuestions.forEach((button) => {
+            button.addEventListener("click", () => {
+                const answer = button.parentElement.nextElementSibling;
+                const isOpen = answer.classList.contains("show");
+
+                // Close all other FAQs
+                document.querySelectorAll(".faq-answer").forEach((ans) => {
+                    ans.classList.remove("show");
+                });
+
+                // Toggle current FAQ
+                if (!isOpen) {
+                    answer.classList.add("show");
+                }
+            });
+        });
+    });
+</script>
+{% endblock %}

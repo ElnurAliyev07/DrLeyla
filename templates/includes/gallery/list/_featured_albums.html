@@ -1,0 +1,68 @@
+{% load static %}
+{% load i18n %}
+
+<!-- Featured Albums -->
+{% if featured_albums %}
+<section class="py-16 bg-gradient-to-br from-indigo-900 via-purple-800 to-pink-700 animate-on-scroll relative overflow-hidden">
+    <div class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" fill-rule="evenodd"%3E%3Cg fill="%23ffffff" fill-opacity="0.05"%3E%3Ccircle cx="7" cy="7" r="1"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')] opacity-20"></div>
+    <div class="max-w-7xl mx-auto px-4 relative z-10">
+        <div class="text-center mb-12">
+            <h2 class="text-4xl font-bold text-white mb-4">
+                {% trans "Featured Albums" %}
+            </h2>
+            <p class="text-indigo-200 text-lg max-w-2xl mx-auto">{% trans "Our most popular and recent media collections" %}</p>
+            <div class="w-24 h-1 bg-gradient-to-r from-pink-400 to-yellow-400 mx-auto mt-4 rounded-full"></div>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {% for album in featured_albums %}
+            <a href="{{ album.get_absolute_url|default:'#' }}" class="group block">
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl border border-white/20 overflow-hidden hover:bg-white/20 transition-all duration-300 transform group-hover:-translate-y-2 shadow-xl hover:shadow-2xl">
+                    <div class="relative overflow-hidden">
+                        <img src="{{ album.cover_image.url|default:'/static/images/default-album.jpg' }}"
+                             alt="{{ album.safe_translation_getter.title|default:'Album' }}"
+                             class="w-full h-48 object-cover transition-transform duration-300 group-hover:scale-110"
+                             loading="lazy">
+                        <div class="absolute inset-0 bg-gradient-to-t from-purple-900/50 via-transparent to-transparent"></div>
+                        <div class="absolute top-4 right-4">
+                            <span class="bg-gradient-to-r from-pink-500 to-yellow-500 text-white px-3 py-1 rounded-full text-sm font-medium shadow-lg">
+                                <svg class="w-4 h-4 inline mr-1 mb-1" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                </svg>
+                                {% trans "Featured" %}
+                            </span>
+                        </div>
+                        <div class="absolute bottom-4 left-4">
+                            <span class="bg-white/20 backdrop-blur-sm text-white px-3 py-1 rounded-full text-sm font-medium">
+                                {{ album.get_media_count|default:0 }} {% trans "items" %}
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h5 class="text-xl font-bold text-white mb-2 group-hover:text-pink-200 transition-colors">
+                            {{ album.title|default:'Album' }}
+                        </h5>
+                        <p class="text-indigo-200 mb-4 line-clamp-2">
+                            {{ album.description|truncatewords:20|default:'View this album.' }}
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center text-indigo-300 text-sm">
+                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                </svg>
+                                {{ album.date_created|date:"M Y"|default:'N/A' }}
+                            </div>
+                            <div class="text-pink-300 group-hover:translate-x-1 transition-transform">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}

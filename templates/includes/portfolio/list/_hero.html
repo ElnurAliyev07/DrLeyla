@@ -1,0 +1,50 @@
+{% load static %}
+{% load i18n %}
+<!-- Portfolio Hero -->
+<section class="relative py-12 md:py-16 lg:py-20 bg-gradient-to-b from-slate-900 via-blue-950/90 to-teal-900/80 text-white overflow-hidden">
+    <!-- Background Decorations -->
+    <div class="absolute inset-0 opacity-15 pointer-events-none">
+        <div class="absolute top-0 left-1/4 w-72 h-72 bg-gradient-to-r from-blue-400/30 to-cyan-400/30 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-gradient-to-r from-teal-400/30 to-green-400/30 rounded-full blur-3xl"></div>
+    </div>
+
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-200 to-cyan-200 mb-4 tracking-tight animate-fade-in-up">
+            {% trans 'Medical Portfolio' %}
+        </h1>
+        <p class="text-lg md:text-xl lg:text-2xl text-gray-200/90 max-w-3xl mx-auto leading-relaxed animate-fade-in-up animation-delay-200">
+            {% trans 'See the results of our professional medical procedures and patient transformations' %}
+        </p>
+        <div class="h-1 w-24 bg-gradient-to-r from-blue-400 to-teal-400 rounded-full mx-auto mt-4 animate-fade-in-up animation-delay-400"></div>
+    </div>
+</section>
+
+<style>
+@keyframes fade-in-up {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in-up {
+    animation: fade-in-up 0.6s ease-out forwards;
+}
+
+.animation-delay-200 {
+    animation-delay: 200ms;
+    opacity: 0;
+}
+
+.animation-delay-400 {
+    animation-delay: 400ms;
+    opacity: 0;
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .animate-fade-in-up {
+        animation: none;
+        opacity: 1;
+        transform: none;
+    }
+}
+</style>
